@@ -306,7 +306,7 @@ export default function ConfessionBox() {
                     className={`px-3 py-1 rounded-full uppercase transition-all font-semibold ${
                       activeCategory === cat
                         ? 'bg-rose-500 text-white shadow-xs'
-                        : 'bg-rose-50 text-slate-600 hover:bg-rose-100'
+                        : 'bg-rose-50 text-rose-800 hover:bg-rose-100 hover:text-rose-950 border border-rose-100'
                     }`}
                   >
                     {cat === 'all' ? 'Tất cả' : cat}

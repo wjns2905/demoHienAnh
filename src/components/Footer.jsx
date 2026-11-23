@@ -131,7 +131,7 @@ export default function Footer({ onOpenBooking, onOpenConfession }) {
             <span>Bảo trợ: UPC & Khoa Tâm lý ULIS</span>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-slate-600 hover:text-rose-600 shadow-sm transition-colors"
+              className="p-2 rounded-full bg-white hover:bg-rose-50 border border-rose-200 text-rose-800 hover:text-rose-950 shadow-sm transition-colors"
               title="Lên đầu trang"
             >
               <ArrowUp className="w-4 h-4" />

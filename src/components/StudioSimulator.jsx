@@ -264,7 +264,7 @@ export default function StudioSimulator() {
                 <button
                   onClick={() => setAmbientTheme('warm')}
                   className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 font-semibold ${
-                    ambientTheme === 'warm' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    ambientTheme === 'warm' ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-900/80 hover:text-rose-950'
                   }`}
                 >
                   <Coffee className="w-3 h-3" />
@@ -273,7 +273,7 @@ export default function StudioSimulator() {
                 <button
                   onClick={() => setAmbientTheme('night')}
                   className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 font-semibold ${
-                    ambientTheme === 'night' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    ambientTheme === 'night' ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-900/80 hover:text-rose-950'
                   }`}
                 >
                   <Moon className="w-3 h-3" />
@@ -282,7 +282,7 @@ export default function StudioSimulator() {
                 <button
                   onClick={() => setAmbientTheme('studio')}
                   className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 font-semibold ${
-                    ambientTheme === 'studio' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
+                    ambientTheme === 'studio' ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-900/80 hover:text-rose-950'
                   }`}
                 >
                   <Sun className="w-3 h-3" />
@@ -295,7 +295,7 @@ export default function StudioSimulator() {
                 className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
                   isAmbientPlaying
                     ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-pink-glow'
-                    : 'bg-white hover:bg-rose-50 text-slate-700 border border-rose-200/80 shadow-minimal'
+                    : 'bg-white hover:bg-rose-50 text-rose-950 border border-rose-200/80 shadow-minimal'
                 }`}
               >
                 <Music className="w-3.5 h-3.5 text-rose-500" />
@@ -419,7 +419,7 @@ export default function StudioSimulator() {
                   <button
                     onClick={() => setCh1Mute(!ch1Mute)}
                     className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors font-semibold ${
-                      ch1Mute ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                      ch1Mute ? 'bg-rose-500 text-white shadow-xs' : 'bg-white text-rose-900 hover:text-rose-950 border border-slate-200'
                     }`}
                   >
                     {ch1Mute ? 'MUTED' : 'MUTE'}
@@ -446,7 +446,7 @@ export default function StudioSimulator() {
                   <button
                     onClick={() => setCh2Mute(!ch2Mute)}
                     className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors font-semibold ${
-                      ch2Mute ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                      ch2Mute ? 'bg-rose-500 text-white shadow-xs' : 'bg-white text-rose-900 hover:text-rose-950 border border-slate-200'
                     }`}
                   >
                     {ch2Mute ? 'MUTED' : 'MUTE'}
@@ -473,7 +473,7 @@ export default function StudioSimulator() {
                   <button
                     onClick={() => setCh3Mute(!ch3Mute)}
                     className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors font-semibold ${
-                      ch3Mute ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
+                      ch3Mute ? 'bg-rose-500 text-white shadow-xs' : 'bg-white text-rose-900 hover:text-rose-950 border border-slate-200'
                     }`}
                   >
                     {ch3Mute ? 'MUTED' : 'MUTE'}

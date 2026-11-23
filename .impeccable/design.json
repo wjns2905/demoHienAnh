@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T01:18:50Z",
+  "title": "Design System: ULIS Connect",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Rose Cherry Accent",
+        "canonical": "#E11D48",
+        "tonalRamp": ["#4C0519", "#881337", "#BE123C", "#E11D48", "#F43F5E", "#FB7185", "#FDA4AF", "#FFF1F2"]
+      },
+      "neutral-bg": {
+        "role": "neutral",
+        "displayName": "Pristine White Canvas",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#0F172A", "#1E293B", "#475569", "#94A3B8", "#CBD5E1", "#F1F5F9", "#FFF5F8", "#FFFFFF"]
+      },
+      "neutral-surface-subtle": {
+        "role": "neutral",
+        "displayName": "Whisper Rose Surface",
+        "canonical": "#FFF5F8",
+        "tonalRamp": ["#881337", "#9F1239", "#BE123C", "#F43F5E", "#FB7185", "#FCE7F3", "#FFF0F5", "#FFF5F8"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display Space Grotesk",
+        "purpose": "Hero headlines and master section titles with confident geometric impact."
+      },
+      "body": {
+        "displayName": "Body Be Vietnam Pro",
+        "purpose": "Warm, humanist typography designed for crystal-clear Vietnamese readability."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-clean",
+        "value": "0 4px 20px -2px rgba(225, 29, 72, 0.04)",
+        "purpose": "Rest state for cards on blush backgrounds."
+      },
+      {
+        "name": "shadow-elevated",
+        "value": "0 12px 30px -4px rgba(225, 29, 72, 0.10)",
+        "purpose": "Hover state for episode cards and active audio player container."
+      },
+      {
+        "name": "shadow-pink-glow",
+        "value": "0 8px 24px -2px rgba(244, 63, 94, 0.35)",
+        "purpose": "Atmospheric tactile glow on primary action and playback buttons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "High-craft deceleration easing for hover transitions and drawer expansions."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Gradient Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Tactile pill button for high-intent actions with rose-pink gradient and atmospheric glow.",
+      "html": "<button class=\"ds-btn-primary\"><span>TRẢI NGHIỆM PHÒNG THU A6</span></button>",
+      "css": ".ds-btn-primary { background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%); color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; padding: 12px 28px; border-radius: 9999px; border: none; box-shadow: 0 8px 24px -2px rgba(244, 63, 94, 0.35); cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s; display: inline-flex; align-items: center; justify-content: center; } .ds-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -2px rgba(244, 63, 94, 0.45); } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Secondary Pill Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Clean white pill button with delicate rose border and tinted hover state.",
+      "html": "<button class=\"ds-btn-secondary\"><span>GỬI TÂM SỰ ẨN DANH</span></button>",
+      "css": ".ds-btn-secondary { background: #FFFFFF; color: #881337; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; padding: 12px 24px; border-radius: 9999px; border: 1px solid rgba(225, 29, 72, 0.2); box-shadow: 0 2px 8px rgba(225, 29, 72, 0.04); cursor: pointer; transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); display: inline-flex; align-items: center; justify-content: center; } .ds-btn-secondary:hover { background: #FFF5F8; color: #4C0519; border-color: rgba(225, 29, 72, 0.35); transform: translateY(-1px); }"
+    },
+    {
+      "name": "Card Container",
+      "kind": "card",
+      "refersTo": "card-default",
+      "description": "Minimalist white card with subtle rose border and soft elevation.",
+      "html": "<div class=\"ds-card\"><h4 class=\"ds-card-title\">TẬP 01: TÂN SINH VIÊN</h4><p class=\"ds-card-desc\">Những lần đầu mới mẻ hay lạc lõng?</p></div>",
+      "css": ".ds-card { background: #FFFFFF; border: 1px solid rgba(225, 29, 72, 0.12); border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px -2px rgba(225, 29, 72, 0.04); transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-card:hover { border-color: rgba(244, 63, 94, 0.35); box-shadow: 0 12px 30px -4px rgba(225, 29, 72, 0.10); transform: translateY(-2px); } .ds-card-title { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; color: #0F172A; margin: 0 0 6px 0; text-transform: uppercase; } .ds-card-desc { font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; color: #64748B; margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Modern Editorial Sanctuary",
+    "overview": "ULIS Connect is an editorial, humanist, and minimalist podcast platform designed specifically for students at the University of Languages and International Studies (ULIS – VNU). Pure white surfaces transition into soft blush gradients, anchored by punchy rose-cherry accents and authoritative Space Grotesk typography.",
+    "keyCharacteristics": [
+      "Pristine White Canvas with Soft Blush Atmosphere",
+      "Editorial Typography Hierarchy (Space Grotesk + Be Vietnam Pro)",
+      "Craft-Centered Visual Affordances (Mixer, Boarding Pass, Oscilloscope)",
+      "Zero Anti-Patterns & Full WCAG AA Compliance"
+    ],
+    "rules": [
+      {
+        "name": "The Tinted Neutral Rule",
+        "body": "Never render neutral gray text directly on a colored surface. Always tint the text with a deeper shade of that color family to maintain warmth and optical saturation.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "All timestamps, financial amounts, percentage metrics, and step numbers must enforce font-variant-numeric: tabular-nums to guarantee vertical digit alignment.",
+        "section": "typography"
+      },
+      {
+        "name": "The Single Elevation Rule",
+        "body": "Never layer heavy dark box-shadows on top of thick borders. A 1px border paired with an atmospheric rose blur shadow conveys lightness and luxury.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do tint secondary and label text on colored backgrounds using deeper shades of the background hue.",
+      "Do preserve the Space Grotesk and Be Vietnam Pro font pairing for all headings and body copy.",
+      "Do ensure all numerical indicators use tabular-nums.",
+      "Do provide smooth transitions (0.2s–0.3s) for all button and card interactions."
+    ],
+    "donts": [
+      "Don't use generic gray text on pink/rose colored cards or buttons.",
+      "Don't reintroduce harsh matte-black backgrounds or heavy neobrutalist offset drop-shadows.",
+      "Don't allow horizontal scroll overflow on any mobile or desktop screen width.",
+      "Don't alter or delete the 2 core proposal documents in Tài liệu/."
+    ]
+  }
+}

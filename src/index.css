@@ -19,16 +19,26 @@
     overflow-x: hidden;
   }
 
-  /* Selection styling */
+  /* Browser surfaces: selection styling themed from palette */
   ::selection {
     background-color: #FCE7F3;
     color: #BE123C;
   }
 
-  /* Accessible focus ring */
+  /* Browser surfaces: input caret themed from palette */
+  input, textarea {
+    caret-color: #F43F5E;
+  }
+
+  /* Browser surfaces: Accessible focus ring */
   *:focus-visible {
     outline: 2px solid #F43F5E;
     outline-offset: 2px;
+  }
+
+  /* Browser surfaces: Numerals in tabular and monospaced data */
+  table, .font-mono, [data-tabular-nums] {
+    font-variant-numeric: tabular-nums;
   }
 
   /* Scroll margin for sticky navbar offset */

@@ -88,7 +88,7 @@ export default function BudgetTable() {
                   className={`px-3 py-1 rounded-full uppercase transition-all ${
                     filterStage === tab.id
                       ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white font-bold shadow-sm'
-                      : 'bg-rose-50 text-slate-600 hover:bg-rose-100 border border-rose-100'
+                      : 'bg-rose-50 text-rose-800 hover:bg-rose-100 hover:text-rose-950 border border-rose-200/60'
                   }`}
                 >
                   {tab.label}
@@ -101,7 +101,7 @@ export default function BudgetTable() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-sans">
               <thead>
-                <tr className="border-b border-rose-100 text-slate-500 font-mono uppercase text-[10px] tracking-wider bg-rose-50/50">
+                <tr className="border-b border-rose-100 text-rose-900/80 font-mono uppercase text-[10px] tracking-wider bg-rose-50/50">
                   <th className="py-3 px-3">STT</th>
                   <th className="py-3 px-2">Giai đoạn</th>
                   <th className="py-3 px-3">Nội dung chi phí</th>

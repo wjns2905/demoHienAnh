@@ -70,7 +70,7 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
 
             <button
               onClick={onOpenConfession}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-slate-700 bg-white hover:bg-rose-50/80 transition-all border border-rose-200/80 shadow-minimal active:scale-98"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-rose-950 bg-white hover:bg-rose-50 hover:text-rose-900 transition-all border border-rose-200/80 shadow-minimal active:scale-98"
             >
               <HeartHandshake className="w-4 h-4 text-rose-500" />
               <span>Gửi tâm sự ẩn danh</span>
@@ -167,7 +167,7 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
               <div>
                 <a
                   href="#studio"
-                  className="px-4 py-1.5 rounded-full text-xs font-bold text-slate-900 bg-white hover:bg-rose-50 transition-all shadow-sm inline-flex items-center gap-1.5"
+                  className="px-4 py-1.5 rounded-full text-xs font-bold text-rose-950 bg-white hover:bg-rose-50 hover:text-rose-900 transition-all shadow-sm inline-flex items-center gap-1.5"
                 >
                   <Mic className="w-3.5 h-3.5 text-rose-600" />
                   <span>Phòng thu A6</span>

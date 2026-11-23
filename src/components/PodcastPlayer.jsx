@@ -231,7 +231,7 @@ export default function PodcastPlayer() {
                       e.stopPropagation();
                       toggleLike(ep.id);
                     }}
-                    className="p-2.5 rounded-full text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors"
+                    className="p-2.5 rounded-full text-rose-900/60 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                     title="Yêu thích tập này"
                   >
                     <Heart className={`w-4 h-4 ${likedEpisodes[ep.id] ? 'fill-rose-500 text-rose-500' : ''}`} />
@@ -242,7 +242,7 @@ export default function PodcastPlayer() {
                       e.stopPropagation();
                       handleShare(ep.title);
                     }}
-                    className="p-2.5 rounded-full text-slate-400 hover:text-slate-800 hover:bg-rose-50 transition-colors"
+                    className="p-2.5 rounded-full text-rose-900/60 hover:text-rose-900 hover:bg-rose-50 transition-colors"
                     title="Chia sẻ tập"
                   >
                     <Share2 className="w-4 h-4" />
@@ -353,7 +353,7 @@ export default function PodcastPlayer() {
             <div className="flex items-center gap-4">
               <button
                 onClick={() => setCurrentTime((prev) => Math.max(0, prev - 15))}
-                className="p-2 text-slate-500 hover:text-slate-900 hover:bg-rose-50 rounded-full transition-colors"
+                className="p-2 text-rose-900/70 hover:text-rose-950 hover:bg-rose-50 rounded-full transition-colors"
                 title="Tua lại 15s"
               >
                 <RotateCcw className="w-5 h-5" />
@@ -368,7 +368,7 @@ export default function PodcastPlayer() {
 
               <button
                 onClick={() => setCurrentTime((prev) => Math.min(duration, prev + 15))}
-                className="p-2 text-slate-500 hover:text-slate-900 hover:bg-rose-50 rounded-full transition-colors"
+                className="p-2 text-rose-900/70 hover:text-rose-950 hover:bg-rose-50 rounded-full transition-colors"
                 title="Tua tới 15s"
               >
                 <RotateCw className="w-5 h-5" />
@@ -567,7 +567,7 @@ export default function PodcastPlayer() {
               <div className="pt-2">
                 <a
                   href="#about"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-slate-800 bg-white hover:bg-rose-50 border border-rose-200/80 transition-colors shadow-minimal"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-rose-950 bg-white hover:bg-rose-50 border border-rose-200/80 transition-colors shadow-minimal"
                 >
                   <span>Tìm hiểu đội ngũ Nhóm 14</span>
                   <ArrowRight className="w-3.5 h-3.5 text-rose-500" />

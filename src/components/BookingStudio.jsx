@@ -339,7 +339,7 @@ export default function BookingStudio() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => window.print()}
-                    className="flex-1 py-3 rounded-full text-xs font-bold text-slate-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-all flex items-center justify-center gap-2 shadow-minimal"
+                    className="flex-1 py-3 rounded-full text-xs font-bold text-rose-900 bg-rose-50 hover:bg-rose-100 hover:text-rose-950 border border-rose-200 transition-all flex items-center justify-center gap-2 shadow-minimal"
                   >
                     <Printer className="w-4 h-4 text-rose-600" />
                     <span>In vé / Lưu PDF</span>
