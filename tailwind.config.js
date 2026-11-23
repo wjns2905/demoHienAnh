@@ -7,21 +7,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        canvas: '#0B0C0E',         // VOXEN deep matte black
+        canvas: '#FFFFFF',         // Crisp White
         surface: {
-          DEFAULT: '#131417',     // VOXEN primary card surface
-          elevated: '#1A1B20',    // Raised card surface
-          subtle: '#101114',      // Deep card indent
-          hover: '#22232A',       // Hover surface
+          DEFAULT: '#FFFFFF',     // Clean White Card
+          subtle: '#FFF5F8',      // Soft Pink Tint
+          soft: '#FFF8FA',        // Creamy Blush Tint
+          elevated: '#FFFFFF',    // Raised Card
+          hover: '#FFF0F5',       // Hover tint
         },
         brand: {
-          pink: '#F43F5E',        // Vibrant Coral Pink
-          rose: '#E11D48',        // Rich Rose Accent
-          blush: '#FB7185',       // Soft Glow Pink
-          light: '#FFE4E6',       // Pure Pale Pink Tint
-          white: '#FFFFFF',       // Crisp White
-          muted: '#94A3B8',       // Muted typography
-          dark: '#0B0C0E',        // Dark canvas
+          pink: '#F43F5E',        // Modern Coral Pink
+          rose: '#E11D48',        // Vibrant Rose
+          berry: '#BE123C',       // Deep Crimson Accent
+          blush: '#FB7185',       // Soft Pink
+          light: '#FFF0F5',       // Airy Blush
+          pale: '#FFF5F8',        // Gentle Tint
+          dark: '#0F172A',        // Slate 900 for high-contrast text
+          muted: '#64748B',       // Slate 500 for secondary text
         }
       },
       fontFamily: {
@@ -31,31 +33,25 @@ export default {
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
       },
       backgroundImage: {
-        'voxen-gradient': 'linear-gradient(180deg, #0B0C0E 0%, #101114 50%, #0B0C0E 100%)',
-        'pink-white-glow': 'linear-gradient(135deg, #FFFFFF 0%, #FECDD3 50%, #F43F5E 100%)',
-        'pink-white-text': 'linear-gradient(180deg, #FFFFFF 20%, #FDA4AF 100%)',
-        'pink-accent': 'linear-gradient(135deg, #FF6584 0%, #F43F5E 50%, #BE123C 100%)',
-        'card-glow': 'radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.12) 0%, rgba(255, 255, 255, 0.02) 60%, transparent 100%)',
+        'voxen-gradient': 'linear-gradient(180deg, #FFFFFF 0%, #FFF5F8 50%, #FFFFFF 100%)',
+        'pink-white-glow': 'radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.08) 0%, rgba(255, 255, 255, 0) 70%)',
+        'pink-gradient': 'linear-gradient(135deg, #E11D48 0%, #F43F5E 50%, #FB7185 100%)',
+        'pink-pill': 'linear-gradient(135deg, #FF6584 0%, #F43F5E 50%, #E11D48 100%)',
       },
       boxShadow: {
-        'voxen': '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
-        'voxen-hover': '0 25px 50px -12px rgba(244, 63, 94, 0.25)',
-        'pink-glow': '0 0 30px rgba(244, 63, 94, 0.35)',
-        'subtle-glow': '0 0 20px rgba(255, 255, 255, 0.10)',
+        'clean': '0 4px 20px -2px rgba(225, 29, 72, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03)',
+        'elevated': '0 12px 32px -4px rgba(225, 29, 72, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.02)',
+        'pink-glow': '0 4px 24px rgba(244, 63, 94, 0.25)',
+        'minimal': '0 1px 3px rgba(0, 0, 0, 0.05)',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
         'wave-bar': 'waveBar 1.2s ease-in-out infinite',
-        'marquee': 'marquee 25s linear infinite',
       },
       keyframes: {
         waveBar: {
           '0%, 100%': { transform: 'scaleY(0.2)' },
           '50%': { transform: 'scaleY(1.0)' },
-        },
-        marquee: {
-          '0%': { transform: 'translateX(0%)' },
-          '100%': { transform: 'translateX(-50%)' },
         }
       }
     },

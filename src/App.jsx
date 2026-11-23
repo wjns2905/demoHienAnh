@@ -22,7 +22,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0B0C0E] text-[#EDEDEF]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#0F172A]">
       {/* Top Navigation */}
       <Navbar
         onOpenBooking={scrollToBooking}

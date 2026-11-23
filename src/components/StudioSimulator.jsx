@@ -174,7 +174,7 @@ export default function StudioSimulator() {
       const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
       gradient.addColorStop(0, '#E11D48');
       gradient.addColorStop(0.5, '#F43F5E');
-      gradient.addColorStop(1, '#FDA4AF');
+      gradient.addColorStop(1, '#FB7185');
       ctx.strokeStyle = gradient;
 
       for (let x = 0; x < canvas.width; x++) {
@@ -192,7 +192,7 @@ export default function StudioSimulator() {
       // Second harmonic wave
       ctx.beginPath();
       ctx.lineWidth = 1.2;
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.strokeStyle = 'rgba(255, 180, 200, 0.35)';
       for (let x = 0; x < canvas.width; x++) {
         const angle = (x / canvas.width) * Math.PI * 6 + phase * 0.8;
         const y = canvas.height / 2 + Math.sin(angle) * amp * 0.4;
@@ -216,55 +216,55 @@ export default function StudioSimulator() {
   }, [isMicTesting, micLevel, isAmbientPlaying]);
 
   return (
-    <section id="studio" className="py-24 bg-[#0B0C0E] relative overflow-hidden border-t border-white/5">
+    <section id="studio" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F8] to-[#FFFFFF] relative overflow-hidden border-t border-rose-100">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-rose-500/8 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-rose-400/8 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header (VOXEN Style) */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-pink-400 text-xs font-mono font-medium uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200/80 text-rose-600 text-xs font-mono font-bold uppercase tracking-widest mb-3">
             <Radio className="w-3.5 h-3.5" />
             <span>ONLINE STUDIO SIMULATOR</span>
           </div>
-          <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 uppercase">
             MÔ PHỎNG PHÒNG THU TÒA A6
           </h2>
-          <p className="mt-3 text-slate-400 text-xs sm:text-sm font-sans leading-relaxed">
+          <p className="mt-3 text-slate-600 text-xs sm:text-sm font-sans leading-relaxed">
             Trải nghiệm điều khiển bàn mixer chuyên nghiệp, đo mức micro và kích hoạt không gian âm thanh thư giãn chuẩn bị cho buổi ghi phát thanh thực tế.
           </p>
         </div>
 
-        {/* Studio Console Container */}
-        <div className="voxen-card p-6 sm:p-9 border border-white/15 bg-gradient-to-b from-[#15161B] to-[#0E0F12] shadow-voxen">
+        {/* Studio Console Container in White-Pink Mode */}
+        <div className="rounded-3xl p-6 sm:p-9 border border-rose-200/80 bg-white shadow-elevated">
           
           {/* Top Control Bar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-rose-100">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsOnAir(!isOnAir)}
                 className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all shadow-sm ${
                   isOnAir
                     ? 'bg-rose-500 text-white shadow-pink-glow'
-                    : 'bg-white/10 text-slate-400'
+                    : 'bg-slate-100 text-slate-600'
                 }`}
               >
                 <span className={`w-2 h-2 rounded-full bg-white ${isOnAir ? 'animate-ping' : ''}`} />
                 <span>ON AIR</span>
               </button>
-              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+              <span className="text-xs font-mono text-slate-500 hidden sm:inline font-medium">
                 STATUS: {isOnAir ? 'RECORDING READY' : 'STANDBY'}
               </span>
             </div>
 
             {/* Presets & Ambient Audio Trigger */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 text-xs">
+              <div className="flex items-center gap-1 bg-rose-50/70 p-1 rounded-full border border-rose-100 text-xs">
                 <button
                   onClick={() => setAmbientTheme('warm')}
-                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
-                    ambientTheme === 'warm' ? 'bg-pink-500 text-white font-bold' : 'text-slate-400 hover:text-white'
+                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 font-semibold ${
+                    ambientTheme === 'warm' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Coffee className="w-3 h-3" />
@@ -272,8 +272,8 @@ export default function StudioSimulator() {
                 </button>
                 <button
                   onClick={() => setAmbientTheme('night')}
-                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
-                    ambientTheme === 'night' ? 'bg-pink-500 text-white font-bold' : 'text-slate-400 hover:text-white'
+                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 font-semibold ${
+                    ambientTheme === 'night' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Moon className="w-3 h-3" />
@@ -281,8 +281,8 @@ export default function StudioSimulator() {
                 </button>
                 <button
                   onClick={() => setAmbientTheme('studio')}
-                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
-                    ambientTheme === 'studio' ? 'bg-pink-500 text-white font-bold' : 'text-slate-400 hover:text-white'
+                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 font-semibold ${
+                    ambientTheme === 'studio' ? 'bg-rose-500 text-white shadow-xs' : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   <Sun className="w-3 h-3" />
@@ -292,13 +292,13 @@ export default function StudioSimulator() {
 
               <button
                 onClick={toggleAmbientSound}
-                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all ${
                   isAmbientPlaying
-                    ? 'bg-pink-500 text-white shadow-pink-glow'
-                    : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'
+                    ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-pink-glow'
+                    : 'bg-white hover:bg-rose-50 text-slate-700 border border-rose-200/80 shadow-minimal'
                 }`}
               >
-                <Music className="w-3.5 h-3.5" />
+                <Music className="w-3.5 h-3.5 text-rose-500" />
                 <span>{isAmbientPlaying ? 'Tắt BGM' : 'Bật nhạc Lo-Fi phòng thu'}</span>
               </button>
             </div>
@@ -308,13 +308,13 @@ export default function StudioSimulator() {
           <div className="grid lg:grid-cols-12 gap-6 my-8">
             
             {/* Visualizer Oscilloscope Canvas (Col 7) */}
-            <div className="lg:col-span-7 bg-[#0B0C0E] rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-white/5">
-                <span className="flex items-center gap-1.5 text-pink-300">
-                  <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
+            <div className="lg:col-span-7 bg-[#160912] rounded-2xl p-4 sm:p-5 border border-rose-900/40 shadow-inner flex flex-col justify-between">
+              <div className="flex items-center justify-between text-xs font-mono text-rose-300 pb-2 border-b border-rose-900/40">
+                <span className="flex items-center gap-1.5 text-rose-300 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
                   MASTER WAVE OSCILLOSCOPE
                 </span>
-                <span>48.0 kHz • 24-bit PCM</span>
+                <span className="text-rose-400/80">48.0 kHz • 24-bit PCM</span>
               </div>
 
               <div className="py-4 flex items-center justify-center">
@@ -326,13 +326,13 @@ export default function StudioSimulator() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-rose-900/40">
                 <button
                   onClick={toggleMicTest}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all ${
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
                     isMicTesting
-                      ? 'bg-pink-500 text-white shadow-pink-glow'
-                      : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
+                      ? 'bg-rose-500 text-white shadow-pink-glow'
+                      : 'bg-white/10 hover:bg-white/20 text-rose-200 border border-white/15'
                   }`}
                 >
                   {isMicTesting ? <Mic className="w-3.5 h-3.5 animate-pulse" /> : <MicOff className="w-3.5 h-3.5" />}
@@ -340,48 +340,48 @@ export default function StudioSimulator() {
                 </button>
 
                 {/* VU Meter */}
-                <div className="flex items-center gap-2 font-mono text-[11px] text-slate-400">
+                <div className="flex items-center gap-2 font-mono text-[11px] text-rose-300">
                   <span>VU:</span>
                   <div className="w-32 h-2.5 bg-white/10 rounded-full overflow-hidden flex">
                     <div 
-                      className="bg-gradient-to-r from-pink-500 to-rose-400 h-full transition-all duration-100"
+                      className="bg-gradient-to-r from-rose-500 to-pink-400 h-full transition-all duration-100"
                       style={{ width: `${isMicTesting ? micLevel : (isAmbientPlaying ? 40 : 15)}%` }}
                     />
                   </div>
-                  <span className="text-pink-400">{Math.round(isMicTesting ? micLevel : (isAmbientPlaying ? 40 : 15))}%</span>
+                  <span className="text-rose-300 font-bold">{Math.round(isMicTesting ? micLevel : (isAmbientPlaying ? 40 : 15))}%</span>
                 </div>
               </div>
             </div>
 
             {/* Hardware Specifications (Col 5) */}
-            <div className="lg:col-span-5 bg-[#0B0C0E] rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
+            <div className="lg:col-span-5 bg-rose-50/50 rounded-2xl p-5 border border-rose-200/80 flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-pink-400 pb-2 border-b border-white/5">
-                  <Sliders className="w-4 h-4" />
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-rose-700 pb-2 border-b border-rose-200/80 font-bold">
+                  <Sliders className="w-4 h-4 text-rose-500" />
                   <span>TIÊU CHUẨN THIẾT BỊ PHÒNG THU A6</span>
                 </div>
 
-                <ul className="space-y-2.5 text-xs text-slate-300 font-sans">
+                <ul className="space-y-2.5 text-xs text-slate-700 font-sans">
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                     <span><strong>Không gian tiêu chuẩn:</strong> Phòng thu cách âm tại Tầng 3 - Tòa A6, nhiệt độ và ánh sáng êm dịu.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                     <span><strong>Micro thu âm:</strong> Cặp mic Rode PodMic lọc âm nền, tối ưu cho giọng nói ấm áp.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                     <span><strong>Tai nghe kiểm âm:</strong> Audio Technica M40x theo dõi âm lượng chuẩn xác.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-500 mt-1.5 shrink-0" />
                     <span><strong>Bảo trợ học thuật:</strong> Trung tâm UPC & Khoa Tâm lý - GD Khai phóng.</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="pt-3 border-t border-white/5 text-[11px] font-mono text-slate-400">
+              <div className="pt-3 border-t border-rose-200/60 text-[11px] font-mono text-slate-500">
                 * Quy mô 4 người/ca (Host, khách mời, kỹ thuật, hậu cần) theo đề án.
               </div>
             </div>
@@ -391,19 +391,19 @@ export default function StudioSimulator() {
           {/* 4-Channel Hardware Mixer Console */}
           <div>
             <div className="flex items-center justify-between mb-4">
-              <span className="text-xs font-mono font-bold tracking-wider text-white uppercase flex items-center gap-2">
-                <Sliders className="w-3.5 h-3.5 text-pink-400" />
+              <span className="text-xs font-mono font-bold tracking-wider text-slate-900 uppercase flex items-center gap-2">
+                <Sliders className="w-3.5 h-3.5 text-rose-500" />
                 BÀN TRỘN ÂM THANH (4-CHANNEL HARDWARE MIXER)
               </span>
-              <span className="text-[10px] font-mono text-slate-400">ANALOG FADER CONSOLE</span>
+              <span className="text-[10px] font-mono text-slate-500">ANALOG FADER CONSOLE</span>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               
               {/* CH1: Host Mic */}
-              <div className="bg-[#0B0C0E] p-4 rounded-xl border border-white/10 space-y-3 text-center">
-                <span className="text-[11px] font-mono font-bold text-pink-300 block">CH 1: HOST MIC</span>
-                <p className="text-[10px] text-slate-400">Hiền Anh / Phương Anh</p>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-center">
+                <span className="text-[11px] font-mono font-bold text-slate-800 block">CH 1: HOST MIC</span>
+                <p className="text-[10px] text-slate-500">Hiền Anh / Phương Anh</p>
                 <div className="py-2 flex justify-center">
                   <input
                     type="range"
@@ -411,15 +411,15 @@ export default function StudioSimulator() {
                     max="100"
                     value={ch1Mute ? 0 : ch1Volume}
                     onChange={(e) => setCh1Volume(Number(e.target.value))}
-                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
+                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-500"
                   />
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                   <span>{ch1Mute ? '0%' : `${ch1Volume}%`}</span>
                   <button
                     onClick={() => setCh1Mute(!ch1Mute)}
-                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
-                      ch1Mute ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:text-white'
+                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors font-semibold ${
+                      ch1Mute ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                     }`}
                   >
                     {ch1Mute ? 'MUTED' : 'MUTE'}
@@ -428,9 +428,9 @@ export default function StudioSimulator() {
               </div>
 
               {/* CH2: Guest Mic */}
-              <div className="bg-[#0B0C0E] p-4 rounded-xl border border-white/10 space-y-3 text-center">
-                <span className="text-[11px] font-mono font-bold text-pink-300 block">CH 2: GUEST MIC</span>
-                <p className="text-[10px] text-slate-400">Chuyên gia / Khách mời</p>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-center">
+                <span className="text-[11px] font-mono font-bold text-slate-800 block">CH 2: GUEST MIC</span>
+                <p className="text-[10px] text-slate-500">Chuyên gia / Khách mời</p>
                 <div className="py-2 flex justify-center">
                   <input
                     type="range"
@@ -438,15 +438,15 @@ export default function StudioSimulator() {
                     max="100"
                     value={ch2Mute ? 0 : ch2Volume}
                     onChange={(e) => setCh2Volume(Number(e.target.value))}
-                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
+                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-500"
                   />
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                   <span>{ch2Mute ? '0%' : `${ch2Volume}%`}</span>
                   <button
                     onClick={() => setCh2Mute(!ch2Mute)}
-                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
-                      ch2Mute ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:text-white'
+                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors font-semibold ${
+                      ch2Mute ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                     }`}
                   >
                     {ch2Mute ? 'MUTED' : 'MUTE'}
@@ -455,9 +455,9 @@ export default function StudioSimulator() {
               </div>
 
               {/* CH3: Lo-Fi Music */}
-              <div className="bg-[#0B0C0E] p-4 rounded-xl border border-white/10 space-y-3 text-center">
-                <span className="text-[11px] font-mono font-bold text-pink-300 block">CH 3: LO-FI / BGM</span>
-                <p className="text-[10px] text-slate-400">Giai điệu thư giãn</p>
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-center">
+                <span className="text-[11px] font-mono font-bold text-slate-800 block">CH 3: LO-FI / BGM</span>
+                <p className="text-[10px] text-slate-500">Giai điệu thư giãn</p>
                 <div className="py-2 flex justify-center">
                   <input
                     type="range"
@@ -465,15 +465,15 @@ export default function StudioSimulator() {
                     max="100"
                     value={ch3Mute ? 0 : ch3Volume}
                     onChange={(e) => setCh3Volume(Number(e.target.value))}
-                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
+                    className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-500"
                   />
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-600">
                   <span>{ch3Mute ? '0%' : `${ch3Volume}%`}</span>
                   <button
                     onClick={() => setCh3Mute(!ch3Mute)}
-                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
-                      ch3Mute ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:text-white'
+                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors font-semibold ${
+                      ch3Mute ? 'bg-rose-500 text-white' : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200'
                     }`}
                   >
                     {ch3Mute ? 'MUTED' : 'MUTE'}
@@ -482,9 +482,9 @@ export default function StudioSimulator() {
               </div>
 
               {/* Master Output */}
-              <div className="bg-[#181920] p-4 rounded-xl border border-pink-500/30 space-y-3 text-center shadow-sm">
-                <span className="text-[11px] font-mono font-bold text-white block">MASTER OUTPUT</span>
-                <p className="text-[10px] text-pink-400">Âm lượng tổng</p>
+              <div className="bg-rose-50/70 p-4 rounded-xl border border-rose-200 space-y-3 text-center shadow-xs">
+                <span className="text-[11px] font-mono font-bold text-slate-900 block">MASTER OUTPUT</span>
+                <p className="text-[10px] text-rose-600 font-semibold">Âm lượng tổng</p>
                 <div className="py-2 flex justify-center">
                   <input
                     type="range"
@@ -492,12 +492,12 @@ export default function StudioSimulator() {
                     max="100"
                     value={masterVolume}
                     onChange={(e) => setMasterVolume(Number(e.target.value))}
-                    className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-pink-400"
+                    className="w-full h-1.5 bg-rose-200 rounded-lg appearance-none cursor-pointer accent-rose-500"
                   />
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono text-slate-300">
-                  <span>{masterVolume}%</span>
-                  <span className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                <div className="flex items-center justify-between text-xs font-mono text-slate-700">
+                  <span className="font-bold">{masterVolume}%</span>
+                  <span className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-rose-500 text-white font-bold shadow-xs">
                     LIVE OUT
                   </span>
                 </div>

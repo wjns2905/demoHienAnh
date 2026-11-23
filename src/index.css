@@ -9,20 +9,20 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #0B0C0E;
-    color: #EDEDEF;
+    background-color: #FFFFFF;
+    color: #0F172A;
   }
 
   body {
-    background-color: #0B0C0E;
-    color: #EDEDEF;
+    background-color: #FFFFFF;
+    color: #0F172A;
     overflow-x: hidden;
   }
 
   /* Selection styling */
   ::selection {
-    background-color: #F43F5E;
-    color: #FFFFFF;
+    background-color: #FCE7F3;
+    color: #BE123C;
   }
 
   /* Accessible focus ring */
@@ -37,16 +37,16 @@
   }
 }
 
-/* Minimalist dark-rose scrollbar */
+/* Minimalist light-rose scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0C0E;
+  background: #FFF5F8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272A;
+  background: #FBCFE8;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -58,50 +58,46 @@
   font-family: 'Space Grotesk', sans-serif;
   text-transform: uppercase;
   letter-spacing: -0.03em;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .gradient-pink-white {
-  background: linear-gradient(180deg, #FFFFFF 15%, #FDA4AF 75%, #F43F5E 100%);
+  background: linear-gradient(135deg, #BE123C 0%, #E11D48 45%, #F43F5E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-rose-gold {
-  background: linear-gradient(135deg, #FFFFFF 0%, #FFD1DC 45%, #F43F5E 100%);
+  background: linear-gradient(135deg, #9F1239 0%, #E11D48 50%, #FB7185 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* VOXEN Card & Container Styles */
+/* VOXEN Card & Container Styles in White-Pink Theme */
 .voxen-card {
-  background: #131417;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #FFFFFF;
+  border: 1px solid rgba(225, 29, 72, 0.12);
   border-radius: 1.25rem;
+  box-shadow: 0 4px 20px -2px rgba(225, 29, 72, 0.04);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .voxen-card:hover {
   border-color: rgba(244, 63, 94, 0.4);
-  background: #18191E;
+  box-shadow: 0 12px 30px -4px rgba(225, 29, 72, 0.10);
 }
 
 .voxen-pill {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(225, 29, 72, 0.18);
+  background: #FFFFFF;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-}
-
-.voxen-pill-hover:hover {
-  border-color: rgba(244, 63, 94, 0.6);
-  background: rgba(244, 63, 94, 0.12);
 }
 
 /* Ambient radial glow effect */
 .ambient-glow-pink {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(244, 63, 94, 0.15) 0%, rgba(244, 63, 94, 0) 70%);
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.08) 0%, rgba(244, 63, 94, 0) 70%);
   pointer-events: none;
 }
