@@ -1,16 +1,72 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { projectInfo } from '../data/projectData';
-import { MapPin, Mail, Phone, ArrowUp } from 'lucide-react';
+import { MapPin, Mail, Phone, ArrowUp, Send, Check } from 'lucide-react';
 
 export default function Footer() {
+  const [emailInput, setEmailInput] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (emailInput.trim()) {
+      setSubscribed(true);
+      setTimeout(() => {
+        setEmailInput('');
+        setSubscribed(false);
+      }, 4000);
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-brand-deep text-slate-400 text-xs border-t border-rose-900/40">
+    <footer className="bg-[#120710] text-slate-400 text-xs border-t border-rose-900/40">
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Top Banner: Never Miss an Episode (VOXEN style) */}
+      <div className="border-b border-white/10 bg-white/[0.02]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-1">
+              <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                Không Bỏ Lỡ Số Phát Sóng Nào Của ULIS Connect
+              </h3>
+              <p className="text-xs text-slate-400">
+                Nhận thông báo khi có tập Podcast mới, lịch phòng thu A6 và các buổi tư vấn tâm lý học đường.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubscribe} className="flex items-center gap-2 max-w-md w-full">
+              <input
+                type="text"
+                placeholder="Nhập email sinh viên (@vnu.edu.vn)..."
+                value={emailInput}
+                onChange={(e) => setEmailInput(e.target.value)}
+                className="flex-1 bg-white/5 border border-white/15 rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-rose-400 transition-colors font-mono"
+              />
+              <button
+                type="submit"
+                className="px-5 py-2.5 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 hover:opacity-95 text-white font-bold text-xs shrink-0 transition-transform active:scale-95 flex items-center gap-1.5 shadow-xs"
+              >
+                {subscribed ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Đã nhận!</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Đăng ký</span>
+                    <Send className="w-3.5 h-3.5" />
+                  </>
+                )}
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           
           {/* Brand Info (Col 5) */}
@@ -79,80 +135,77 @@ export default function Footer() {
                 <span>
                   <strong className="text-white block">Hotline nhóm trưởng:</strong>
                   <a href={`tel:${projectInfo.leader.phone}`} className="text-rose-300 hover:underline font-mono">
-                    {projectInfo.leader.phone} (Phùng Lê Hiền Anh)
+                    {projectInfo.leader.phone} ({projectInfo.leader.name})
                   </a>
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Quick Nav (Col 3) */}
+          {/* Navigation (Col 3) */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
               ĐIỀU HƯỚNG NHANH
             </h4>
 
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 pt-1 text-xs">
               <li>
-                <a href="#studio" className="hover:text-rose-300 transition-colors">
-                  • Mô phỏng phòng thu ảo
+                <a href="#studio" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Mô phỏng phòng thu ảo
                 </a>
               </li>
               <li>
-                <a href="#podcast" className="hover:text-rose-300 transition-colors">
-                  • Kho 4 tập Podcast chính thức
+                <a href="#podcast" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Kho 4 tập Podcast chính thức
                 </a>
               </li>
               <li>
-                <a href="#confession" className="hover:text-rose-300 transition-colors">
-                  • Hòm thư chia sẻ ẩn danh
+                <a href="#confession" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Hòm thư chia sẻ ẩn danh
                 </a>
               </li>
               <li>
-                <a href="#booking" className="hover:text-rose-300 transition-colors">
-                  • Đăng ký phòng thu Tòa A6
+                <a href="#booking" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Đăng ký phòng thu Tòa A6
                 </a>
               </li>
               <li>
-                <a href="#survey" className="hover:text-rose-300 transition-colors">
-                  • Báo cáo khảo sát thực nghiệm
+                <a href="#survey" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Báo cáo khảo sát thực nghiệm
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-rose-300 transition-colors">
-                  • Danh sách thành viên & Tài liệu
+                <a href="#about" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Danh sách thành viên & Tài liệu
                 </a>
               </li>
               <li>
-                <a href="#budget" className="hover:text-rose-300 transition-colors">
-                  • Bảng dự toán kinh phí 10.000.000đ
+                <a href="#budget" className="hover:text-rose-300 transition-colors flex items-center gap-1.5">
+                  <span className="text-rose-500">•</span> Bảng dự toán kinh phí 10.000.000đ
                 </a>
               </li>
             </ul>
           </div>
 
         </div>
-      </div>
 
-      <div className="border-t border-white/10 bg-black/40 py-6 px-4">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
-          <div>
-            © 2026 <strong>ULIS Connect</strong>. Đề án môn học Công nghệ thông tin và truyền thông - Nhóm 14.
-          </div>
-
+        {/* Bottom bar */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+          <p>© 2026 ULIS Connect. Đề án môn học Công nghệ thông tin và truyền thông – Nhóm 14.</p>
+          
           <div className="flex items-center gap-4">
-            <span className="text-rose-300/80">Thiết kế Minimalism & Modern Pink Gradient</span>
+            <span className="text-rose-400 font-medium">Thiết kế theo chuẩn VOXEN & Modern Pink Gradient</span>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-brand-rose hover:to-brand-pink hover:text-white text-slate-300 transition-all shadow-minimal"
-              title="Lên đầu trang"
+              className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-white transition-colors"
+              title="Cuộn lên đầu trang"
             >
-              <ArrowUp className="w-3.5 h-3.5" />
+              <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>
-      </div>
 
+      </div>
     </footer>
   );
 }
