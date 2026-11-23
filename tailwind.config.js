@@ -7,53 +7,55 @@ export default {
   theme: {
     extend: {
       colors: {
+        canvas: '#0B0C0E',         // VOXEN deep matte black
+        surface: {
+          DEFAULT: '#131417',     // VOXEN primary card surface
+          elevated: '#1A1B20',    // Raised card surface
+          subtle: '#101114',      // Deep card indent
+          hover: '#22232A',       // Hover surface
+        },
         brand: {
-          deep: '#14090F',      // Deepest Midnight Velvet Plum
-          dark: '#240E1B',      // Deep Berry Navy
-          plum: '#4A1535',      // Elegant Plum
-          berry: '#9F1239',     // Rich Berry Crimson
-          rose: '#E11D48',      // Vibrant Primary Rose
-          pink: '#F43F5E',      // Modern Coral Pink
-          blush: '#FB7185',     // Soft Accent Pink
-          pastel: '#FCE7F3',    // Light Pink Tint
-          soft: '#FFF0F5',      // Airy Blush Tint
-          light: '#FFF5F8',     // Creamy Soft Tint
-          card: '#FFFFFF',      // Pure Clean White Card
-          surface: '#FFFBFD',   // Base Minimalist Surface
+          pink: '#F43F5E',        // Vibrant Coral Pink
+          rose: '#E11D48',        // Rich Rose Accent
+          blush: '#FB7185',       // Soft Glow Pink
+          light: '#FFE4E6',       // Pure Pale Pink Tint
+          white: '#FFFFFF',       // Crisp White
+          muted: '#94A3B8',       // Muted typography
+          dark: '#0B0C0E',        // Dark canvas
         }
       },
       fontFamily: {
-        agbalumo: ['Agbalumo', 'cursive'],
+        heading: ['"Space Grotesk"', '"Be Vietnam Pro"', 'sans-serif'],
         sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
+        agbalumo: ['Agbalumo', 'cursive'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
       },
       backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'aurora-mesh': 'linear-gradient(135deg, #160812 0%, #290E20 40%, #4D1236 75%, #8B1E4F 100%)',
-        'subtle-mesh': 'radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.08) 0%, rgba(255, 255, 255, 0) 50%), radial-gradient(circle at 0% 100%, rgba(225, 29, 72, 0.04) 0%, rgba(255, 255, 255, 0) 50%)',
-        'hero-gradient': 'linear-gradient(180deg, #FFF0F5 0%, #FFFFFF 55%, #FFF8FA 100%)',
-        'glow-rose': 'linear-gradient(90deg, #E11D48 0%, #F43F5E 50%, #FB7185 100%)',
-        'pink-accent': 'linear-gradient(135deg, #FF6584 0%, #F43F5E 50%, #E11D48 100%)',
+        'voxen-gradient': 'linear-gradient(180deg, #0B0C0E 0%, #101114 50%, #0B0C0E 100%)',
+        'pink-white-glow': 'linear-gradient(135deg, #FFFFFF 0%, #FECDD3 50%, #F43F5E 100%)',
+        'pink-white-text': 'linear-gradient(180deg, #FFFFFF 20%, #FDA4AF 100%)',
+        'pink-accent': 'linear-gradient(135deg, #FF6584 0%, #F43F5E 50%, #BE123C 100%)',
+        'card-glow': 'radial-gradient(circle at 50% 0%, rgba(244, 63, 94, 0.12) 0%, rgba(255, 255, 255, 0.02) 60%, transparent 100%)',
       },
       boxShadow: {
-        'minimal': '0 1px 3px rgba(180, 20, 60, 0.04), 0 1px 2px rgba(180, 20, 60, 0.02)',
-        'clean': '0 4px 20px -2px rgba(180, 30, 80, 0.06)',
-        'elevated': '0 12px 36px -4px rgba(180, 30, 80, 0.10)',
-        'neon-rose': '0 0 25px rgba(244, 63, 94, 0.35)',
-        'neon-red': '0 0 20px rgba(239, 68, 68, 0.45)',
+        'voxen': '0 20px 40px -15px rgba(0, 0, 0, 0.7)',
+        'voxen-hover': '0 25px 50px -12px rgba(244, 63, 94, 0.25)',
+        'pink-glow': '0 0 30px rgba(244, 63, 94, 0.35)',
+        'subtle-glow': '0 0 20px rgba(255, 255, 255, 0.10)',
       },
       animation: {
-        'pulse-subtle': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'wave-bar': 'waveBar 1.4s ease-in-out infinite',
-        'float-slow': 'floatSlow 6s ease-in-out infinite',
+        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'wave-bar': 'waveBar 1.2s ease-in-out infinite',
+        'marquee': 'marquee 25s linear infinite',
       },
       keyframes: {
         waveBar: {
           '0%, 100%': { transform: 'scaleY(0.2)' },
           '50%': { transform: 'scaleY(1.0)' },
         },
-        floatSlow: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-6px)' },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
         }
       }
     },

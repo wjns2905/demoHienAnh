@@ -15,81 +15,74 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
 
   const navLinks = [
     { label: "Phòng thu", href: "#studio", icon: Mic },
-    { label: "Podcast", href: "#podcast", icon: Radio },
+    { label: "Episodes", href: "#episodes", icon: Radio },
+    { label: "Chuyên mục", href: "#genres", icon: Radio },
     { label: "Hòm thư", href: "#confession", icon: HeartHandshake },
     { label: "Đặt phòng A6", href: "#booking", icon: Calendar },
     { label: "Khảo sát", href: "#survey", icon: BarChart3 },
-    { label: "Về dự án", href: "#about", icon: Users },
+    { label: "Về đề án", href: "#about", icon: Users },
     { label: "Dự toán", href: "#budget", icon: DollarSign },
   ];
 
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/85 backdrop-blur-xl border-b border-rose-100/80 shadow-clean py-2.5' 
-        : 'bg-white/95 backdrop-blur-md border-b border-rose-100/60 py-3.5'
+        ? 'bg-[#0B0C0E]/90 backdrop-blur-xl border-b border-white/10 py-3 shadow-2xl' 
+        : 'bg-[#0B0C0E]/70 backdrop-blur-md border-b border-white/5 py-4'
     }`}>
-      {/* Slogan Topbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           
-          {/* Logo & Brand Identity */}
+          {/* Logo & Brand Identity (VOXEN Minimalist Style) */}
           <a href="#" className="flex items-center gap-3 group focus:outline-none">
-            <div className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-rose-50 via-white to-pink-50 p-1.5 border border-rose-200/80 shadow-xs transition-all duration-300 group-hover:border-rose-300 group-hover:shadow-md">
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-white/10 to-white/5 p-1.5 border border-white/15 shadow-sm transition-all duration-300 group-hover:border-pink-500/50 group-hover:scale-105">
               <img 
                 src="/assets/logo.svg" 
                 alt="ULIS Connect Logo" 
-                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
+                className="w-full h-full object-contain"
                 onError={(e) => { e.target.src = "/assets/logo.png"; }}
               />
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500 ring-2 ring-white"></span>
+              <span className="absolute -top-1 -right-1 flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
               </span>
             </div>
             
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="font-agbalumo text-xl sm:text-2xl gradient-text-brand tracking-wide">
-                  ULIS Connect
-                </span>
-                <span className="hidden sm:inline-block text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80">
-                  U-Podcast
-                </span>
-              </div>
-              <span className="text-[11px] text-slate-500 font-medium tracking-tight line-clamp-1">
-                Lắng nghe để thấu hiểu, kết nối để sẻ chia
+            <div className="flex items-center gap-2.5">
+              <span className="font-heading font-bold text-xl tracking-tight text-white group-hover:text-pink-300 transition-colors uppercase">
+                ULIS CONNECT
+              </span>
+              <span className="hidden md:inline-block text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded-full bg-white/5 text-pink-400 border border-white/10">
+                U-PODCAST
               </span>
             </div>
           </a>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-rose-50/60 p-1 rounded-full border border-rose-100/80 backdrop-blur-sm">
-            {navLinks.map((link) => {
-              return (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-brand-rose hover:bg-white rounded-full transition-all duration-200"
-                >
-                  {link.label}
-                </a>
-              );
-            })}
+          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="px-3.5 py-1.5 text-xs font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-full transition-all duration-200"
+              >
+                {link.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Quick Action Buttons */}
-          <div className="hidden sm:flex items-center gap-2.5">
+          {/* VOXEN Action Buttons */}
+          <div className="hidden sm:flex items-center gap-3">
             <button
               onClick={onOpenConfession}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-rose-50/50 border border-rose-200/80 rounded-full transition-all shadow-minimal hover:shadow-sm active:scale-98"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-slate-200 bg-white/5 hover:bg-white/10 hover:text-white border border-white/15 rounded-full transition-all active:scale-98"
             >
-              <HeartHandshake className="w-3.5 h-3.5 text-brand-pink" />
+              <HeartHandshake className="w-3.5 h-3.5 text-pink-400" />
               <span>Gửi tâm sự</span>
             </button>
             <button
               onClick={onOpenBooking}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-gradient-to-r from-brand-rose via-brand-pink to-brand-blush hover:opacity-95 rounded-full transition-all shadow-clean hover:shadow-elevated active:scale-98"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-slate-950 bg-gradient-to-r from-pink-300 via-rose-300 to-white hover:from-white hover:to-pink-200 rounded-full transition-all shadow-pink-glow active:scale-98"
             >
               <Calendar className="w-3.5 h-3.5" />
               <span>Đặt phòng A6</span>
@@ -100,7 +93,7 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
           <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 focus:outline-none transition-colors active:scale-95"
+              className="p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 focus:outline-none transition-colors"
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -113,7 +106,7 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-rose-100 bg-white/95 backdrop-blur-xl px-5 pt-4 pb-6 space-y-2 shadow-clean animate-fadeIn">
+        <div className="lg:hidden border-t border-white/10 bg-[#121316]/95 backdrop-blur-2xl px-5 pt-4 pb-6 space-y-2 shadow-2xl animate-fadeIn">
           {navLinks.map((link) => {
             const Icon = link.icon;
             return (
@@ -121,27 +114,27 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-slate-700 hover:text-brand-rose hover:bg-rose-50/60 rounded-xl transition-colors"
+                className="flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 text-brand-pink" />
+                  <Icon className="w-4 h-4 text-pink-400" />
                   <span>{link.label}</span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
               </a>
             );
           })}
-          <div className="pt-3 flex flex-col gap-2 border-t border-rose-100">
+          <div className="pt-3 flex flex-col gap-2 border-t border-white/10">
             <button
               onClick={() => { setMobileMenuOpen(false); onOpenConfession(); }}
-              className="w-full py-2.5 px-4 text-xs font-bold text-slate-700 bg-rose-50 hover:bg-rose-100/70 rounded-full transition-colors flex items-center justify-center gap-2 border border-rose-200/60"
+              className="w-full py-2.5 px-4 text-xs font-semibold text-slate-200 bg-white/5 hover:bg-white/10 rounded-full transition-colors flex items-center justify-center gap-2 border border-white/15"
             >
-              <HeartHandshake className="w-4 h-4 text-brand-pink" />
+              <HeartHandshake className="w-4 h-4 text-pink-400" />
               <span>Gửi tâm sự ẩn danh</span>
             </button>
             <button
               onClick={() => { setMobileMenuOpen(false); onOpenBooking(); }}
-              className="w-full py-2.5 px-4 text-xs font-bold text-white bg-gradient-to-r from-brand-rose via-brand-pink to-brand-blush rounded-full shadow-clean flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 text-xs font-bold text-slate-950 bg-gradient-to-r from-pink-300 via-rose-300 to-white rounded-full shadow-pink-glow flex items-center justify-center gap-2"
             >
               <Calendar className="w-4 h-4" />
               <span>Đăng ký phòng thu Tòa A6</span>

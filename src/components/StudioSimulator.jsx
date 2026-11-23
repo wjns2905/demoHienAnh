@@ -98,30 +98,18 @@ export default function StudioSimulator() {
     if (isAmbientPlaying && ambientNodesRef.current.length > 0) {
       const ambientGain = ambientNodesRef.current[0];
       if (ambientGain && ambientGain.gain && audioCtxRef.current) {
-        const target = (ch3Mute ? 0 : ch3Volume / 100) * (masterVolume / 100) * 0.15;
-        ambientGain.gain.setTargetAtTime(target, audioCtxRef.current.currentTime, 0.1);
+        const now = audioCtxRef.current.currentTime;
+        const targetVol = (ch3Mute ? 0 : ch3Volume / 100) * (masterVolume / 100) * 0.15;
+        ambientGain.gain.setTargetAtTime(targetVol, now, 0.1);
       }
     }
   }, [ch3Volume, ch3Mute, masterVolume, isAmbientPlaying]);
 
-  useEffect(() => {
-    return () => {
-      ambientNodesRef.current.forEach(node => {
-        try { node.stop ? node.stop() : node.disconnect(); } catch (e) {}
-      });
-      if (micStreamRef.current) {
-        micStreamRef.current.getTracks().forEach(t => t.stop());
-      }
-      if (micAnimRef.current) {
-        cancelAnimationFrame(micAnimRef.current);
-      }
-    };
-  }, []);
-
+  // Real Mic Testing using Web Audio API
   const toggleMicTest = async () => {
     if (isMicTesting) {
       if (micStreamRef.current) {
-        micStreamRef.current.getTracks().forEach(t => t.stop());
+        micStreamRef.current.getTracks().forEach(track => track.stop());
         micStreamRef.current = null;
       }
       if (micAnimRef.current) {
@@ -133,15 +121,17 @@ export default function StudioSimulator() {
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         micStreamRef.current = stream;
+        setIsMicTesting(true);
+
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const audioCtx = new AudioContext();
-        const source = audioCtx.createMediaStreamSource(stream);
-        const analyser = audioCtx.createAnalyser();
-        analyser.fftSize = 64;
+        const ctx = new AudioContext();
+        const source = ctx.createMediaStreamSource(stream);
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
         source.connect(analyser);
 
         const dataArray = new Uint8Array(analyser.frequencyBinCount);
-        const updateMicMeter = () => {
+        const updateLevel = () => {
           analyser.getByteFrequencyData(dataArray);
           let sum = 0;
           for (let i = 0; i < dataArray.length; i++) {
@@ -149,22 +139,21 @@ export default function StudioSimulator() {
           }
           const avg = sum / dataArray.length;
           setMicLevel(Math.min(100, Math.max(10, avg * 1.5)));
-          micAnimRef.current = requestAnimationFrame(updateMicMeter);
+          micAnimRef.current = requestAnimationFrame(updateLevel);
         };
-        updateMicMeter();
-        setIsMicTesting(true);
+        updateLevel();
       } catch (err) {
+        console.warn("Mic access not granted or unavailable, using simulated level", err);
         setIsMicTesting(true);
-        const simInterval = () => {
-          setMicLevel(35 + Math.random() * 45);
-          micAnimRef.current = requestAnimationFrame(simInterval);
-        };
-        simInterval();
+        const simInterval = setInterval(() => {
+          setMicLevel(Math.floor(25 + Math.random() * 55));
+        }, 150);
+        micAnimRef.current = simInterval;
       }
     }
   };
 
-  // Canvas Waveform Animation
+  // Oscilloscope Animation on Canvas
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -174,394 +163,343 @@ export default function StudioSimulator() {
 
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const width = canvas.width;
-      const height = canvas.height;
-      const centerY = height / 2;
 
-      const activeFactor = isOnAir ? (isAmbientPlaying || isMicTesting ? 1.0 : 0.4) : 0.1;
-
-      // Subtle minimalist grid
-      ctx.strokeStyle = 'rgba(244, 63, 94, 0.08)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < width; x += 48) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
-      }
-
-      // Primary modern rose-pink gradient wave
-      const grad = ctx.createLinearGradient(0, 0, width, 0);
-      grad.addColorStop(0, '#BE123C');
-      grad.addColorStop(0.5, '#F43F5E');
-      grad.addColorStop(1, '#FB7185');
+      const effectiveLevel = isMicTesting ? micLevel : (isAmbientPlaying ? 35 : 18);
+      const amp = (effectiveLevel / 100) * (canvas.height * 0.35);
 
       ctx.beginPath();
-      ctx.strokeStyle = isOnAir ? grad : '#4B2538';
       ctx.lineWidth = 2.5;
 
-      for (let x = 0; x < width; x++) {
-        const amplitude = 28 * activeFactor * (ch1Mute ? 0.2 : ch1Volume / 100);
-        const y = centerY + Math.sin(x * 0.025 + phase) * amplitude + Math.sin(x * 0.06 - phase * 0.4) * (amplitude * 0.35);
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+      // Gradient stroke
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+      gradient.addColorStop(0, '#E11D48');
+      gradient.addColorStop(0.5, '#F43F5E');
+      gradient.addColorStop(1, '#FDA4AF');
+      ctx.strokeStyle = gradient;
+
+      for (let x = 0; x < canvas.width; x++) {
+        const angle1 = (x / canvas.width) * Math.PI * 4 + phase;
+        const angle2 = (x / canvas.width) * Math.PI * 8 - phase * 1.2;
+        const y = canvas.height / 2 + Math.sin(angle1) * amp * 0.7 + Math.cos(angle2) * amp * 0.3;
+        if (x === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
       }
       ctx.stroke();
 
-      // Secondary fine harmonic wave
+      // Second harmonic wave
       ctx.beginPath();
-      ctx.strokeStyle = isOnAir ? 'rgba(251, 113, 133, 0.55)' : 'rgba(75, 45, 60, 0.3)';
-      ctx.lineWidth = 1.5;
-
-      for (let x = 0; x < width; x++) {
-        const amplitude = 18 * activeFactor * (ch2Mute ? 0.2 : ch2Volume / 100);
-        const y = centerY + Math.cos(x * 0.02 + phase * 1.1) * amplitude;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      for (let x = 0; x < canvas.width; x++) {
+        const angle = (x / canvas.width) * Math.PI * 6 + phase * 0.8;
+        const y = canvas.height / 2 + Math.sin(angle) * amp * 0.4;
+        if (x === 0) {
+          ctx.moveTo(x, y);
+        } else {
+          ctx.lineTo(x, y);
+        }
       }
       ctx.stroke();
 
-      phase += 0.045 * (isOnAir ? 1 : 0.2);
+      phase += (isMicTesting ? 0.08 : 0.03);
       animationFrameId = requestAnimationFrame(render);
     };
 
     render();
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [isOnAir, isAmbientPlaying, isMicTesting, ch1Volume, ch2Volume, ch1Mute, ch2Mute]);
 
-  const themeGradients = {
-    warm: "from-[#180813] via-[#280D20] to-[#12050E]",
-    night: "from-[#10040D] via-[#1D0817] to-[#0A0308]",
-    studio: "from-[#220B1B] via-[#35102A] to-[#180813]"
-  };
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+    };
+  }, [isMicTesting, micLevel, isAmbientPlaying]);
 
   return (
-    <section id="studio" className="py-24 bg-brand-deep text-white relative overflow-hidden">
-      {/* Background radial atmosphere */}
-      <div className={`absolute inset-0 bg-gradient-to-b ${themeGradients[ambientTheme]} opacity-95 transition-all duration-700 pointer-events-none`} />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-rose-500/8 rounded-full blur-[140px] pointer-events-none" />
+    <section id="studio" className="py-24 bg-[#0B0C0E] relative overflow-hidden border-t border-white/5">
+      {/* Background radial glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-rose-500/8 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Section Header */}
+        {/* Header (VOXEN Style) */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold uppercase tracking-wider mb-3 backdrop-blur-md">
-            <Radio className="w-3.5 h-3.5 text-rose-400" />
-            <span>Phòng thu tương tác (Online Studio Simulator)</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/5 border border-white/10 text-pink-400 text-xs font-mono font-medium uppercase tracking-widest mb-3">
+            <Radio className="w-3.5 h-3.5" />
+            <span>ONLINE STUDIO SIMULATOR</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Mô Phỏng Phòng Thu ULIS Connect
+          <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+            MÔ PHỎNG PHÒNG THU TÒA A6
           </h2>
-          <p className="mt-3 text-rose-100/70 text-sm sm:text-base leading-relaxed">
-            Mô phỏng không gian cách âm tại <span className="text-rose-300 font-medium">Tầng 3 - Tòa A6</span> trường Đại học Ngoại ngữ. Tự do tương tác với bảng mixer, thử micro và kích hoạt âm thanh thư giãn.
+          <p className="mt-3 text-slate-400 text-xs sm:text-sm font-sans leading-relaxed">
+            Trải nghiệm điều khiển bàn mixer chuyên nghiệp, đo mức micro và kích hoạt không gian âm thanh thư giãn chuẩn bị cho buổi ghi phát thanh thực tế.
           </p>
         </div>
 
-        {/* Master Console Container with Minimalist Glass Edge */}
-        <div className="rounded-3xl bg-black/60 border border-rose-500/20 shadow-elevated p-6 sm:p-9 backdrop-blur-2xl">
+        {/* Studio Console Container */}
+        <div className="voxen-card p-6 sm:p-9 border border-white/15 bg-gradient-to-b from-[#15161B] to-[#0E0F12] shadow-voxen">
           
           {/* Top Control Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
-            
-            {/* ON AIR Badge Toggle */}
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setIsOnAir(!isOnAir)}
-                className={`relative px-4 py-2 rounded-full font-bold tracking-wider text-xs flex items-center gap-2.5 transition-all shadow-minimal active:scale-95 ${
-                  isOnAir 
-                    ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-neon-rose border border-rose-400/80' 
-                    : 'bg-white/10 text-slate-400 border border-white/10'
+                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all shadow-sm ${
+                  isOnAir
+                    ? 'bg-rose-500 text-white shadow-pink-glow'
+                    : 'bg-white/10 text-slate-400'
                 }`}
               >
-                <span className={`w-2 h-2 rounded-full ${isOnAir ? 'bg-white animate-ping' : 'bg-slate-500'}`} />
-                <span>{isOnAir ? 'ON AIR' : 'OFF AIR'}</span>
+                <span className={`w-2 h-2 rounded-full bg-white ${isOnAir ? 'animate-ping' : ''}`} />
+                <span>ON AIR</span>
               </button>
-              <span className="text-xs text-rose-200/60 hidden sm:inline font-mono">
-                {isOnAir ? 'STATUS: RECORDING READY' : 'STATUS: STANDBY'}
+              <span className="text-xs font-mono text-slate-400 hidden sm:inline">
+                STATUS: {isOnAir ? 'RECORDING READY' : 'STANDBY'}
               </span>
             </div>
 
-            {/* Atmosphere Presets */}
-            <div className="flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 backdrop-blur-md">
-              <button
-                onClick={() => setAmbientTheme('warm')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  ambientTheme === 'warm' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40 shadow-minimal' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Coffee className="w-3.5 h-3.5" />
-                <span>Ấm cúng</span>
-              </button>
-              <button
-                onClick={() => setAmbientTheme('night')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  ambientTheme === 'night' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40 shadow-minimal' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Moon className="w-3.5 h-3.5" />
-                <span>Trầm lắng</span>
-              </button>
-              <button
-                onClick={() => setAmbientTheme('studio')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  ambientTheme === 'studio' ? 'bg-pink-500/20 text-pink-300 border border-pink-500/40 shadow-minimal' : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Sun className="w-3.5 h-3.5" />
-                <span>Chuyên nghiệp</span>
-              </button>
-            </div>
-
-            {/* Ambient Sound Trigger */}
-            <button
-              onClick={toggleAmbientSound}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all border ${
-                isAmbientPlaying
-                  ? 'bg-gradient-to-r from-rose-400 to-pink-500 text-white border-rose-300 shadow-neon-rose'
-                  : 'bg-white/5 text-rose-300 border-white/15 hover:bg-white/10'
-              }`}
-            >
-              <Music className={`w-3.5 h-3.5 ${isAmbientPlaying ? 'animate-bounce' : ''}`} />
-              <span>{isAmbientPlaying ? 'Đang phát Lo-Fi (Tắt)' : 'Bật nhạc Lo-Fi phòng thu'}</span>
-            </button>
-
-          </div>
-
-          {/* Central Waveform & Live Monitor */}
-          <div className="grid lg:grid-cols-12 gap-8 my-8 items-center">
-            
-            {/* Waveform Visualizer (Col 7) */}
-            <div className="lg:col-span-7 space-y-4">
-              <div className="rounded-2xl bg-black/40 border border-white/10 p-4.5 backdrop-blur-md overflow-hidden">
-                <div className="flex items-center justify-between text-xs text-rose-200/70 pb-2.5 border-b border-white/5 font-mono">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-                    <span>MASTER WAVE OSCILLOSCOPE</span>
-                  </div>
-                  <span className="text-rose-400 text-[11px]">48.0 kHz • 24-bit PCM</span>
-                </div>
-                
-                {/* Oscilloscope Canvas */}
-                <div className="relative h-44 w-full flex items-center justify-center">
-                  <canvas
-                    ref={canvasRef}
-                    width={600}
-                    height={176}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute bottom-2 right-3 pointer-events-none">
-                    <span className="text-[10px] font-agbalumo text-rose-400/40 tracking-widest uppercase">ULIS Connect</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-white/5 font-mono">
-                  <span>ROOM: STUDIO A6-03</span>
-                  <span>CARDIOID CONDENSER PODMIC</span>
-                </div>
+            {/* Presets & Ambient Audio Trigger */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 text-xs">
+                <button
+                  onClick={() => setAmbientTheme('warm')}
+                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
+                    ambientTheme === 'warm' ? 'bg-pink-500 text-white font-bold' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Coffee className="w-3 h-3" />
+                  <span>Ấm cúng</span>
+                </button>
+                <button
+                  onClick={() => setAmbientTheme('night')}
+                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
+                    ambientTheme === 'night' ? 'bg-pink-500 text-white font-bold' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Moon className="w-3 h-3" />
+                  <span>Trầm lắng</span>
+                </button>
+                <button
+                  onClick={() => setAmbientTheme('studio')}
+                  className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 ${
+                    ambientTheme === 'studio' ? 'bg-pink-500 text-white font-bold' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <Sun className="w-3 h-3" />
+                  <span>Chuyên nghiệp</span>
+                </button>
               </div>
 
-              {/* Mic Voice Test Widget */}
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-md">
-                <div className="flex items-center gap-3">
-                  <button
-                    onClick={toggleMicTest}
-                    className={`p-3 rounded-full transition-all ${
-                      isMicTesting
-                        ? 'bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold shadow-neon-rose'
-                        : 'bg-white/10 text-slate-300 hover:text-white hover:bg-white/15'
-                    }`}
-                  >
-                    {isMicTesting ? <Mic className="w-4 h-4 animate-pulse" /> : <MicOff className="w-4 h-4" />}
-                  </button>
-                  <div>
-                    <h4 className="text-xs font-bold text-white">Kiểm tra Micro thực tế</h4>
-                    <p className="text-[11px] text-slate-400">
-                      {isMicTesting ? 'Nói vào mic của bạn để đo mức âm lượng thu' : 'Nhấn nút để thử micro trước buổi ghi'}
-                    </p>
-                  </div>
-                </div>
+              <button
+                onClick={toggleAmbientSound}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition-all ${
+                  isAmbientPlaying
+                    ? 'bg-pink-500 text-white shadow-pink-glow'
+                    : 'bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10'
+                }`}
+              >
+                <Music className="w-3.5 h-3.5" />
+                <span>{isAmbientPlaying ? 'Tắt BGM' : 'Bật nhạc Lo-Fi phòng thu'}</span>
+              </button>
+            </div>
+          </div>
 
-                {/* Minimalist VU Meter */}
-                <div className="w-full sm:w-48 space-y-1">
-                  <div className="flex justify-between text-[10px] text-slate-500 font-mono">
-                    <span>-40dB</span>
-                    <span>-12dB</span>
-                    <span className="text-rose-400">0dB</span>
-                  </div>
-                  <div className="h-2 w-full bg-black/60 rounded-full overflow-hidden p-0.5 border border-white/10">
+          {/* Oscilloscope & Studio Hardware Specs */}
+          <div className="grid lg:grid-cols-12 gap-6 my-8">
+            
+            {/* Visualizer Oscilloscope Canvas (Col 7) */}
+            <div className="lg:col-span-7 bg-[#0B0C0E] rounded-2xl p-4 sm:p-5 border border-white/10 flex flex-col justify-between">
+              <div className="flex items-center justify-between text-xs font-mono text-slate-400 pb-2 border-b border-white/5">
+                <span className="flex items-center gap-1.5 text-pink-300">
+                  <span className="w-2 h-2 rounded-full bg-pink-500 animate-pulse" />
+                  MASTER WAVE OSCILLOSCOPE
+                </span>
+                <span>48.0 kHz • 24-bit PCM</span>
+              </div>
+
+              <div className="py-4 flex items-center justify-center">
+                <canvas 
+                  ref={canvasRef} 
+                  width={560} 
+                  height={130} 
+                  className="w-full h-28 object-contain"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/5">
+                <button
+                  onClick={toggleMicTest}
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all ${
+                    isMicTesting
+                      ? 'bg-pink-500 text-white shadow-pink-glow'
+                      : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
+                  }`}
+                >
+                  {isMicTesting ? <Mic className="w-3.5 h-3.5 animate-pulse" /> : <MicOff className="w-3.5 h-3.5" />}
+                  <span>{isMicTesting ? 'Đang kiểm tra Micro...' : 'Kiểm tra Micro thực tế'}</span>
+                </button>
+
+                {/* VU Meter */}
+                <div className="flex items-center gap-2 font-mono text-[11px] text-slate-400">
+                  <span>VU:</span>
+                  <div className="w-32 h-2.5 bg-white/10 rounded-full overflow-hidden flex">
                     <div 
-                      className={`h-full rounded-full transition-all duration-75 ${
-                        micLevel > 80 ? 'bg-rose-500' : micLevel > 50 ? 'bg-pink-400' : 'bg-rose-400'
-                      }`}
-                      style={{ width: `${isMicTesting ? micLevel : 10}%` }}
+                      className="bg-gradient-to-r from-pink-500 to-rose-400 h-full transition-all duration-100"
+                      style={{ width: `${isMicTesting ? micLevel : (isAmbientPlaying ? 40 : 15)}%` }}
                     />
                   </div>
+                  <span className="text-pink-400">{Math.round(isMicTesting ? micLevel : (isAmbientPlaying ? 40 : 15))}%</span>
                 </div>
               </div>
             </div>
 
-            {/* Studio Specifications & Standards (Col 5) */}
-            <div className="lg:col-span-5 space-y-4">
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-3.5 backdrop-blur-md">
-                <div className="flex items-center gap-2 text-rose-300 text-xs font-bold uppercase tracking-wider">
+            {/* Hardware Specifications (Col 5) */}
+            <div className="lg:col-span-5 bg-[#0B0C0E] rounded-2xl p-5 border border-white/10 flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-pink-400 pb-2 border-b border-white/5">
                   <Sliders className="w-4 h-4" />
-                  <span>Tiêu Chuẩn Thiết Bị Phòng Thu A6</span>
+                  <span>TIÊU CHUẨN THIẾT BỊ PHÒNG THU A6</span>
                 </div>
-                
-                <ul className="space-y-3 text-xs text-slate-300 leading-relaxed">
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0" />
+
+                <ul className="space-y-2.5 text-xs text-slate-300 font-sans">
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
                     <span><strong>Không gian tiêu chuẩn:</strong> Phòng thu cách âm tại Tầng 3 - Tòa A6, nhiệt độ và ánh sáng êm dịu.</span>
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
                     <span><strong>Micro thu âm:</strong> Cặp mic Rode PodMic lọc âm nền, tối ưu cho giọng nói ấm áp.</span>
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0" />
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
                     <span><strong>Tai nghe kiểm âm:</strong> Audio Technica M40x theo dõi âm lượng chuẩn xác.</span>
                   </li>
-                  <li className="flex items-start gap-2.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0" />
-                    <span><strong>Bảo trợ học thuật:</strong> Trung tâm UPC & Khoa Tâm lý - GD Khai phóng bảo trợ chuyên môn.</span>
+                  <li className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 mt-1.5 shrink-0" />
+                    <span><strong>Bảo trợ học thuật:</strong> Trung tâm UPC & Khoa Tâm lý - GD Khai phóng.</span>
                   </li>
                 </ul>
+              </div>
 
-                <div className="pt-3 border-t border-white/10 text-[11px] text-rose-200/80 italic font-mono">
-                  * Quy mô 4 người/ca (Host, Khách mời, Kỹ thuật, Hậu cần) theo đề án.
-                </div>
+              <div className="pt-3 border-t border-white/5 text-[11px] font-mono text-slate-400">
+                * Quy mô 4 người/ca (Host, khách mời, kỹ thuật, hậu cần) theo đề án.
               </div>
             </div>
 
           </div>
 
-          {/* 4-Channel Minimalist Studio Mixer */}
-          <div className="mt-6 pt-6 border-t border-white/10">
+          {/* 4-Channel Hardware Mixer Console */}
+          <div>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-2">
-                <Sliders className="w-3.5 h-3.5 text-rose-400" />
-                <span>Bàn Trộn Âm Thanh (4-Channel Hardware Mixer)</span>
-              </h3>
-              <span className="text-[11px] text-slate-500 font-mono">ANALOG FADER CONSOLE</span>
+              <span className="text-xs font-mono font-bold tracking-wider text-white uppercase flex items-center gap-2">
+                <Sliders className="w-3.5 h-3.5 text-pink-400" />
+                BÀN TRỘN ÂM THANH (4-CHANNEL HARDWARE MIXER)
+              </span>
+              <span className="text-[10px] font-mono text-slate-400">ANALOG FADER CONSOLE</span>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               
-              {/* CH 1: Host Mic */}
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col items-center backdrop-blur-md">
-                <span className="text-xs font-bold text-rose-300 mb-0.5">CH 1: HOST MIC</span>
-                <span className="text-[10px] text-slate-400 mb-3">Hiền Anh / Phương Anh</span>
-                
-                <div className="h-28 flex items-center justify-center my-2">
+              {/* CH1: Host Mic */}
+              <div className="bg-[#0B0C0E] p-4 rounded-xl border border-white/10 space-y-3 text-center">
+                <span className="text-[11px] font-mono font-bold text-pink-300 block">CH 1: HOST MIC</span>
+                <p className="text-[10px] text-slate-400">Hiền Anh / Phương Anh</p>
+                <div className="py-2 flex justify-center">
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={ch1Mute ? 0 : ch1Volume}
                     onChange={(e) => setCh1Volume(Number(e.target.value))}
-                    disabled={ch1Mute}
-                    className="w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-500 -rotate-90"
+                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
                   />
                 </div>
-                
-                <div className="text-xs font-mono text-slate-300 mt-2 mb-2">
-                  {ch1Mute ? 'MUTED' : `${ch1Volume}%`}
+                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>{ch1Mute ? '0%' : `${ch1Volume}%`}</span>
+                  <button
+                    onClick={() => setCh1Mute(!ch1Mute)}
+                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
+                      ch1Mute ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {ch1Mute ? 'MUTED' : 'MUTE'}
+                  </button>
                 </div>
-                
-                <button
-                  onClick={() => setCh1Mute(!ch1Mute)}
-                  className={`w-full py-1 text-[11px] font-semibold rounded-full transition-colors ${
-                    ch1Mute ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-white/10 text-slate-300 hover:bg-white/15'
-                  }`}
-                >
-                  {ch1Mute ? 'Muted' : 'Mute'}
-                </button>
               </div>
 
-              {/* CH 2: Guest Mic */}
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col items-center backdrop-blur-md">
-                <span className="text-xs font-bold text-pink-300 mb-0.5">CH 2: GUEST MIC</span>
-                <span className="text-[10px] text-slate-400 mb-3">Chuyên gia / Khách mời</span>
-                
-                <div className="h-28 flex items-center justify-center my-2">
+              {/* CH2: Guest Mic */}
+              <div className="bg-[#0B0C0E] p-4 rounded-xl border border-white/10 space-y-3 text-center">
+                <span className="text-[11px] font-mono font-bold text-pink-300 block">CH 2: GUEST MIC</span>
+                <p className="text-[10px] text-slate-400">Chuyên gia / Khách mời</p>
+                <div className="py-2 flex justify-center">
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={ch2Mute ? 0 : ch2Volume}
                     onChange={(e) => setCh2Volume(Number(e.target.value))}
-                    disabled={ch2Mute}
-                    className="w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-pink-400 -rotate-90"
+                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
                   />
                 </div>
-                
-                <div className="text-xs font-mono text-slate-300 mt-2 mb-2">
-                  {ch2Mute ? 'MUTED' : `${ch2Volume}%`}
+                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>{ch2Mute ? '0%' : `${ch2Volume}%`}</span>
+                  <button
+                    onClick={() => setCh2Mute(!ch2Mute)}
+                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
+                      ch2Mute ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {ch2Mute ? 'MUTED' : 'MUTE'}
+                  </button>
                 </div>
-                
-                <button
-                  onClick={() => setCh2Mute(!ch2Mute)}
-                  className={`w-full py-1 text-[11px] font-semibold rounded-full transition-colors ${
-                    ch2Mute ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-white/10 text-slate-300 hover:bg-white/15'
-                  }`}
-                >
-                  {ch2Mute ? 'Muted' : 'Mute'}
-                </button>
               </div>
 
-              {/* CH 3: Lo-Fi Music */}
-              <div className="rounded-2xl bg-white/5 border border-white/10 p-4 flex flex-col items-center backdrop-blur-md">
-                <span className="text-xs font-bold text-rose-200 mb-0.5">CH 3: LO-FI / BGM</span>
-                <span className="text-[10px] text-slate-400 mb-3">Giai điệu thư giãn</span>
-                
-                <div className="h-28 flex items-center justify-center my-2">
+              {/* CH3: Lo-Fi Music */}
+              <div className="bg-[#0B0C0E] p-4 rounded-xl border border-white/10 space-y-3 text-center">
+                <span className="text-[11px] font-mono font-bold text-pink-300 block">CH 3: LO-FI / BGM</span>
+                <p className="text-[10px] text-slate-400">Giai điệu thư giãn</p>
+                <div className="py-2 flex justify-center">
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={ch3Mute ? 0 : ch3Volume}
                     onChange={(e) => setCh3Volume(Number(e.target.value))}
-                    disabled={ch3Mute}
-                    className="w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-400 -rotate-90"
+                    className="w-full h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
                   />
                 </div>
-                
-                <div className="text-xs font-mono text-slate-300 mt-2 mb-2">
-                  {ch3Mute ? 'MUTED' : `${ch3Volume}%`}
+                <div className="flex items-center justify-between text-xs font-mono text-slate-400">
+                  <span>{ch3Mute ? '0%' : `${ch3Volume}%`}</span>
+                  <button
+                    onClick={() => setCh3Mute(!ch3Mute)}
+                    className={`px-2.5 py-0.5 rounded text-[10px] font-mono transition-colors ${
+                      ch3Mute ? 'bg-rose-500 text-white' : 'bg-white/5 text-slate-400 hover:text-white'
+                    }`}
+                  >
+                    {ch3Mute ? 'MUTED' : 'MUTE'}
+                  </button>
                 </div>
-                
-                <button
-                  onClick={() => setCh3Mute(!ch3Mute)}
-                  className={`w-full py-1 text-[11px] font-semibold rounded-full transition-colors ${
-                    ch3Mute ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-white/10 text-slate-300 hover:bg-white/15'
-                  }`}
-                >
-                  {ch3Mute ? 'Muted' : 'Mute'}
-                </button>
               </div>
 
-              {/* Master Gain */}
-              <div className="rounded-2xl bg-white/5 border border-rose-500/30 p-4 flex flex-col items-center backdrop-blur-md">
-                <span className="text-xs font-bold text-rose-300 mb-0.5">MASTER OUTPUT</span>
-                <span className="text-[10px] text-slate-400 mb-3">Âm lượng tổng</span>
-                
-                <div className="h-28 flex items-center justify-center my-2">
+              {/* Master Output */}
+              <div className="bg-[#181920] p-4 rounded-xl border border-pink-500/30 space-y-3 text-center shadow-sm">
+                <span className="text-[11px] font-mono font-bold text-white block">MASTER OUTPUT</span>
+                <p className="text-[10px] text-pink-400">Âm lượng tổng</p>
+                <div className="py-2 flex justify-center">
                   <input
                     type="range"
                     min="0"
                     max="100"
                     value={masterVolume}
                     onChange={(e) => setMasterVolume(Number(e.target.value))}
-                    className="w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-rose-500 -rotate-90"
+                    className="w-full h-1.5 bg-white/20 rounded-lg appearance-none cursor-pointer accent-pink-400"
                   />
                 </div>
-                
-                <div className="text-xs font-mono text-slate-300 mt-2 mb-2">
-                  {masterVolume}%
-                </div>
-                
-                <div className="w-full py-1 text-[11px] font-semibold rounded-full bg-rose-500/20 text-rose-300 text-center border border-rose-500/30">
-                  LIVE OUT
+                <div className="flex items-center justify-between text-xs font-mono text-slate-300">
+                  <span>{masterVolume}%</span>
+                  <span className="px-2.5 py-0.5 rounded text-[10px] font-mono bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                    LIVE OUT
+                  </span>
                 </div>
               </div>
 

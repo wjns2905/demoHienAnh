@@ -1,355 +1,359 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { sampleConfessions } from '../data/projectData';
-import { HeartHandshake, Send, ShieldCheck, Heart, MessageCircle, CheckCircle2, UserX, Lock, Sparkles, Inbox } from 'lucide-react';
+import { HeartHandshake, Send, ShieldCheck, Heart, MessageCircle, Sparkles, Filter, CheckCircle2, Quote, User, ArrowRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function ConfessionBox() {
-  const [confessions, setConfessions] = useState([]);
-  const [selectedTopic, setSelectedTopic] = useState('Tất cả');
-
-  const [isAnonymous, setIsAnonymous] = useState(true);
-  const [authorName, setAuthorName] = useState('');
-  const [major, setMajor] = useState('NN&VH Anh');
-  const [topic, setTopic] = useState('Áp lực học tập');
-  const [content, setContent] = useState('');
-  const [allowBroadcast, setAllowBroadcast] = useState(true);
+  const [confessions, setConfessions] = useState(sampleConfessions);
+  const [formData, setFormData] = useState({
+    faculty: 'Khoa NN&VH Anh',
+    topic: 'Áp lực học tập & Thi cử',
+    content: '',
+    isAnonymous: true,
+    consentShare: true
+  });
+  const [activeCategory, setActiveCategory] = useState('all');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [likedConfessions, setLikedConfessions] = useState({});
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
-  useEffect(() => {
-    const saved = localStorage.getItem('ulis_connect_confessions');
-    if (saved) {
-      try {
-        setConfessions(JSON.parse(saved));
-      } catch (e) {
-        setConfessions(sampleConfessions);
-      }
-    } else {
-      setConfessions(sampleConfessions);
+  // VOXEN Testimonials
+  const testimonials = [
+    {
+      name: "Minh Thư",
+      role: "Sinh viên K57 - Khoa NN&VH Anh",
+      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      quote: "Lắng nghe tập 01 về Tân sinh viên giúp mình nhận ra cảm giác lạc lõng tuần đầu đại học là hoàn toàn bình thường. Không gian ấm áp của ULIS Connect đã trở thành nơi trú ẩn tinh thần của mình sau những giờ học căng thẳng."
+    },
+    {
+      name: "Đức Trọng",
+      role: "Sinh viên K56 - Khoa NN&VH Đức",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+      quote: "Tập Podcast 02 phân tích bẫy so sánh trên mạng xã hội cực kỳ thuyết phục và khoa học. Mình đã học được cách định vị giá trị của riêng mình mà không cần phải chạy đua điểm số mù quáng."
+    },
+    {
+      name: "Hải Yến",
+      role: "Sinh viên K55 - Khoa NN&VH Nhật Bản",
+      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
+      quote: "Những lời khuyên về ma trận ưu tiên và cân bằng việc làm thêm trong tập 04 như một chiếc phao cứu sinh cho mình giữa mùa thi cử và deadline công ty dồn dập."
+    },
+    {
+      name: "ThS. Nguyễn Hoàng Nam",
+      role: "Cố vấn học tập - Khoa Tâm lý",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+      quote: "Một đề án sinh viên xuất sắc! Sự kết hợp giữa công nghệ truyền thông hiện đại và tư vấn tâm lý học đường đã mở ra kênh kết nối thực chất, thấu cảm và chuyên nghiệp."
+    },
+    {
+      name: "Thảo Vy",
+      role: "Sinh viên K58 - Khoa NN&VH Trung",
+      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80",
+      quote: "Hòm thư tâm sự ẩn danh kết nối trực tiếp với các số phát sóng tạo cảm giác an toàn tuyệt đối. Mình thấy tiếng nói của mình được lắng nghe và tôn trọng."
     }
-  }, []);
+  ];
+
+  const handleLike = (id) => {
+    setLikedConfessions(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+    setConfessions(prev => prev.map(item => {
+      if (item.id === id) {
+        return {
+          ...item,
+          likes: likedConfessions[id] ? item.likes - 1 : item.likes + 1
+        };
+      }
+      return item;
+    }));
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!content.trim()) {
-      setErrorMessage('Vui lòng nhập nội dung tâm sự trước khi gửi.');
-      return;
-    }
-    if (content.trim().length < 10) {
-      setErrorMessage('Nội dung quá ngắn (tối thiểu 10 ký tự) để chúng mình thấu hiểu bạn.');
-      return;
-    }
-    setErrorMessage('');
+    if (!formData.content.trim()) return;
 
     const newConfession = {
       id: `cf-${Date.now()}`,
-      author: isAnonymous 
-        ? `Sinh viên ẩn danh (${major || 'Khoa giấu tên'})` 
-        : `${authorName.trim() || 'Sinh viên'} (${major})`,
-      date: new Date().toLocaleDateString('vi-VN'),
-      topic: topic,
-      content: content.trim(),
-      reply: "Cảm ơn bạn đã can đảm trải lòng cùng ULIS Connect. Nhóm 14 và các thầy cô tư vấn tâm lý UPC đã ghi nhận tâm tư của bạn và sẽ đồng hành cùng bạn trong các số podcast sắp tới!",
+      author: formData.isAnonymous ? `Sinh viên ẩn danh (${formData.faculty})` : `Bạn sinh viên (${formData.faculty})`,
+      date: 'Vừa xong',
+      topic: formData.topic,
+      content: formData.content,
+      reply: 'Cảm ơn bạn đã can đảm chia sẻ. Ban biên tập U-Podcast và cố vấn tâm lý UPC đã ghi nhận câu chuyện của bạn để chuẩn bị cho các số phát sóng tiếp theo!',
       likes: 1
     };
 
-    const updated = [newConfession, ...confessions];
-    setConfessions(updated);
-    localStorage.setItem('ulis_connect_confessions', JSON.stringify(updated));
+    setConfessions([newConfession, ...confessions]);
+    setIsSubmitted(true);
+    setFormData({
+      ...formData,
+      content: ''
+    });
 
     try {
       confetti({
         particleCount: 70,
-        spread: 50,
+        spread: 60,
         origin: { y: 0.7 }
       });
     } catch (err) {}
 
-    setIsSubmitted(true);
-    setContent('');
-    setTimeout(() => {
-      setIsSubmitted(false);
-    }, 5000);
+    setTimeout(() => setIsSubmitted(false), 5000);
   };
 
-  const handleLike = (id) => {
-    const updated = confessions.map(c => {
-      if (c.id === id) {
-        return { ...c, likes: c.likes + 1 };
-      }
-      return c;
-    });
-    setConfessions(updated);
-    localStorage.setItem('ulis_connect_confessions', JSON.stringify(updated));
-  };
-
-  const topicsList = [
-    'Tất cả',
-    'Áp lực học tập',
-    'Định hướng tương lai',
-    'Tình bạn & Mối quan hệ',
-    'Cảm xúc bản thân',
-    'Tài chính sinh viên'
-  ];
-
-  const filteredConfessions = selectedTopic === 'Tất cả'
-    ? confessions
-    : confessions.filter(c => c.topic === selectedTopic);
+  const filteredConfessions = activeCategory === 'all' 
+    ? confessions 
+    : confessions.filter(c => c.topic.toLowerCase().includes(activeCategory.toLowerCase()));
 
   return (
-    <section id="confession" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="confession" className="py-24 bg-[#0B0C0E] relative overflow-hidden border-t border-white/5">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-semibold uppercase tracking-wider mb-3 border border-rose-200/80">
-            <HeartHandshake className="w-3.5 h-3.5 text-brand-pink" />
-            <span>Hòm thư an toàn (Safe Confession Box)</span>
+        {/* ========================================================================= */}
+        {/* VOXEN SIGNATURE: "HEAR FROM OUR AUDIENCE" (Testimonial Architecture)      */}
+        {/* ========================================================================= */}
+        <div className="mb-24 pb-16 border-b border-white/10">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-xs font-mono font-medium text-pink-400 uppercase tracking-widest block mb-2">
+              ✦ TESTIMONIALS
+            </span>
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
+              HEAR FROM OUR AUDIENCE
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-400 mt-3 font-sans">
+              Cảm nhận và phản hồi thực tế từ các thính giả sinh viên và giảng viên đồng hành cùng ULIS Connect.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Nơi Trút Bỏ Muộn Phiền & Đồng Cảm
-          </h2>
-          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Bạn đang chịu áp lực học tập, định hướng nghề nghiệp hay trăn trở trong mối quan hệ? Mọi chia sẻ của bạn được cam kết <strong className="text-brand-rose">bảo mật và ẩn danh 100%</strong>.
-          </p>
+
+          {/* VOXEN Split Testimonial Layout (Photo Left + Big Quote Right) */}
+          <div className="voxen-card p-6 sm:p-10 border border-white/15 bg-gradient-to-r from-[#14151B] to-[#181920] shadow-voxen grid md:grid-cols-12 gap-8 items-center">
+            
+            {/* Listener Photo (Col 5) */}
+            <div className="md:col-span-5 relative rounded-2xl overflow-hidden aspect-square max-h-[380px] bg-slate-900 border border-white/10">
+              <img 
+                src={testimonials[activeTestimonial].avatar} 
+                alt={testimonials[activeTestimonial].name} 
+                className="w-full h-full object-cover transition-all duration-500"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5">
+                <h4 className="font-heading font-bold text-lg text-white uppercase tracking-tight">
+                  {testimonials[activeTestimonial].name}
+                </h4>
+                <p className="text-xs font-mono text-pink-300">
+                  {testimonials[activeTestimonial].role}
+                </p>
+              </div>
+            </div>
+
+            {/* Quote Details (Col 7) */}
+            <div className="md:col-span-7 space-y-6">
+              <Quote className="w-12 h-12 text-pink-400/40" />
+
+              <blockquote className="font-heading text-lg sm:text-2xl font-medium text-white leading-relaxed tracking-tight">
+                “{testimonials[activeTestimonial].quote}”
+              </blockquote>
+
+              <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                <div className="text-xs font-mono text-slate-400">
+                  <span className="text-pink-400 font-bold">{activeTestimonial + 1}</span> / {testimonials.length}
+                </div>
+
+                {/* Avatar Switcher */}
+                <div className="flex items-center gap-2">
+                  {testimonials.map((t, idx) => (
+                    <button
+                      key={idx}
+                      onClick={() => setActiveTestimonial(idx)}
+                      className={`w-9 h-9 rounded-full overflow-hidden border-2 transition-all ${
+                        activeTestimonial === idx 
+                          ? 'border-pink-500 scale-110 shadow-pink-glow' 
+                          : 'border-white/10 opacity-60 hover:opacity-100'
+                      }`}
+                      title={t.name}
+                    >
+                      <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
+        {/* ========================================================================= */}
+        {/* CONFESSION BOX & WALL OF VOICES (Student Safe Space)                      */}
+        {/* ========================================================================= */}
+        <div className="grid lg:grid-cols-12 gap-8 items-start">
           
-          {/* Confession Submission Form (Col 5) */}
-          <div className="lg:col-span-5 bg-rose-50/40 border border-rose-100/90 rounded-3xl p-6 sm:p-8 shadow-minimal relative">
+          {/* Left Form (Col 5) */}
+          <div className="lg:col-span-5 voxen-card p-6 sm:p-8 border border-white/15 bg-[#131418] shadow-voxen">
             
-            <div className="flex items-center justify-between pb-4 border-b border-rose-100 mb-5">
-              <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4 text-brand-pink" />
-                <h3 className="text-sm font-bold text-slate-900">Gửi tâm tư đến ULIS Connect</h3>
+            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+              <div className="flex items-center gap-2.5">
+                <HeartHandshake className="w-5 h-5 text-pink-400" />
+                <h3 className="font-heading font-bold text-base text-white uppercase tracking-tight">
+                  Gửi Tâm Sự Ẩn Danh
+                </h3>
               </div>
-              <span className="flex items-center gap-1 text-[11px] font-semibold text-rose-800 bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200/80">
-                <ShieldCheck className="w-3 h-3 text-brand-pink" />
-                Bảo mật 100%
+              <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3" />
+                BẢO MẬT 100%
               </span>
             </div>
 
-            {isSubmitted && (
-              <div className="mb-5 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start gap-3 animate-fadeIn">
-                <CheckCircle2 className="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
+            {isSubmitted ? (
+              <div className="p-6 rounded-2xl bg-pink-500/10 border border-pink-500/30 text-center space-y-3 animate-fadeIn">
+                <Sparkles className="w-8 h-8 text-pink-400 mx-auto" />
+                <h4 className="font-heading font-bold text-base text-white uppercase">Tâm sự đã được gửi an toàn!</h4>
+                <p className="text-xs text-slate-300 font-sans leading-relaxed">
+                  Cảm ơn bạn đã tin tưởng chia sẻ cùng ULIS Connect. Câu chuyện của bạn sẽ được bảo mật tuyệt đối và xuất hiện trên Bức tường sẻ chia.
+                </p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4">
+                
                 <div>
-                  <strong className="block font-bold">Gửi thư thành công!</strong>
-                  Tâm sự của bạn đã được chuyển tới Hòm thư U-Podcast và xuất hiện trên Bức tường sẻ chia.
+                  <label className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                    Khoa / Khóa học của bạn
+                  </label>
+                  <select
+                    value={formData.faculty}
+                    onChange={(e) => setFormData({ ...formData, faculty: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1B20] border border-white/10 text-white text-xs focus:border-pink-500 focus:outline-none"
+                  >
+                    <option value="Khoa NN&VH Anh">Khoa NN&VH Anh</option>
+                    <option value="Khoa NN&VH Trung Quốc">Khoa NN&VH Trung Quốc</option>
+                    <option value="Khoa NN&VH Nhật Bản">Khoa NN&VH Nhật Bản</option>
+                    <option value="Khoa NN&VH Hàn Quốc">Khoa NN&VH Hàn Quốc</option>
+                    <option value="Khoa NN&VH Đức">Khoa NN&VH Đức</option>
+                    <option value="Khoa NN&VH Pháp">Khoa NN&VH Pháp</option>
+                    <option value="Khoa NN&VH Nga">Khoa NN&VH Nga</option>
+                    <option value="Bộ môn NN&VH Ả Rập">Bộ môn NN&VH Ả Rập</option>
+                  </select>
                 </div>
-              </div>
-            )}
 
-            {errorMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
-                {errorMessage}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-              
-              {/* Anonymous Toggle Pill */}
-              <div className="p-3.5 rounded-2xl bg-white border border-rose-100 flex items-center justify-between shadow-minimal">
-                <div className="flex items-center gap-2.5">
-                  <UserX className="w-4 h-4 text-brand-pink" />
-                  <div>
-                    <span className="text-xs font-bold text-slate-800 block">Chế độ Ẩn Danh Hoàn Toàn</span>
-                    <span className="text-[10px] text-slate-500">Bảo vệ tuyệt đối danh tính cá nhân</span>
-                  </div>
+                <div>
+                  <label className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                    Chủ đề tâm sự
+                  </label>
+                  <select
+                    value={formData.topic}
+                    onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#1A1B20] border border-white/10 text-white text-xs focus:border-pink-500 focus:outline-none"
+                  >
+                    <option value="Áp lực học tập & Thi cử">Áp lực học tập & Thi cử</option>
+                    <option value="Định hướng tương lai & Việc làm">Định hướng tương lai & Việc làm</option>
+                    <option value="Tình bạn & Các mối quan hệ">Tình bạn & Các mối quan hệ</option>
+                    <option value="Cảm xúc cá nhân & Trầm lắng">Cảm xúc cá nhân & Trầm lắng</option>
+                  </select>
                 </div>
-                <label className="relative inline-flex items-center cursor-pointer">
+
+                <div>
+                  <label className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                    Nội dung chia sẻ *
+                  </label>
+                  <textarea
+                    rows={4}
+                    required
+                    placeholder="Hãy viết ra tất cả những điều đang khiến bạn bận lòng..."
+                    value={formData.content}
+                    onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:border-pink-500 focus:outline-none resize-none font-sans"
+                  />
+                </div>
+
+                <div className="flex items-center gap-2 pt-1">
                   <input
                     type="checkbox"
-                    checked={isAnonymous}
-                    onChange={(e) => setIsAnonymous(e.target.checked)}
-                    className="sr-only peer"
+                    id="anon-check"
+                    checked={formData.isAnonymous}
+                    onChange={(e) => setFormData({ ...formData, isAnonymous: e.target.checked })}
+                    className="rounded accent-pink-500 cursor-pointer"
                   />
-                  <div className="w-9 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-brand-rose"></div>
-                </label>
-              </div>
-
-              {!isAnonymous && (
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">Họ tên hoặc Bút danh:</label>
-                  <input
-                    type="text"
-                    value={authorName}
-                    onChange={(e) => setAuthorName(e.target.value)}
-                    placeholder="VD: Thu Hà, Tuấn Minh..."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-rose-100 text-xs text-slate-800 focus:outline-none focus:border-brand-pink bg-white"
-                  />
+                  <label htmlFor="anon-check" className="text-xs text-slate-400 cursor-pointer font-sans">
+                    Giữ danh tính ẩn danh hoàn toàn
+                  </label>
                 </div>
-              )}
 
-              {/* Major Selection */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Khoa / Ngành học:</label>
-                <select
-                  value={major}
-                  onChange={(e) => setMajor(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-rose-100 text-xs text-slate-800 focus:outline-none focus:border-brand-pink bg-white"
+                <button
+                  type="submit"
+                  className="w-full py-3.5 rounded-full text-xs font-bold text-slate-950 bg-gradient-to-r from-pink-300 via-rose-300 to-white hover:from-white hover:to-pink-200 transition-all shadow-pink-glow uppercase tracking-wider flex items-center justify-center gap-2"
                 >
-                  <option value="NN&VH Anh">Khoa NN&VH Anh</option>
-                  <option value="NN&VH Đức">Khoa NN&VH Đức</option>
-                  <option value="NN&VH Nhật Bản">Khoa NN&VH Nhật Bản</option>
-                  <option value="NN&VH Trung">Khoa NN&VH Trung</option>
-                  <option value="NN&VH Hàn Quốc">Khoa NN&VH Hàn Quốc</option>
-                  <option value="NN&VH Pháp">Khoa NN&VH Pháp</option>
-                  <option value="NN&VH Nga">Khoa NN&VH Nga</option>
-                  <option value="CNTT-TT">Lớp CNTT và Truyền thông</option>
-                  <option value="Khác">Khoa khác</option>
-                </select>
-              </div>
-
-              {/* Topic Selection */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 mb-1">Chủ đề tâm sự:</label>
-                <select
-                  value={topic}
-                  onChange={(e) => setTopic(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-rose-100 text-xs text-slate-800 focus:outline-none focus:border-brand-pink bg-white"
-                >
-                  <option value="Áp lực học tập">Áp lực học tập & Thi cử</option>
-                  <option value="Định hướng tương lai">Định hướng tương lai & Việc làm sớm</option>
-                  <option value="Tình bạn & Mối quan hệ">Tình bạn & Các mối quan hệ</option>
-                  <option value="Cảm xúc bản thân">Cảm xúc bản thân & Peer pressure</option>
-                  <option value="Tài chính sinh viên">Tài chính sinh viên & Cuộc sống trọ</option>
-                </select>
-              </div>
-
-              {/* Textarea */}
-              <div>
-                <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-slate-700">Nội dung chia sẻ:</label>
-                  <span className={`text-[10px] font-mono ${content.length > 500 ? 'text-brand-rose font-bold' : 'text-slate-400'}`}>
-                    {content.length} ký tự
-                  </span>
-                </div>
-                <textarea
-                  rows={5}
-                  value={content}
-                  onChange={(e) => setContent(e.target.value)}
-                  placeholder="Hãy viết ra tất cả những điều đang khiến bạn bận lòng, hoang mang hay mệt mỏi. Không ai phán xét bạn ở đây..."
-                  required
-                  className="w-full px-3.5 py-2.5 rounded-2xl border border-rose-100 text-xs text-slate-800 focus:outline-none focus:border-brand-pink bg-white leading-relaxed resize-none shadow-minimal"
-                />
-              </div>
-
-              {/* Consent */}
-              <div className="flex items-start gap-2 pt-1">
-                <input
-                  type="checkbox"
-                  id="consent"
-                  checked={allowBroadcast}
-                  onChange={(e) => setAllowBroadcast(e.target.checked)}
-                  className="mt-0.5 rounded border-rose-300 text-brand-rose focus:ring-brand-pink"
-                />
-                <label htmlFor="consent" className="text-[11px] text-slate-500 leading-tight">
-                  Đồng ý để nhóm biên tập đọc câu chuyện ẩn danh của bạn trên số Podcast tới để lan tỏa sự đồng cảm.
-                </label>
-              </div>
-
-              {/* Submit */}
-              <button
-                type="submit"
-                className="w-full py-3 px-4 rounded-full text-xs font-bold text-white bg-gradient-to-r from-brand-rose via-brand-pink to-brand-blush hover:opacity-95 shadow-clean flex items-center justify-center gap-2 active:scale-98 transition-all"
-              >
-                <Send className="w-3.5 h-3.5" />
-                <span>Gửi tâm sự an toàn</span>
-              </button>
-
-            </form>
+                  <Send className="w-4 h-4" />
+                  <span>Gửi tâm sự an toàn</span>
+                </button>
+              </form>
+            )}
 
           </div>
 
-          {/* Wall of Voices (Col 7) */}
+          {/* Right: Wall of Voices (Col 7) */}
           <div className="lg:col-span-7 space-y-4">
             
-            <div className="flex items-center justify-between pb-3 border-b border-rose-100">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-800 uppercase tracking-wider font-mono">
-                <MessageCircle className="w-4 h-4 text-brand-pink" />
-                <span>BỨC TƯỜNG SẺ CHIA ({filteredConfessions.length})</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+              <div className="flex items-center gap-2">
+                <MessageCircle className="w-4 h-4 text-pink-400" />
+                <h3 className="font-heading font-bold text-base text-white uppercase tracking-tight">
+                  Bức Tường Sẻ Chia ({confessions.length})
+                </h3>
               </div>
-            </div>
 
-            {/* Topic Filter Pills */}
-            <div className="flex flex-wrap gap-1.5 pb-1">
-              {topicsList.map((t) => (
-                <button
-                  key={t}
-                  onClick={() => setSelectedTopic(t)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                    selectedTopic === t
-                      ? 'bg-gradient-to-r from-brand-rose to-brand-pink text-white shadow-minimal'
-                      : 'bg-rose-50/70 text-slate-600 hover:bg-rose-100/60 border border-rose-100/70'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
-
-            {/* Confession Cards / Empty State */}
-            {filteredConfessions.length === 0 ? (
-              <div className="p-8 rounded-2xl bg-white border border-rose-100 text-center space-y-2">
-                <div className="w-12 h-12 rounded-full bg-rose-50 text-brand-pink flex items-center justify-center mx-auto text-xl">
-                  💌
-                </div>
-                <h4 className="text-xs font-bold text-slate-800">Chưa có tâm sự nào thuộc chủ đề này</h4>
-                <p className="text-[11px] text-slate-500">Hãy là người đầu tiên giãi bày và nhận sự sẻ chia từ cộng đồng sinh viên ULIS!</p>
-              </div>
-            ) : (
-              <div className="space-y-3.5 max-h-[620px] overflow-y-auto pr-1">
-                {filteredConfessions.map((item) => (
-                  <div
-                    key={item.id}
-                    className="rounded-2xl bg-white border border-rose-100/90 p-5 shadow-minimal hover:shadow-clean transition-all space-y-3"
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                {['all', 'học tập', 'tương lai', 'quan hệ'].map((cat) => (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`px-3 py-1 rounded-full uppercase transition-all ${
+                      activeCategory === cat
+                        ? 'bg-pink-500 text-white font-bold'
+                        : 'bg-white/5 text-slate-400 hover:text-white'
+                    }`}
                   >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-7 h-7 rounded-full bg-rose-50 text-brand-rose flex items-center justify-center text-xs">
-                          ✍️
-                        </div>
-                        <div>
-                          <h4 className="text-xs font-bold text-slate-900">{item.author}</h4>
-                          <span className="text-[10px] text-slate-400 font-mono">{item.date}</span>
-                        </div>
-                      </div>
-
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/70 uppercase tracking-wider">
-                        {item.topic}
-                      </span>
-                    </div>
-
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic bg-rose-50/30 p-3.5 rounded-xl border border-rose-100/60">
-                      "{item.content}"
-                    </p>
-
-                    {item.reply && (
-                      <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70 text-xs text-brand-berry flex items-start gap-2.5">
-                        <Sparkles className="w-3.5 h-3.5 text-brand-pink shrink-0 mt-0.5" />
-                        <div className="leading-relaxed">
-                          <strong className="font-semibold block text-[11px] text-brand-rose">
-                            Phản hồi từ U-Podcast & Cố vấn UPC:
-                          </strong>
-                          {item.reply}
-                        </div>
-                      </div>
-                    )}
-
-                    <div className="flex items-center justify-end pt-1">
-                      <button
-                        onClick={() => handleLike(item.id)}
-                        className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-600 transition-colors px-2 py-1 rounded-lg hover:bg-rose-50 active:scale-95"
-                      >
-                        <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
-                        <span className="font-mono text-xs">{item.likes} bạn đồng cảm</span>
-                      </button>
-                    </div>
-                  </div>
+                    {cat === 'all' ? 'Tất cả' : cat}
+                  </button>
                 ))}
               </div>
-            )}
+            </div>
+
+            {/* Confession Cards */}
+            <div className="space-y-4 max-h-[560px] overflow-y-auto pr-1">
+              {filteredConfessions.map((cf) => (
+                <div key={cf.id} className="voxen-card p-5 border border-white/10 bg-[#131418] space-y-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono text-pink-400 font-semibold text-[10px] uppercase tracking-wider bg-pink-500/10 px-2.5 py-0.5 rounded-full border border-pink-500/20">
+                      {cf.topic}
+                    </span>
+                    <span className="text-slate-500 font-mono text-[11px]">{cf.date}</span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans italic">
+                    "{cf.content}"
+                  </p>
+
+                  <div className="p-3 rounded-xl bg-white/5 border border-white/5 text-xs space-y-1">
+                    <span className="font-mono text-[10px] text-pink-300 font-bold block uppercase">
+                      ✦ Phản hồi từ U-Podcast & Cố vấn UPC:
+                    </span>
+                    <p className="text-slate-400 font-sans leading-relaxed text-[11px]">
+                      {cf.reply}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1 border-t border-white/5 text-xs">
+                    <span className="text-slate-400 font-mono text-[11px]">{cf.author}</span>
+                    <button
+                      onClick={() => handleLike(cf.id)}
+                      className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors ${
+                        likedConfessions[cf.id] ? 'text-pink-400 font-bold' : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      <Heart className={`w-3.5 h-3.5 ${likedConfessions[cf.id] ? 'fill-pink-500 text-pink-500' : ''}`} />
+                      <span>{cf.likes}</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
 
           </div>
 

@@ -19,7 +19,6 @@ export default function PodcastPlayer() {
   const [activeTab, setActiveTab] = useState('overview');
   const [likedEpisodes, setLikedEpisodes] = useState({});
   const [toastMessage, setToastMessage] = useState('');
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   const timerRef = useRef(null);
   const isSpeakingRef = useRef(false);
@@ -32,40 +31,6 @@ export default function PodcastPlayer() {
     { id: 4, name: "ĐỊNH HƯỚNG NGHỀ NGHIỆP & THỜI AI", episodes: "01 chuyên đề", icon: Briefcase, epId: 4 },
     { id: 5, name: "SỨC KHỎE TINH THẦN & SAFE SPACE", episodes: "01 chuyên đề", icon: ShieldCheck, epId: 2 },
     { id: 6, name: "GIAO TIẾP & BẤT BẠO ĐỘNG", episodes: "01 chuyên đề", icon: MessageCircle, epId: 3 }
-  ];
-
-  // VOXEN Audience Testimonials
-  const testimonials = [
-    {
-      name: "Minh Thư",
-      role: "Sinh viên K57 - Khoa NN&VH Anh",
-      avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
-      quote: "Lắng nghe tập 01 về Tân sinh viên giúp mình nhận ra cảm giác lạc lõng tuần đầu đại học là hoàn toàn bình thường. Không gian ấm áp của ULIS Connect đã trở thành nơi trú ẩn tinh thần của mình sau những giờ học căng thẳng."
-    },
-    {
-      name: "Đức Trọng",
-      role: "Sinh viên K56 - Khoa NN&VH Đức",
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
-      quote: "Tập Podcast 02 phân tích bẫy so sánh trên mạng xã hội cực kỳ thuyết phục và khoa học. Mình đã học được cách định vị giá trị của riêng mình mà không cần phải chạy đua điểm số mù quáng."
-    },
-    {
-      name: "Hải Yến",
-      role: "Sinh viên K55 - Khoa NN&VH Nhật Bản",
-      avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
-      quote: "Những lời khuyên về ma trận ưu tiên và cân bằng việc làm thêm trong tập 04 như một chiếc phao cứu sinh cho mình giữa mùa thi cử và deadline công ty."
-    },
-    {
-      name: "ThS. Nguyễn Hoàng Nam",
-      role: "Cố vấn học tập - Khoa Tâm lý",
-      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80",
-      quote: "Một đề án sinh viên xuất sắc! Sự kết hợp giữa công nghệ truyền thông hiện đại và tư vấn tâm lý học đường đã mở ra kênh kết nối thực chất, thấu cảm và chuyên nghiệp."
-    },
-    {
-      name: "Thảo Vy",
-      role: "Sinh viên K58 - Khoa NN&VH Trung",
-      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=150&q=80",
-      quote: "Hòm thư tâm sự ẩn danh kết nối trực tiếp với các số phát sóng tạo cảm giác an toàn tuyệt đối. Mình thấy tiếng nói của mình được lắng nghe và tôn trọng."
-    }
   ];
 
   useEffect(() => {
@@ -100,11 +65,6 @@ export default function PodcastPlayer() {
           utterance.lang = 'vi-VN';
           utterance.rate = playbackRate;
           utterance.volume = isMuted ? 0 : volume / 100;
-          
-          const voices = window.speechSynthesis.getVoices();
-          const viVoice = voices.find(v => v.lang.includes('vi') || v.lang.includes('VN'));
-          if (viVoice) utterance.voice = viVoice;
-
           utterance.onend = () => {
             isSpeakingRef.current = false;
           };
@@ -114,10 +74,10 @@ export default function PodcastPlayer() {
       }
 
       timerRef.current = setInterval(() => {
-        setCurrentTime(prev => {
+        setCurrentTime((prev) => {
           if (prev >= duration) {
-            clearInterval(timerRef.current);
             setIsPlaying(false);
+            clearInterval(timerRef.current);
             return 0;
           }
           return prev + 1;
@@ -125,310 +85,263 @@ export default function PodcastPlayer() {
       }, 1000 / playbackRate);
     }
   };
-
-  useEffect(() => {
-    if (isPlaying) {
-      clearInterval(timerRef.current);
-      timerRef.current = setInterval(() => {
-        setCurrentTime(prev => {
-          if (prev >= duration) {
-            clearInterval(timerRef.current);
-            setIsPlaying(false);
-            return 0;
-          }
-          return prev + 1;
-        });
-      }, 1000 / playbackRate);
-    }
-    return () => clearInterval(timerRef.current);
-  }, [playbackRate, isPlaying, duration]);
-
-  useEffect(() => {
-    return () => {
-      clearInterval(timerRef.current);
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
-  }, []);
 
   const handleSeek = (e) => {
     const newTime = Number(e.target.value);
     setCurrentTime(newTime);
   };
 
-  const skipTime = (seconds) => {
-    setCurrentTime(prev => Math.max(0, Math.min(duration, prev + seconds)));
-  };
-
-  const formatTime = (seconds) => {
-    const mins = Math.floor(seconds / 60);
-    const secs = Math.floor(seconds % 60);
-    return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
-  };
-
-  const toggleLike = (id) => {
-    setLikedEpisodes(prev => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
-  };
-
-  const handleShare = () => {
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(window.location.href);
-      setToastMessage('Đã sao chép liên kết số Podcast vào clipboard!');
-      setTimeout(() => setToastMessage(''), 3000);
+  const changeRate = (rate) => {
+    setPlaybackRate(rate);
+    if (isPlaying) {
+      clearInterval(timerRef.current);
+      timerRef.current = setInterval(() => {
+        setCurrentTime((prev) => (prev >= duration ? 0 : prev + 1));
+      }, 1000 / rate);
+      if ('speechSynthesis' in window && isSpeakingRef.current) {
+        window.speechSynthesis.cancel();
+        const textToSpeak = `Tiếp tục lắng nghe số Podcast: ${selectedEp.title}`;
+        const utterance = new SpeechSynthesisUtterance(textToSpeak);
+        utterance.lang = 'vi-VN';
+        utterance.rate = rate;
+        utterance.volume = isMuted ? 0 : volume / 100;
+        window.speechSynthesis.speak(utterance);
+      }
     }
   };
 
+  const toggleLike = (epId) => {
+    setLikedEpisodes(prev => ({
+      ...prev,
+      [epId]: !prev[epId]
+    }));
+  };
+
+  const handleShare = (epTitle) => {
+    navigator.clipboard?.writeText(window.location.href);
+    setToastMessage(`Đã sao chép liên kết chia sẻ tập: "${epTitle}"!`);
+    setTimeout(() => {
+      setToastMessage('');
+    }, 3500);
+  };
+
+  const formatTime = (secs) => {
+    const m = Math.floor(secs / 60);
+    const s = Math.floor(secs % 60);
+    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+  };
+
   return (
-    <section id="podcast" className="py-20 lg:py-28 bg-gradient-to-b from-[#FFF5F8] via-white to-[#FFF0F5] relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="episodes" className="py-24 bg-[#0E0F12] relative overflow-hidden border-t border-white/5">
+      
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed bottom-6 right-6 z-50 bg-[#18191E] border border-pink-500/40 text-white text-xs font-medium px-4 py-3 rounded-2xl shadow-voxen flex items-center gap-2 animate-fadeIn">
+          <CheckCircle2 className="w-4 h-4 text-pink-400" />
+          <span>{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Ambient background glow */}
+      <div className="absolute top-1/3 left-0 w-96 h-96 bg-rose-500/10 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute bottom-10 right-0 w-96 h-96 bg-pink-500/10 rounded-full blur-[130px] pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* ========================================================= */}
-        {/* SECTION 1: VOXEN SIGNATURE "TRENDING EPISODES" HEADER     */}
-        {/* ========================================================= */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-rose-200/80 mb-10">
+        {/* VOXEN Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-6 border-b border-white/10 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200/80 text-rose-800 text-xs font-semibold uppercase tracking-wider mb-2">
-              <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse" />
-              <span>Official U-Podcast Series</span>
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium text-pink-400 uppercase tracking-widest mb-2">
+              <span className="w-2 h-2 rounded-full bg-pink-500" />
+              OFFICIAL U-PODCAST SERIES
             </div>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight uppercase">
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
               TRENDING EPISODES
             </h2>
           </div>
-
-          <div className="flex items-center gap-2 text-xs font-semibold text-rose-700 bg-rose-50 px-4 py-2 rounded-full border border-rose-200">
-            <span className="flex items-center gap-1 font-mono">
-              <span className="w-1 h-3 bg-rose-500 rounded-full animate-wave" />
-              <span className="w-1 h-4 bg-rose-600 rounded-full animate-wave" style={{ animationDelay: '0.1s' }} />
-              <span className="w-1 h-2 bg-rose-400 rounded-full animate-wave" style={{ animationDelay: '0.2s' }} />
-            </span>
-            <span>4 Chuyên đề phát hành chính thức</span>
+          <div className="text-xs font-mono text-slate-400 uppercase tracking-wider flex items-center gap-2">
+            <span className="text-pink-400">ılı</span> 4 Chuyên đề phát hành chính thức
           </div>
         </div>
 
-        {/* ========================================================= */}
-        {/* SECTION 2: VOXEN HORIZONTAL EPISODE ROW CARDS             */}
-        {/* ========================================================= */}
-        <div className="space-y-4 mb-16">
+        {/* VOXEN Trending Episodes Horizontal Cards */}
+        <div className="space-y-4 mb-20">
           {podcastEpisodes.map((ep) => {
-            const isSelected = selectedEp.id === ep.id;
+            const isCurrent = selectedEp.id === ep.id;
             return (
               <div
                 key={ep.id}
-                onClick={() => {
-                  setSelectedEp(ep);
-                  if (!isPlaying || selectedEp.id !== ep.id) {
-                    // Let user trigger
-                  }
-                }}
-                className={`group relative rounded-3xl p-5 sm:p-6 transition-all duration-300 cursor-pointer border ${
-                  isSelected
-                    ? 'bg-gradient-to-r from-[#1A0B16] via-[#2D1026] to-[#1A0B16] text-white border-rose-500/40 shadow-elevated'
-                    : 'bg-white hover:bg-rose-50/60 text-slate-900 border-rose-100/90 shadow-minimal hover:shadow-clean'
+                onClick={() => setSelectedEp(ep)}
+                className={`group relative rounded-2xl border p-4 sm:p-6 transition-all duration-300 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-6 ${
+                  isCurrent 
+                    ? 'bg-[#18191F] border-pink-500/50 shadow-voxen-hover' 
+                    : 'bg-[#131417] border-white/10 hover:border-white/20 hover:bg-[#16171B]'
                 }`}
               >
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                {/* Left: Number + Thumbnail + Metadata */}
+                <div className="flex items-center gap-5 sm:gap-7 flex-1">
                   
-                  {/* Col 1: Big Number (VOXEN style) */}
-                  <div className="md:col-span-1 text-center md:text-left">
-                    <span className={`text-2xl sm:text-3xl font-extrabold font-mono tracking-tighter ${
-                      isSelected ? 'text-rose-400' : 'text-slate-400 group-hover:text-rose-600'
-                    }`}>
-                      {ep.episodeNumber}
-                    </span>
-                  </div>
+                  {/* Large Episode Number (VOXEN signature) */}
+                  <span className={`font-mono text-2xl sm:text-3xl font-bold tracking-tight transition-colors ${
+                    isCurrent ? 'text-pink-400' : 'text-slate-600 group-hover:text-slate-400'
+                  }`}>
+                    {ep.episodeNumber}
+                  </span>
 
-                  {/* Col 2: 16:9 Thumbnail Cover (VOXEN style) */}
-                  <div className="md:col-span-3">
-                    <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-rose-50 border border-rose-200/60 shadow-xs flex items-center justify-center p-3">
-                      <img 
-                        src="/assets/logo.svg" 
-                        alt={ep.title}
-                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-                        onError={(e) => { e.target.src = "/assets/logo.png"; }}
-                      />
-                      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-black/60 backdrop-blur-md text-[10px] text-white font-mono font-medium">
+                  {/* Thumbnail */}
+                  <div className="relative w-24 h-16 sm:w-36 sm:h-20 rounded-xl overflow-hidden bg-slate-900 border border-white/10 shrink-0">
+                    <img 
+                      src={ep.coverImg} 
+                      alt={ep.title} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-1.5">
+                      <span className="text-[9px] font-mono font-medium text-pink-300 bg-black/60 px-1.5 py-0.5 rounded">
                         {ep.releaseDate}
                       </span>
                     </div>
                   </div>
 
-                  {/* Col 3: Content (VOXEN style) */}
-                  <div className="md:col-span-6 space-y-2">
+                  {/* Middle Info */}
+                  <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider ${
-                        isSelected 
-                          ? 'bg-rose-500/25 text-rose-300 border border-rose-500/40' 
-                          : 'bg-rose-50 text-rose-700 border border-rose-200/70'
-                      }`}>
+                      <span className="text-[10px] font-mono uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-white/5 text-pink-300 border border-white/10">
                         {ep.theme}
                       </span>
-
-                      <span className={`text-xs font-mono font-semibold flex items-center gap-1 ${
-                        isSelected ? 'text-rose-300' : 'text-slate-500'
-                      }`}>
-                        <Clock className="w-3.5 h-3.5 text-rose-500" />
-                        {ep.duration}
+                      <span className="text-xs font-mono text-pink-400 flex items-center gap-1">
+                        <span>ılı</span> {ep.duration}
                       </span>
                     </div>
 
-                    <h3 className={`text-base sm:text-lg font-bold tracking-tight uppercase line-clamp-1 ${
-                      isSelected ? 'text-white' : 'text-slate-900 group-hover:text-brand-rose'
-                    }`}>
+                    <h3 className="font-heading text-sm sm:text-base lg:text-lg font-bold text-white uppercase tracking-tight group-hover:text-pink-200 transition-colors truncate">
                       {ep.title}
                     </h3>
 
-                    <p className={`text-xs line-clamp-1 ${
-                      isSelected ? 'text-rose-100/75' : 'text-slate-500'
-                    }`}>
-                      {ep.description}
-                    </p>
-
-                    <div className="flex items-center gap-1.5 text-xs text-rose-400 font-medium pt-0.5">
-                      <Mic className="w-3.5 h-3.5" />
-                      <span className={`line-clamp-1 ${isSelected ? 'text-rose-200' : 'text-slate-600'}`}>
-                        {ep.guest}
-                      </span>
+                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                      <Mic className="w-3.5 h-3.5 text-pink-400 shrink-0" />
+                      <span className="truncate">{ep.guest}</span>
                     </div>
                   </div>
+                </div>
 
-                  {/* Col 4: Action Button (VOXEN style) */}
-                  <div className="md:col-span-2 flex items-center justify-end gap-3">
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (selectedEp.id === ep.id) {
-                          togglePlay();
-                        } else {
-                          setSelectedEp(ep);
-                          setTimeout(() => togglePlay(), 50);
-                        }
-                      }}
-                      className={`w-12 h-12 rounded-full flex items-center justify-center shadow-clean transition-transform group-hover:scale-110 active:scale-95 ${
-                        isSelected && isPlaying
-                          ? 'bg-gradient-to-r from-rose-500 to-pink-500 text-white ring-4 ring-rose-400/30'
-                          : isSelected
-                            ? 'bg-white text-slate-900 hover:bg-rose-50'
-                            : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200'
-                      }`}
-                      title={isSelected && isPlaying ? "Tạm dừng" : "Phát số này"}
-                    >
-                      {isSelected && isPlaying ? (
-                        <Pause className="w-5 h-5 fill-current" />
-                      ) : (
-                        <Play className="w-5 h-5 fill-current ml-0.5" />
-                      )}
-                    </button>
-                  </div>
+                {/* Right: Circular Play Button & Like */}
+                <div className="flex items-center justify-end gap-3 shrink-0">
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleLike(ep.id);
+                    }}
+                    className="p-2.5 rounded-full text-slate-400 hover:text-pink-400 hover:bg-white/5 transition-colors"
+                    title="Yêu thích tập này"
+                  >
+                    <Heart className={`w-4 h-4 ${likedEpisodes[ep.id] ? 'fill-pink-500 text-pink-500' : ''}`} />
+                  </button>
 
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleShare(ep.title);
+                    }}
+                    className="p-2.5 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+                    title="Chia sẻ tập"
+                  >
+                    <Share2 className="w-4 h-4" />
+                  </button>
+
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (isCurrent) {
+                        togglePlay();
+                      } else {
+                        setSelectedEp(ep);
+                        setTimeout(togglePlay, 100);
+                      }
+                    }}
+                    className={`w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center transition-all shadow-md ${
+                      isCurrent && isPlaying
+                        ? 'bg-pink-500 text-white shadow-pink-glow scale-105'
+                        : 'bg-white/10 text-white hover:bg-white hover:text-slate-950 group-hover:scale-105'
+                    }`}
+                  >
+                    {isCurrent && isPlaying ? (
+                      <Pause className="w-5 h-5 fill-current" />
+                    ) : (
+                      <Play className="w-5 h-5 fill-current ml-0.5" />
+                    )}
+                  </button>
                 </div>
               </div>
             );
           })}
         </div>
 
-        {/* ========================================================= */}
-        {/* SECTION 3: INTERACTIVE AUDIO CONSOLE & TABBED VIEWER      */}
-        {/* ========================================================= */}
-        <div className="rounded-3xl bg-white border border-rose-100/90 shadow-elevated p-6 sm:p-8 relative overflow-hidden mb-20">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-radial from-rose-400/10 to-transparent rounded-full -mr-20 -mt-20 pointer-events-none" />
-
-          {/* Episode Header */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-rose-100/80 relative z-10">
+        {/* Integrated VOXEN Docked Interactive Audio Player Card */}
+        <div className="voxen-card p-6 sm:p-8 mb-24 border border-white/15 bg-gradient-to-b from-[#181920] to-[#121316] shadow-voxen">
+          
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
             <div className="flex items-center gap-4">
-              <div className="relative shrink-0">
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-2 bg-gradient-to-br from-rose-50/80 via-white to-pink-50/80 border border-rose-200/80 shadow-xs flex items-center justify-center">
-                  <img
-                    src="/assets/logo.svg"
-                    alt={selectedEp.title}
-                    className="w-full h-full object-contain"
-                    onError={(e) => { e.target.src = "/assets/logo.png"; }}
-                  />
-                </div>
-                <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-brand-rose text-white font-mono text-[10px] font-bold">
-                  #{selectedEp.episodeNumber}
-                </span>
+              <div className="w-14 h-14 rounded-2xl bg-white/10 p-2 border border-white/15 shrink-0 flex items-center justify-center">
+                <img 
+                  src={selectedEp.coverImg} 
+                  alt={selectedEp.title} 
+                  className="w-full h-full object-contain"
+                />
               </div>
-
               <div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-pink uppercase tracking-wider mb-1">
-                  Số phát sóng đang nghe • {selectedEp.releaseDate}
+                <span className="text-[10px] font-mono uppercase tracking-wider text-pink-400 font-semibold">
+                  ĐANG PHÁT • TẬP {selectedEp.episodeNumber}
                 </span>
-                <h3 className="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                <h3 className="font-heading text-lg sm:text-xl font-bold text-white uppercase tracking-tight">
                   {selectedEp.title}
                 </h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Khách mời: <span className="font-semibold text-slate-700">{selectedEp.guest}</span>
+                <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1.5">
+                  <User className="w-3 h-3 text-pink-400" />
+                  <span>Khách mời: {selectedEp.guest}</span>
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 self-end sm:self-center">
-              <button
-                onClick={() => toggleLike(selectedEp.id)}
-                className={`p-2.5 rounded-full border transition-all ${
-                  likedEpisodes[selectedEp.id]
-                    ? 'bg-rose-50 border-rose-300 text-rose-600'
-                    : 'bg-white border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200'
-                }`}
-                title="Yêu thích tập này"
-              >
-                <Heart className={`w-4 h-4 ${likedEpisodes[selectedEp.id] ? 'fill-rose-500 text-rose-500' : ''}`} />
-              </button>
-
-              <button
-                onClick={handleShare}
-                className="p-2.5 rounded-full border border-slate-200 bg-white text-slate-500 hover:text-slate-800 hover:border-slate-300 transition-all"
-                title="Chia sẻ liên kết"
-              >
-                <Share2 className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-
-          {/* Toast Notification */}
-          {toastMessage && (
-            <div className="my-3 p-2 text-center text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl animate-fade-in">
-              {toastMessage}
-            </div>
-          )}
-
-          {/* Scrubber Progress Bar */}
-          <div className="py-6 relative z-10 space-y-2">
-            <input
-              type="range"
-              min="0"
-              max={duration}
-              value={currentTime}
-              onChange={handleSeek}
-              className="w-full h-2 bg-rose-100 rounded-lg appearance-none cursor-pointer accent-brand-rose focus:outline-none"
-            />
-            <div className="flex justify-between text-xs font-mono text-slate-500">
-              <span>{formatTime(currentTime)}</span>
-              <span className="flex items-center gap-1 font-semibold text-rose-600">
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                {isPlaying ? "Đang phát giọng đọc" : "Sẵn sàng"}
+            <div className="flex items-center gap-2">
+              <span className="text-[11px] font-mono text-pink-300 bg-pink-500/10 border border-pink-500/20 px-3 py-1 rounded-full flex items-center gap-1.5">
+                <span className={`w-2 h-2 rounded-full bg-pink-400 ${isPlaying ? 'animate-ping' : ''}`} />
+                {isPlaying ? 'AUDIO STEAMING' : 'READY TO PLAY'}
               </span>
-              <span>-{formatTime(Math.max(0, duration - currentTime))}</span>
             </div>
           </div>
 
-          {/* Audio Console Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2 pb-6 border-b border-rose-100/70 relative z-10">
-            {/* Speed Selector */}
-            <div className="flex items-center gap-1 bg-rose-50 p-1 rounded-full border border-rose-200/60">
+          {/* Scrubber Bar */}
+          <div className="pt-6 pb-4">
+            <div className="relative">
+              <input
+                type="range"
+                min="0"
+                max={duration}
+                value={currentTime}
+                onChange={handleSeek}
+                className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500 focus:outline-none"
+              />
+            </div>
+            <div className="flex justify-between text-xs font-mono text-slate-400 mt-2">
+              <span>{formatTime(currentTime)}</span>
+              <span className="text-pink-400 font-medium">{selectedEp.theme}</span>
+              <span>-{formatTime(duration - currentTime)}</span>
+            </div>
+          </div>
+
+          {/* Player Controls (VOXEN Style) */}
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+            
+            {/* Speed Buttons */}
+            <div className="flex items-center gap-1.5 bg-white/5 p-1 rounded-full border border-white/10">
               {[0.8, 1.0, 1.25, 1.5].map((rate) => (
                 <button
                   key={rate}
-                  onClick={() => setPlaybackRate(rate)}
-                  className={`px-2.5 py-1 text-xs font-bold rounded-full transition-all ${
+                  onClick={() => changeRate(rate)}
+                  className={`px-2.5 py-1 text-xs font-mono font-medium rounded-full transition-all ${
                     playbackRate === rate
-                      ? 'bg-brand-rose text-white shadow-minimal'
-                      : 'text-slate-600 hover:text-brand-rose'
+                      ? 'bg-pink-500 text-white font-bold shadow-sm'
+                      : 'text-slate-400 hover:text-white'
                   }`}
                 >
                   {rate}x
@@ -436,28 +349,27 @@ export default function PodcastPlayer() {
               ))}
             </div>
 
-            {/* Playback Controls */}
-            <div className="flex items-center gap-3 sm:gap-5">
+            {/* Main Center Controls */}
+            <div className="flex items-center gap-4">
               <button
-                onClick={() => skipTime(-15)}
-                className="p-2.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-rose-50 transition-colors"
-                title="Lùi 15 giây"
+                onClick={() => setCurrentTime((prev) => Math.max(0, prev - 15))}
+                className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+                title="Tua lại 15s"
               >
                 <RotateCcw className="w-5 h-5" />
               </button>
 
               <button
                 onClick={togglePlay}
-                className="p-4 sm:p-5 rounded-full bg-gradient-to-r from-brand-rose to-brand-pink hover:opacity-95 text-white shadow-clean hover:shadow-elevated transition-transform active:scale-95"
-                title={isPlaying ? "Tạm dừng" : "Phát âm thanh"}
+                className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-pink-300 via-rose-300 to-white text-slate-950 flex items-center justify-center shadow-pink-glow hover:scale-105 transition-transform"
               >
-                {isPlaying ? <Pause className="w-7 h-7 fill-white" /> : <Play className="w-7 h-7 fill-white ml-0.5" />}
+                {isPlaying ? <Pause className="w-6 h-6 fill-current" /> : <Play className="w-6 h-6 fill-current ml-0.5" />}
               </button>
 
               <button
-                onClick={() => skipTime(30)}
-                className="p-2.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-rose-50 transition-colors"
-                title="Tua tới 30 giây"
+                onClick={() => setCurrentTime((prev) => Math.min(duration, prev + 15))}
+                className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-full transition-colors"
+                title="Tua tới 15s"
               >
                 <RotateCw className="w-5 h-5" />
               </button>
@@ -467,7 +379,7 @@ export default function PodcastPlayer() {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setIsMuted(!isMuted)}
-                className="text-slate-500 hover:text-slate-800 transition-colors"
+                className="text-slate-400 hover:text-white transition-colors"
               >
                 {isMuted || volume === 0 ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
               </button>
@@ -480,113 +392,120 @@ export default function PodcastPlayer() {
                   setVolume(Number(e.target.value));
                   setIsMuted(false);
                 }}
-                className="w-20 sm:w-24 h-1.5 bg-rose-100 rounded-lg appearance-none cursor-pointer accent-brand-pink"
+                className="w-20 h-1.5 bg-white/10 rounded-lg appearance-none cursor-pointer accent-pink-500"
               />
             </div>
+
           </div>
 
-          {/* Interactive Information Tabs */}
-          <div className="pt-6 relative z-10">
-            <div className="flex items-center gap-2 border-b border-rose-100 pb-3 mb-5 overflow-x-auto">
+          {/* Tabs for Details & Transcript */}
+          <div className="mt-8 pt-6 border-t border-white/10">
+            <div className="flex items-center gap-2 mb-4">
               <button
                 onClick={() => setActiveTab('overview')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   activeTab === 'overview'
-                    ? 'bg-rose-500 text-white shadow-minimal'
-                    : 'text-slate-600 hover:text-rose-600 hover:bg-rose-50'
+                    ? 'bg-white/15 text-white border border-white/20'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>Điểm nhấn & Nội dung</span>
+                Điểm nhấn & Nội dung
               </button>
-
               <button
                 onClick={() => setActiveTab('transcript')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
                   activeTab === 'transcript'
-                    ? 'bg-rose-500 text-white shadow-minimal'
-                    : 'text-slate-600 hover:text-rose-600 hover:bg-rose-50'
+                    ? 'bg-white/15 text-white border border-white/20'
+                    : 'text-slate-400 hover:text-white'
                 }`}
               >
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>Kịch bản chi tiết</span>
-              </button>
-
-              <button
-                onClick={() => setActiveTab('guest')}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                  activeTab === 'guest'
-                    ? 'bg-rose-500 text-white shadow-minimal'
-                    : 'text-slate-600 hover:text-rose-600 hover:bg-rose-50'
-                }`}
-              >
-                <User className="w-3.5 h-3.5" />
-                <span>Khách mời & Cố vấn</span>
+                Kịch bản chi tiết (Full Transcript)
               </button>
             </div>
 
-            {/* Tab Contents */}
-            {activeTab === 'overview' && (
-              <div className="space-y-4 animate-fade-in">
-                <p className="text-sm text-slate-700 leading-relaxed">
+            {activeTab === 'overview' ? (
+              <div className="space-y-4">
+                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">
                   {selectedEp.description}
                 </p>
-                <div className="grid sm:grid-cols-2 gap-3 pt-2">
-                  {selectedEp.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start gap-2.5 p-3 rounded-2xl bg-rose-50/50 border border-rose-100/70">
-                      <span className="w-5 h-5 rounded-full bg-rose-500/15 text-rose-700 flex items-center justify-center shrink-0 text-xs font-bold">
-                        {i + 1}
+                <div className="grid sm:grid-cols-2 gap-2.5 pt-2">
+                  {selectedEp.highlights.map((hl, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 bg-white/5 p-3 rounded-xl border border-white/5">
+                      <span className="w-5 h-5 rounded-full bg-pink-500/15 text-pink-300 font-mono text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
                       </span>
-                      <span className="text-xs text-slate-700 font-medium">{h}</span>
+                      <span className="text-xs text-slate-300">{hl}</span>
                     </div>
                   ))}
                 </div>
               </div>
-            )}
-
-            {activeTab === 'transcript' && (
-              <div className="space-y-3 animate-fade-in">
-                <div className="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed max-h-60 overflow-y-auto whitespace-pre-line border border-slate-800">
-                  {selectedEp.fullTranscript}
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'guest' && (
-              <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100 animate-fade-in flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-rose to-brand-pink text-white flex items-center justify-center shrink-0 shadow-minimal">
-                  <User className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-slate-900">{selectedEp.guest}</h4>
-                  <p className="text-xs text-rose-700 font-semibold mt-0.5">Cố vấn chuyên môn & Đại diện sinh viên</p>
-                  <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Khách mời tham gia ghi âm trực tiếp tại Phòng thu Tầng 3 - Tòa A6, hỗ trợ định hướng tâm lý và giải đáp các băn khoăn gửi về hòm thư ẩn danh.
-                  </p>
-                </div>
+            ) : (
+              <div className="bg-[#0B0C0E] p-4 sm:p-5 rounded-xl border border-white/10 font-mono text-xs text-slate-300 whitespace-pre-line max-h-60 overflow-y-auto leading-relaxed">
+                {selectedEp.fullTranscript}
               </div>
             )}
           </div>
+
         </div>
 
-        {/* ========================================================= */}
-        {/* SECTION 4: VOXEN "EXPLORE PODCASTS BY GENRES"             */}
-        {/* ========================================================= */}
-        <div className="mb-20">
-          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 uppercase tracking-wider font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-              Category
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">
+        {/* ========================================================================= */}
+        {/* VOXEN SIGNATURE: "EXPLORE PODCASTS BY GENRES" (Category Grid)             */}
+        {/* ========================================================================= */}
+        <div id="genres" className="pt-10 mb-24">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-mono font-medium text-pink-400 uppercase tracking-widest block mb-2">
+              ✦ CATEGORY
+            </span>
+            <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase">
               EXPLORE PODCASTS BY GENRES
             </h2>
-            <p className="text-sm text-slate-600">
+            <p className="text-xs sm:text-sm text-slate-400 mt-3 font-sans">
               Khám phá các chuyên đề podcast theo từng nhóm chủ đề tâm lý, học tập và kỹ năng dành riêng cho sinh viên Ngoại ngữ.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Featured Category Card (VOXEN style with dual host image mockup) */}
+          <div className="relative rounded-3xl bg-gradient-to-r from-[#1E1F28] via-[#1A1622] to-[#290E1F] p-8 sm:p-10 mb-8 border border-white/15 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 shadow-voxen">
+            <div className="space-y-4 max-w-xl z-10">
+              <span className="px-3.5 py-1 rounded-full text-xs font-mono font-semibold bg-white/10 text-pink-300 border border-white/15 uppercase tracking-wider">
+                FEATURED CATEGORY
+              </span>
+              <h3 className="font-heading text-2xl sm:text-4xl font-bold text-white uppercase tracking-tight">
+                TÂN SINH VIÊN & HÒA NHẬP ĐẠI HỌC
+              </h3>
+              <p className="text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
+                Khám phá những cuộc trò chuyện chân thực nhất về cú sốc chuyển giao, nỗi sợ cô đơn và bí quyết hòa nhập môi trường đại học cùng khách mời chuyên gia và cựu sinh viên tiêu biểu.
+              </p>
+              <button
+                onClick={() => setSelectedEp(podcastEpisodes[0])}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-slate-950 bg-white hover:bg-pink-100 transition-colors shadow-sm"
+              >
+                <span>Nghe tập 01 ngay</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Overlapping host avatars visual */}
+            <div className="relative z-10 flex items-center -space-x-4 shrink-0">
+              <div className="w-28 h-36 sm:w-36 sm:h-44 rounded-2xl overflow-hidden border-2 border-[#1E1F28] shadow-2xl bg-slate-800">
+                <img 
+                  src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
+                  alt="Host" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="w-28 h-36 sm:w-36 sm:h-44 rounded-2xl overflow-hidden border-2 border-pink-500/50 shadow-pink-glow bg-slate-800">
+                <img 
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" 
+                  alt="Guest" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* 6 Category Grid Cards */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {genres.map((g) => {
               const Icon = g.icon;
               return (
@@ -594,115 +513,91 @@ export default function PodcastPlayer() {
                   key={g.id}
                   onClick={() => {
                     const ep = podcastEpisodes.find(e => e.id === g.epId);
-                    if (ep) {
-                      setSelectedEp(ep);
-                      const el = document.getElementById('podcast');
-                      if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    }
+                    if (ep) setSelectedEp(ep);
                   }}
-                  className="group p-5 rounded-3xl bg-white hover:bg-gradient-to-br hover:from-white hover:to-rose-50/60 border border-rose-100 hover:border-rose-300 shadow-minimal hover:shadow-clean transition-all duration-300 cursor-pointer flex items-center justify-between"
+                  className="voxen-card p-6 flex items-center justify-between group cursor-pointer"
                 >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-11 h-11 rounded-2xl bg-rose-50 group-hover:bg-rose-500 group-hover:text-white text-rose-600 flex items-center justify-center transition-colors shadow-xs">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-pink-400 group-hover:bg-pink-500/10 group-hover:border-pink-500/40 transition-colors">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-rose-600 transition-colors uppercase tracking-tight">
+                      <h4 className="font-heading text-sm font-bold text-white uppercase tracking-tight group-hover:text-pink-300 transition-colors">
                         {g.name}
                       </h4>
-                      <p className="text-[11px] text-slate-400 font-mono mt-0.5">
-                        {g.episodes}
-                      </p>
+                      <p className="text-xs font-mono text-slate-400 mt-0.5">{g.episodes}</p>
                     </div>
                   </div>
-
-                  <ArrowRight className="w-4 h-4 text-slate-300 group-hover:text-rose-500 group-hover:translate-x-1 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-1 transition-all" />
                 </div>
               );
             })}
           </div>
         </div>
 
-        {/* ========================================================= */}
-        {/* SECTION 5: VOXEN "WHERE VOICES MATTER" VALUE PILLARS       */}
-        {/* ========================================================= */}
-        <div className="relative rounded-[2.5rem] bg-gradient-to-r from-[#180914] via-[#2D1024] to-[#120610] text-white p-8 sm:p-14 mb-20 overflow-hidden border border-rose-500/20 shadow-2xl">
-          <div className="absolute top-0 right-1/4 w-80 h-80 bg-rose-500/15 rounded-full blur-[90px] pointer-events-none" />
-          
-          <div className="relative z-10 grid md:grid-cols-2 gap-10 items-center">
-            {/* Pillar 01 */}
-            <div className="space-y-4 border-b md:border-b-0 md:border-r border-white/10 pb-8 md:pb-0 md:pr-10">
-              <span className="text-4xl sm:text-5xl font-black text-rose-400 font-mono">01</span>
-              <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
-                “Chúng tôi ứng dụng công nghệ phòng thu số hóa để mang đến trải nghiệm podcast mượt mà, chân thực và bảo mật nhất cho từng sinh viên ULIS.”
-              </h3>
-              <p className="text-xs text-rose-200/70 leading-relaxed">
-                Tòa A6 Tầng 3 trang bị mic chuyên nghiệp Rode PodMic, tai nghe kiểm âm Audio-Technica và phần mềm xử lý âm thanh bản quyền.
+        {/* ========================================================================= */}
+        {/* VOXEN SIGNATURE: "WHERE CONVERSATIONS BEGIN" (Split Highlight Section)   */}
+        {/* ========================================================================= */}
+        <div className="pt-10 mb-20 border-t border-white/10">
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            
+            <div className="lg:col-span-6 space-y-6">
+              <span className="text-xs font-mono font-medium text-pink-400 uppercase tracking-widest block">
+                ABOUT US • ĐỀ ÁN NHÓM 14
+              </span>
+              <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-white uppercase leading-tight">
+                WHERE CONVERSATIONS BEGIN
+              </h2>
+              <p className="text-sm text-slate-400 font-sans leading-relaxed">
+                Đề án được xây dựng dựa trên khảo sát thực chứng từ 140+ sinh viên các khoa Ngoại ngữ, giải quyết trực diện những áp lực thầm kín và nhu cầu được kết nối an toàn.
               </p>
-            </div>
 
-            {/* Pillar 02 */}
-            <div className="space-y-4 md:pl-6">
-              <span className="text-4xl sm:text-5xl font-black text-pink-400 font-mono">02</span>
-              <h3 className="text-lg sm:text-xl font-bold tracking-tight text-white leading-snug">
-                “Mỗi cuộc trò chuyện đều được thiết kế với sự tôn trọng, để thời gian lắng nghe của bạn thực sự mang lại sự chữa lành và giá trị.”
-              </h3>
-              <p className="text-xs text-rose-200/70 leading-relaxed">
-                Bảo trợ chuyên môn bởi Trung tâm Tư vấn UPC và Khoa Tâm lý - GD Khai phóng, cam kết 100% ẩn danh và an toàn tuyệt đối.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ========================================================= */}
-        {/* SECTION 6: VOXEN "HEAR FROM OUR AUDIENCE" TESTIMONIALS    */}
-        {/* ========================================================= */}
-        <div className="mb-10">
-          <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 uppercase tracking-wider font-mono">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500" />
-              Testimonials
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight uppercase">
-              HEAR FROM OUR AUDIENCE
-            </h2>
-            <p className="text-sm text-slate-600">
-              Cảm nhận và phản hồi thực tế từ các thính giả sinh viên và giảng viên đồng hành cùng ULIS Connect.
-            </p>
-          </div>
-
-          {/* Testimonial Interactive Showcase (VOXEN style) */}
-          <div className="max-w-4xl mx-auto bg-white rounded-3xl p-6 sm:p-10 border border-rose-100/90 shadow-elevated relative">
-            <Quote className="w-12 h-12 text-rose-200/60 mb-4" />
-
-            <blockquote className="text-base sm:text-xl font-semibold text-slate-800 leading-relaxed min-h-[100px]">
-              “{testimonials[activeTestimonial].quote}”
-            </blockquote>
-
-            <div className="mt-8 pt-6 border-t border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h4 className="text-sm font-bold text-slate-900">{testimonials[activeTestimonial].name}</h4>
-                <p className="text-xs text-rose-600 font-medium">{testimonials[activeTestimonial].role}</p>
+              {/* Stats Highlight (VOXEN style) */}
+              <div className="grid grid-cols-2 gap-6 pt-2">
+                <div className="border-l-2 border-pink-500 pl-4 space-y-1">
+                  <p className="text-4xl font-heading font-bold text-white">97.1%</p>
+                  <p className="text-xs text-slate-400 leading-snug">Sinh viên sẵn sàng tham gia mô hình podcast tâm lý</p>
+                </div>
+                <div className="border-l-2 border-white/20 pl-4 space-y-1">
+                  <p className="text-4xl font-heading font-bold gradient-pink-white">140+</p>
+                  <p className="text-xs text-slate-400 leading-snug">Mẫu khảo sát phân tích áp lực và định hướng tương lai</p>
+                </div>
               </div>
 
-              {/* Avatar Selector Row */}
-              <div className="flex items-center gap-2">
-                {testimonials.map((t, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveTestimonial(idx)}
-                    className={`w-10 h-10 rounded-full overflow-hidden border-2 transition-all duration-200 ${
-                      activeTestimonial === idx
-                        ? 'border-rose-500 scale-110 shadow-sm'
-                        : 'border-transparent opacity-60 hover:opacity-100'
-                    }`}
-                    title={t.name}
+              <div className="pt-2">
+                <a
+                  href="#about"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-bold text-white bg-white/5 hover:bg-white/10 border border-white/15 transition-colors"
+                >
+                  <span>Tìm hiểu đội ngũ Nhóm 14</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-pink-400" />
+                </a>
+              </div>
+            </div>
+
+            {/* Right: Studio Video Preview Mockup with Big Play Button */}
+            <div className="lg:col-span-6">
+              <div className="relative rounded-3xl overflow-hidden border border-white/15 shadow-voxen group">
+                <img 
+                  src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1000&q=80" 
+                  alt="Studio A6" 
+                  className="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent flex items-center justify-center">
+                  <a
+                    href="#studio"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center hover:scale-110 hover:bg-white hover:text-slate-950 transition-all shadow-2xl"
                   >
-                    <img src={t.avatar} alt={t.name} className="w-full h-full object-cover" />
-                  </button>
-                ))}
+                    <Play className="w-7 h-7 fill-current ml-1" />
+                  </a>
+                </div>
+                <div className="absolute bottom-4 left-6 right-6 flex items-center justify-between text-xs text-slate-300">
+                  <span className="font-mono text-pink-300">Phòng thu số hóa Tòa A6</span>
+                  <span className="font-mono">ULIS VNU • 2026</span>
+                </div>
               </div>
             </div>
+
           </div>
         </div>
 
