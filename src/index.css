@@ -14,6 +14,24 @@
   body {
     background-color: #FFFBFD;
     color: #1F161B;
+    overflow-x: hidden;
+  }
+
+  /* Selection styling */
+  ::selection {
+    background-color: #FCE7F3;
+    color: #9F1239;
+  }
+
+  /* Accessible focus ring */
+  *:focus-visible {
+    outline: 2px solid #F43F5E;
+    outline-offset: 2px;
+  }
+
+  /* Scroll margin for sticky navbar offset */
+  section[id] {
+    scroll-margin-top: 5rem;
   }
 }
 
@@ -35,21 +53,21 @@
 
 /* Glassmorphism pink-white primitives */
 .glass-surface {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(252, 231, 243, 0.9);
 }
 
 .glass-dark {
-  background: rgba(20, 9, 15, 0.82);
+  background: rgba(20, 9, 15, 0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 180, 205, 0.12);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.80);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(244, 63, 94, 0.18);
@@ -85,4 +103,20 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+/* Custom range inputs */
+input[type="range"] {
+  accent-color: #F43F5E;
+}
+
+/* Print utility for studio pass */
+@media print {
+  header, footer, #studio, #podcast, #confession, #survey, #about, #budget {
+    display: none !important;
+  }
+  #booking {
+    padding: 0 !important;
+    background: transparent !important;
+  }
 }

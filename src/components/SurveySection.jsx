@@ -1,8 +1,20 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { BarChart3, PieChart, ZoomIn, X } from 'lucide-react';
 
 export default function SurveySection() {
   const [activeImageModal, setActiveImageModal] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setActiveImageModal(null);
+      }
+    };
+    if (activeImageModal) {
+      window.addEventListener('keydown', handleKeyDown);
+    }
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeImageModal]);
 
   const charts = [
     {

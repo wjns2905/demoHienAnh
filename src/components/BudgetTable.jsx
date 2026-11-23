@@ -141,33 +141,41 @@ export default function BudgetTable() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-rose-100/60">
-                {filteredPlan.map((row) => (
-                  <tr key={row.id} className="hover:bg-rose-50/30 transition-colors">
-                    <td className="py-3 px-4 text-center font-bold text-slate-400 font-mono">
-                      {row.id}
-                    </td>
-                    <td className="py-3 px-4">
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-100">
-                        {row.stage}
-                      </span>
-                    </td>
-                    <td className="py-3 px-4 font-semibold text-slate-800">
-                      {row.item}
-                    </td>
-                    <td className="py-3 px-4 text-slate-500 font-mono text-xs">
-                      {row.limit}
-                    </td>
-                    <td className="py-3 px-4 text-right font-mono text-slate-600">
-                      {formatVND(row.unitPrice)}
-                    </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-brand-rose">
-                      {formatVND(row.total4Eps)}
-                    </td>
-                    <td className="py-3 px-4 text-slate-500 text-xs hidden md:table-cell">
-                      {row.note}
+                {filteredPlan.length === 0 ? (
+                  <tr>
+                    <td colSpan={7} className="py-8 text-center text-xs text-slate-500">
+                      Không có hạng mục nào thuộc giai đoạn này.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  filteredPlan.map((row) => (
+                    <tr key={row.id} className="hover:bg-rose-50/30 transition-colors">
+                      <td className="py-3 px-4 text-center font-bold text-slate-400 font-mono">
+                        {row.id}
+                      </td>
+                      <td className="py-3 px-4">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-100">
+                          {row.stage}
+                        </span>
+                      </td>
+                      <td className="py-3 px-4 font-semibold text-slate-800">
+                        {row.item}
+                      </td>
+                      <td className="py-3 px-4 text-slate-500 font-mono text-xs">
+                        {row.limit}
+                      </td>
+                      <td className="py-3 px-4 text-right font-mono text-slate-600">
+                        {formatVND(row.unitPrice)}
+                      </td>
+                      <td className="py-3 px-4 text-right font-mono font-bold text-brand-rose">
+                        {formatVND(row.total4Eps)}
+                      </td>
+                      <td className="py-3 px-4 text-slate-500 text-xs hidden md:table-cell">
+                        {row.note}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
               <tfoot className="bg-rose-50/50 font-bold border-t border-rose-200">
                 <tr>

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { sampleConfessions } from '../data/projectData';
-import { HeartHandshake, Send, ShieldCheck, Heart, MessageCircle, CheckCircle2, UserX, Lock, Sparkles } from 'lucide-react';
+import { HeartHandshake, Send, ShieldCheck, Heart, MessageCircle, CheckCircle2, UserX, Lock, Sparkles, Inbox } from 'lucide-react';
 import confetti from 'canvas-confetti';
 
 export default function ConfessionBox() {
@@ -14,6 +14,7 @@ export default function ConfessionBox() {
   const [content, setContent] = useState('');
   const [allowBroadcast, setAllowBroadcast] = useState(true);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
     const saved = localStorage.getItem('ulis_connect_confessions');
@@ -30,7 +31,15 @@ export default function ConfessionBox() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!content.trim()) return;
+    if (!content.trim()) {
+      setErrorMessage('Vui lòng nhập nội dung tâm sự trước khi gửi.');
+      return;
+    }
+    if (content.trim().length < 10) {
+      setErrorMessage('Nội dung quá ngắn (tối thiểu 10 ký tự) để chúng mình thấu hiểu bạn.');
+      return;
+    }
+    setErrorMessage('');
 
     const newConfession = {
       id: `cf-${Date.now()}`,
@@ -131,6 +140,12 @@ export default function ConfessionBox() {
               </div>
             )}
 
+            {errorMessage && (
+              <div className="mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs">
+                {errorMessage}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4">
               
               {/* Anonymous Toggle Pill */}
@@ -206,7 +221,9 @@ export default function ConfessionBox() {
               <div>
                 <div className="flex items-center justify-between mb-1">
                   <label className="text-xs font-semibold text-slate-700">Nội dung chia sẻ:</label>
-                  <span className="text-[10px] text-slate-400 font-mono">{content.length} ký tự</span>
+                  <span className={`text-[10px] font-mono ${content.length > 500 ? 'text-brand-rose font-bold' : 'text-slate-400'}`}>
+                    {content.length} ký tự
+                  </span>
                 </div>
                 <textarea
                   rows={5}
@@ -272,57 +289,67 @@ export default function ConfessionBox() {
               ))}
             </div>
 
-            {/* Confession Cards */}
-            <div className="space-y-3.5 max-h-[620px] overflow-y-auto pr-1">
-              {filteredConfessions.map((item) => (
-                <div
-                  key={item.id}
-                  className="rounded-2xl bg-white border border-rose-100/90 p-5 shadow-minimal hover:shadow-clean transition-all space-y-3"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-rose-50 text-brand-rose flex items-center justify-center text-xs">
-                        ✍️
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-slate-900">{item.author}</h4>
-                        <span className="text-[10px] text-slate-400 font-mono">{item.date}</span>
-                      </div>
-                    </div>
-
-                    <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/70 uppercase tracking-wider">
-                      {item.topic}
-                    </span>
-                  </div>
-
-                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic bg-rose-50/30 p-3.5 rounded-xl border border-rose-100/60">
-                    "{item.content}"
-                  </p>
-
-                  {item.reply && (
-                    <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70 text-xs text-brand-berry flex items-start gap-2.5">
-                      <Sparkles className="w-3.5 h-3.5 text-brand-pink shrink-0 mt-0.5" />
-                      <div className="leading-relaxed">
-                        <strong className="font-semibold block text-[11px] text-brand-rose">
-                          Phản hồi từ U-Podcast & Cố vấn UPC:
-                        </strong>
-                        {item.reply}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-end pt-1">
-                    <button
-                      onClick={() => handleLike(item.id)}
-                      className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-600 transition-colors px-2 py-1 rounded-lg hover:bg-rose-50"
-                    >
-                      <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
-                      <span className="font-mono text-xs">{item.likes} bạn đồng cảm</span>
-                    </button>
-                  </div>
+            {/* Confession Cards / Empty State */}
+            {filteredConfessions.length === 0 ? (
+              <div className="p-8 rounded-2xl bg-white border border-rose-100 text-center space-y-2">
+                <div className="w-12 h-12 rounded-full bg-rose-50 text-brand-pink flex items-center justify-center mx-auto text-xl">
+                  💌
                 </div>
-              ))}
-            </div>
+                <h4 className="text-xs font-bold text-slate-800">Chưa có tâm sự nào thuộc chủ đề này</h4>
+                <p className="text-[11px] text-slate-500">Hãy là người đầu tiên giãi bày và nhận sự sẻ chia từ cộng đồng sinh viên ULIS!</p>
+              </div>
+            ) : (
+              <div className="space-y-3.5 max-h-[620px] overflow-y-auto pr-1">
+                {filteredConfessions.map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-2xl bg-white border border-rose-100/90 p-5 shadow-minimal hover:shadow-clean transition-all space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-full bg-rose-50 text-brand-rose flex items-center justify-center text-xs">
+                          ✍️
+                        </div>
+                        <div>
+                          <h4 className="text-xs font-bold text-slate-900">{item.author}</h4>
+                          <span className="text-[10px] text-slate-400 font-mono">{item.date}</span>
+                        </div>
+                      </div>
+
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200/70 uppercase tracking-wider">
+                        {item.topic}
+                      </span>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic bg-rose-50/30 p-3.5 rounded-xl border border-rose-100/60">
+                      "{item.content}"
+                    </p>
+
+                    {item.reply && (
+                      <div className="p-3 rounded-xl bg-rose-50/70 border border-rose-200/70 text-xs text-brand-berry flex items-start gap-2.5">
+                        <Sparkles className="w-3.5 h-3.5 text-brand-pink shrink-0 mt-0.5" />
+                        <div className="leading-relaxed">
+                          <strong className="font-semibold block text-[11px] text-brand-rose">
+                            Phản hồi từ U-Podcast & Cố vấn UPC:
+                          </strong>
+                          {item.reply}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="flex items-center justify-end pt-1">
+                      <button
+                        onClick={() => handleLike(item.id)}
+                        className="inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-600 transition-colors px-2 py-1 rounded-lg hover:bg-rose-50 active:scale-95"
+                      >
+                        <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                        <span className="font-mono text-xs">{item.likes} bạn đồng cảm</span>
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
           </div>
 

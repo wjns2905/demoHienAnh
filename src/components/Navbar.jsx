@@ -100,8 +100,9 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
           <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 focus:outline-none transition-colors"
+              className="p-2 rounded-xl text-slate-600 hover:text-rose-700 hover:bg-rose-50 focus:outline-none transition-colors active:scale-95"
               aria-label="Toggle Menu"
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

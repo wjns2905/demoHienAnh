@@ -16,6 +16,7 @@ export default function PodcastPlayer() {
   const [isMuted, setIsMuted] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [likedEpisodes, setLikedEpisodes] = useState({});
+  const [toastMessage, setToastMessage] = useState('');
 
   const timerRef = useRef(null);
   const isSpeakingRef = useRef(false);
@@ -283,16 +284,25 @@ export default function PodcastPlayer() {
                     onClick={() => {
                       if (navigator.clipboard) {
                         navigator.clipboard.writeText(window.location.href);
-                        alert("Đã sao chép liên kết tập podcast!");
+                        setToastMessage('Đã sao chép liên kết tập podcast!');
+                        setTimeout(() => setToastMessage(''), 3000);
                       }
                     }}
-                    className="p-2.5 rounded-full border border-rose-100 bg-rose-50/40 text-slate-600 hover:bg-rose-50 transition-all"
+                    className="p-2.5 rounded-full border border-rose-100 bg-rose-50/40 text-slate-600 hover:bg-rose-50 transition-all active:scale-95"
                     title="Chia sẻ"
                   >
                     <Share2 className="w-4 h-4" />
                   </button>
                 </div>
               </div>
+
+              {/* Toast message notification */}
+              {toastMessage && (
+                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-2 rounded-full bg-rose-950 text-white text-xs font-semibold shadow-elevated border border-rose-800 animate-fadeIn flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-rose-400 animate-ping" />
+                  <span>{toastMessage}</span>
+                </div>
+              )}
 
               {/* Minimalist Scrubber & Timeline */}
               <div className="py-6 space-y-2">

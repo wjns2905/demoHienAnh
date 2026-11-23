@@ -297,6 +297,7 @@ export default function BookingStudio() {
                     <input
                       type="date"
                       required
+                      min={new Date().toISOString().split('T')[0]}
                       value={formData.bookingDate}
                       onChange={(e) => setFormData({ ...formData, bookingDate: e.target.value })}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-rose-100 text-xs text-slate-800 focus:outline-none focus:border-brand-pink bg-white font-mono"
