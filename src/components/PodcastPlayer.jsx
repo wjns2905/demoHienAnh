@@ -246,7 +246,7 @@ export default function PodcastPlayer() {
                     <img
                       src="/assets/logo.png"
                       alt={selectedEp.title}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover p-1 bg-rose-50/50 border border-rose-100 shadow-minimal"
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-contain p-2 bg-gradient-to-br from-rose-50/80 via-white to-pink-50/80 border border-rose-200/80 shadow-xs"
                       onError={(e) => { e.target.src = "/assets/logo.svg"; }}
                     />
                     <span className="absolute -bottom-1 -right-1 px-1.5 py-0.5 rounded-md bg-brand-rose text-white font-mono text-[10px] font-bold">

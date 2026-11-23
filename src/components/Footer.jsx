@@ -19,7 +19,7 @@ export default function Footer() {
               <img
                 src="/assets/logo.svg"
                 alt="ULIS Connect"
-                className="w-10 h-10 rounded-xl p-1 bg-white/10 object-contain"
+                className="w-10 h-10 rounded-xl p-1.5 bg-white/95 object-contain shadow-sm border border-white/20"
                 onError={(e) => { e.target.src = "/assets/logo.png"; }}
               />
               <div>

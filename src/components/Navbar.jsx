@@ -35,16 +35,16 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
           
           {/* Logo & Brand Identity */}
           <a href="#" className="flex items-center gap-3 group focus:outline-none">
-            <div className="relative flex items-center justify-center">
+            <div className="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-rose-50 via-white to-pink-50 p-1.5 border border-rose-200/80 shadow-xs transition-all duration-300 group-hover:border-rose-300 group-hover:shadow-md">
               <img 
                 src="/assets/logo.svg" 
                 alt="ULIS Connect Logo" 
-                className="h-10 w-10 sm:h-11 sm:w-11 object-contain transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-110"
                 onError={(e) => { e.target.src = "/assets/logo.png"; }}
               />
-              <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500 ring-2 ring-white"></span>
               </span>
             </div>
             

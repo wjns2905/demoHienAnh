@@ -109,10 +109,10 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
                 <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-6 relative z-10">
                   <div className="flex items-center gap-3">
                     <img 
-                      src="/assets/logo.png" 
+                      src="/assets/logo.svg" 
                       alt="ULIS Connect" 
-                      className="w-11 h-11 rounded-2xl bg-white/10 p-1 object-contain backdrop-blur-md border border-white/15"
-                      onError={(e) => { e.target.src = "/assets/logo.svg"; }}
+                      className="w-11 h-11 rounded-2xl bg-white/95 p-1.5 object-contain shadow-md border border-white/20 transition-transform duration-300 hover:scale-105"
+                      onError={(e) => { e.target.src = "/assets/logo.png"; }}
                     />
                     <div>
                       <h3 className="font-agbalumo text-lg text-rose-300">ULIS Connect</h3>
