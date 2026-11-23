@@ -22,7 +22,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F8FBFC]">
+    <div className="min-h-screen flex flex-col bg-[#FFFBFD] text-[#1F161B]">
       {/* Top Navigation */}
       <Navbar
         onOpenBooking={scrollToBooking}
@@ -52,7 +52,7 @@ export default function App() {
         {/* 5. Empirical Survey & Data Insights */}
         <SurveySection />
 
-        {/* 6. About Project, Team 14 & Advisory Units */}
+        {/* 6. About Project, Team 14 & Dedicated Document Archive */}
         <ProjectAbout />
 
         {/* 7. Detailed Feasibility Budget Table */}

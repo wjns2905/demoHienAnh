@@ -12,12 +12,12 @@
   }
 
   body {
-    background-color: #F8FAFC;
-    color: #1E293B;
+    background-color: #FFFBFD;
+    color: #1F161B;
   }
 }
 
-/* Minimalist refined scrollbar */
+/* Minimalist refined rose scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -26,44 +26,44 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: #FBCFE8;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #1497A0;
+  background: #F43F5E;
 }
 
-/* Glassmorphism primitives */
+/* Glassmorphism pink-white primitives */
 .glass-surface {
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(252, 231, 243, 0.9);
 }
 
 .glass-dark {
-  background: rgba(11, 35, 50, 0.75);
+  background: rgba(20, 9, 15, 0.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 180, 205, 0.12);
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(20, 151, 160, 0.15);
+  border: 1px solid rgba(244, 63, 94, 0.18);
 }
 
-/* Subtle gradient text */
+/* Modern Pink & White Gradient Text */
 .gradient-text-brand {
-  background: linear-gradient(135deg, #114B67 0%, #1497A0 100%);
+  background: linear-gradient(135deg, #BE123C 0%, #F43F5E 50%, #FB7185 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .gradient-text-light {
-  background: linear-gradient(135deg, #FFFFFF 0%, #E6F4F6 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE4EC 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -80,7 +80,7 @@
   inset: -1px;
   border-radius: 1.55rem;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(20, 151, 160, 0.3), rgba(17, 75, 103, 0.05), rgba(20, 151, 160, 0.2));
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.35), rgba(255, 255, 255, 0.1), rgba(251, 113, 133, 0.25));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;

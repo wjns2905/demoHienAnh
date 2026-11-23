@@ -19,13 +19,13 @@ export default function BudgetTable() {
       });
 
   return (
-    <section id="budget" className="py-24 bg-slate-50/70 relative">
+    <section id="budget" className="py-24 bg-rose-50/30 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-3 border border-emerald-200/80">
-            <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-semibold uppercase tracking-wider mb-3 border border-rose-200/80">
+            <DollarSign className="w-3.5 h-3.5 text-brand-rose" />
             <span>Kinh phí minh bạch (Budget Feasibility Plan)</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -38,27 +38,27 @@ export default function BudgetTable() {
 
         {/* 4 Summary Stat Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-minimal">
+          <div className="p-5 rounded-2xl bg-white border border-rose-100/90 shadow-minimal">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
               DỰ TOÁN / 1 TẬP
             </span>
             <strong className="text-xl sm:text-2xl font-black text-slate-900 font-mono mt-1 block">
               {formatVND(budgetSummary.perEpisode)}
             </strong>
-            <span className="text-[11px] text-teal-700 font-medium">10 hạng mục tiêu chuẩn</span>
+            <span className="text-[11px] text-brand-pink font-medium">10 hạng mục tiêu chuẩn</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-minimal">
+          <div className="p-5 rounded-2xl bg-white border border-rose-100/90 shadow-minimal">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
               TỔNG 4 TẬP PODCAST
             </span>
-            <strong className="text-xl sm:text-2xl font-black text-brand-navy font-mono mt-1 block">
+            <strong className="text-xl sm:text-2xl font-black text-brand-rose font-mono mt-1 block">
               {formatVND(budgetSummary.fourEpisodesSubtotal)}
             </strong>
             <span className="text-[11px] text-slate-500 font-medium">Quy mô 4 người/ca</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-minimal">
+          <div className="p-5 rounded-2xl bg-white border border-rose-100/90 shadow-minimal">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
               DỰ PHÒNG PHÁT SINH (20%)
             </span>
@@ -68,34 +68,34 @@ export default function BudgetTable() {
             <span className="text-[11px] text-slate-500 font-medium">Đảm bảo an toàn tài chính</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-brand-dark via-brand-navy to-brand-teal text-white shadow-clean">
-            <span className="text-[10px] font-bold text-teal-200 uppercase tracking-wider block font-mono">
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-brand-rose via-brand-pink to-brand-blush text-white shadow-clean">
+            <span className="text-[10px] font-bold text-rose-100 uppercase tracking-wider block font-mono">
               MỨC ĐỀ XUẤT XIN DUYỆT
             </span>
             <strong className="text-xl sm:text-2xl font-black text-white font-mono mt-1 block">
               {formatVND(budgetSummary.requestedGrant)}
             </strong>
-            <span className="text-[11px] text-teal-300 font-medium">Tài trợ từ Quỹ ULIS</span>
+            <span className="text-[11px] text-rose-100 font-medium">Tài trợ từ Quỹ ULIS</span>
           </div>
         </div>
 
         {/* Minimalist Data Table */}
-        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-clean overflow-hidden mb-12">
+        <div className="bg-white rounded-3xl border border-rose-100/90 shadow-clean overflow-hidden mb-12">
           
-          <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-5 sm:p-6 border-b border-rose-100 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-4 h-4 text-brand-teal" />
+              <FileSpreadsheet className="w-4 h-4 text-brand-rose" />
               <h3 className="font-bold text-slate-900 text-sm">
                 Chi tiết 10 hạng mục kinh phí thực tế
               </h3>
             </div>
 
             {/* Filter Pills */}
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-full text-xs font-semibold">
+            <div className="flex items-center gap-1 bg-rose-50/70 p-1 rounded-full text-xs font-semibold border border-rose-100">
               <button
                 onClick={() => setFilterStage('all')}
                 className={`px-3 py-1 rounded-full transition-all ${
-                  filterStage === 'all' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
+                  filterStage === 'all' ? 'bg-gradient-to-r from-brand-rose to-brand-pink text-white shadow-minimal' : 'text-slate-600 hover:text-rose-700'
                 }`}
               >
                 Tất cả
@@ -103,7 +103,7 @@ export default function BudgetTable() {
               <button
                 onClick={() => setFilterStage('before')}
                 className={`px-3 py-1 rounded-full transition-all ${
-                  filterStage === 'before' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
+                  filterStage === 'before' ? 'bg-gradient-to-r from-brand-rose to-brand-pink text-white shadow-minimal' : 'text-slate-600 hover:text-rose-700'
                 }`}
               >
                 Trước thu âm
@@ -111,7 +111,7 @@ export default function BudgetTable() {
               <button
                 onClick={() => setFilterStage('during')}
                 className={`px-3 py-1 rounded-full transition-all ${
-                  filterStage === 'during' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
+                  filterStage === 'during' ? 'bg-gradient-to-r from-brand-rose to-brand-pink text-white shadow-minimal' : 'text-slate-600 hover:text-rose-700'
                 }`}
               >
                 Trong buổi ghi
@@ -119,7 +119,7 @@ export default function BudgetTable() {
               <button
                 onClick={() => setFilterStage('after')}
                 className={`px-3 py-1 rounded-full transition-all ${
-                  filterStage === 'after' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
+                  filterStage === 'after' ? 'bg-gradient-to-r from-brand-rose to-brand-pink text-white shadow-minimal' : 'text-slate-600 hover:text-rose-700'
                 }`}
               >
                 Hậu kỳ & Khác
@@ -129,7 +129,7 @@ export default function BudgetTable() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-slate-50/70 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-100 font-mono">
+              <thead className="bg-rose-50/40 text-slate-500 text-[11px] uppercase tracking-wider border-b border-rose-100 font-mono">
                 <tr>
                   <th className="py-3 px-4 w-12 text-center">STT</th>
                   <th className="py-3 px-4">Giai đoạn</th>
@@ -140,14 +140,14 @@ export default function BudgetTable() {
                   <th className="py-3 px-4 hidden md:table-cell">Ghi chú</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-rose-100/60">
                 {filteredPlan.map((row) => (
-                  <tr key={row.id} className="hover:bg-slate-50/60 transition-colors">
+                  <tr key={row.id} className="hover:bg-rose-50/30 transition-colors">
                     <td className="py-3 px-4 text-center font-bold text-slate-400 font-mono">
                       {row.id}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-100">
                         {row.stage}
                       </span>
                     </td>
@@ -160,7 +160,7 @@ export default function BudgetTable() {
                     <td className="py-3 px-4 text-right font-mono text-slate-600">
                       {formatVND(row.unitPrice)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-brand-navy">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-brand-rose">
                       {formatVND(row.total4Eps)}
                     </td>
                     <td className="py-3 px-4 text-slate-500 text-xs hidden md:table-cell">
@@ -169,7 +169,7 @@ export default function BudgetTable() {
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-slate-50/80 font-bold border-t border-slate-200">
+              <tfoot className="bg-rose-50/50 font-bold border-t border-rose-200">
                 <tr>
                   <td colSpan={4} className="py-3.5 px-4 text-slate-700 text-right uppercase tracking-wider text-xs font-mono">
                     Tổng 4 tập dự kiến:
@@ -177,7 +177,7 @@ export default function BudgetTable() {
                   <td className="py-3.5 px-4 text-right font-mono text-slate-800">
                     {formatVND(budgetSummary.perEpisode)}
                   </td>
-                  <td className="py-3.5 px-4 text-right font-mono text-base text-brand-navy">
+                  <td className="py-3.5 px-4 text-right font-mono text-base text-brand-rose">
                     {formatVND(budgetSummary.fourEpisodesSubtotal)}
                   </td>
                   <td className="hidden md:table-cell"></td>
@@ -189,7 +189,7 @@ export default function BudgetTable() {
         </div>
 
         {/* Approval & Signature Block */}
-        <div className="rounded-3xl bg-white border border-slate-200/80 p-7 sm:p-9 shadow-clean">
+        <div className="rounded-3xl bg-white border border-rose-100/90 p-7 sm:p-9 shadow-clean">
           <div className="grid md:grid-cols-2 gap-8 items-end">
             
             <div className="space-y-3">
@@ -198,19 +198,19 @@ export default function BudgetTable() {
               </strong>
               <ul className="space-y-1.5 text-xs text-slate-600">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-teal" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-pink" />
                   <span>Ban Giám hiệu Trường Đại học Ngoại ngữ - ĐHQGHN</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-teal" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-pink" />
                   <span>Phòng Quản trị Nguồn lực (QTNL)</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-teal" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-pink" />
                   <span>Phòng Kế hoạch Tài chính (KHTC)</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-teal" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-brand-pink" />
                   <span>Phòng Đào tạo và Người học (ĐT&NH)</span>
                 </li>
               </ul>

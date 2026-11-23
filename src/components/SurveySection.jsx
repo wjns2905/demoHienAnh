@@ -36,13 +36,13 @@ export default function SurveySection() {
   ];
 
   return (
-    <section id="survey" className="py-24 bg-slate-50/60 relative">
+    <section id="survey" className="py-24 bg-rose-50/30 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-3 border border-blue-200/70">
-            <BarChart3 className="w-3.5 h-3.5 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-800 text-xs font-semibold uppercase tracking-wider mb-3 border border-rose-200/80">
+            <BarChart3 className="w-3.5 h-3.5 text-brand-rose" />
             <span>Dữ liệu thực nghiệm (Empirical Research)</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -58,19 +58,19 @@ export default function SurveySection() {
           {charts.map((c, i) => (
             <div
               key={i}
-              className="bg-white rounded-3xl border border-slate-200/80 shadow-minimal hover:shadow-clean transition-all duration-200 overflow-hidden flex flex-col justify-between group"
+              className="bg-white rounded-3xl border border-rose-100/90 shadow-minimal hover:shadow-clean transition-all duration-200 overflow-hidden flex flex-col justify-between group"
             >
               <div className="p-6 sm:p-7 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono">
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 font-mono border border-rose-100">
                     {c.tag}
                   </span>
-                  <span className="text-3xl font-black text-brand-navy font-mono">
+                  <span className="text-3xl font-black text-brand-rose font-mono">
                     {c.stat}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-navy transition-colors">
+                <h3 className="text-base font-bold text-slate-900 group-hover:text-brand-rose transition-colors">
                   {c.title}
                 </h3>
 
@@ -81,7 +81,7 @@ export default function SurveySection() {
 
               {/* Chart Image Container */}
               <div 
-                className="relative bg-slate-50 border-t border-slate-100 p-4 cursor-pointer overflow-hidden group/img"
+                className="relative bg-rose-50/30 border-t border-rose-100/60 p-4 cursor-pointer overflow-hidden group/img"
                 onClick={() => setActiveImageModal(c)}
               >
                 <img
@@ -100,28 +100,28 @@ export default function SurveySection() {
         </div>
 
         {/* Analytical Insights */}
-        <div className="rounded-3xl bg-white border border-slate-200/80 p-7 sm:p-9 shadow-clean">
+        <div className="rounded-3xl bg-white border border-rose-100/90 p-7 sm:p-9 shadow-clean">
           <h3 className="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <PieChart className="w-4 h-4 text-brand-teal" />
+            <PieChart className="w-4 h-4 text-brand-pink" />
             <span>Phân tích chiều sâu từ Nhóm 14 - U-Podcast:</span>
           </h3>
 
           <div className="grid sm:grid-cols-3 gap-6 text-xs text-slate-600 leading-relaxed">
-            <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+            <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100">
               <strong className="block text-slate-900 font-bold mb-1 text-xs">
                 1. Tính phổ biến của áp lực
               </strong>
               Gần 2/3 sinh viên ULIS (65.7%) thường xuyên cảm thấy căng thẳng. Khối lượng kiến thức ngoại ngữ lớn và tính cạnh tranh cao khiến sinh viên dễ rơi vào tình trạng quá tải.
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+            <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100">
               <strong className="block text-slate-900 font-bold mb-1 text-xs">
                 2. Khoảng trống trong việc giải tỏa
               </strong>
               Dù 67.2% có nhu cầu được giãi bày, nhưng nhiều sinh viên e ngại chia sẻ với người thân vì sợ bị phán xét hoặc tăng thêm gánh nặng cho gia đình.
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+            <div className="p-4 rounded-2xl bg-rose-50/40 border border-rose-100">
               <strong className="block text-slate-900 font-bold mb-1 text-xs">
                 3. Tính khả thi của ULIS Connect
               </strong>
@@ -163,8 +163,8 @@ export default function SurveySection() {
               />
             </div>
 
-            <div className="text-xs text-slate-600 bg-teal-50/80 p-3 rounded-xl border border-teal-200/60">
-              <strong className="text-brand-navy">Ý nghĩa dữ liệu:</strong> {activeImageModal.desc}
+            <div className="text-xs text-slate-600 bg-rose-50/80 p-3 rounded-xl border border-rose-200/60">
+              <strong className="text-brand-rose">Ý nghĩa dữ liệu:</strong> {activeImageModal.desc}
             </div>
           </div>
         </div>

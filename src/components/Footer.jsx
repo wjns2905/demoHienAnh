@@ -8,7 +8,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-brand-deep text-slate-400 text-xs border-t border-white/10">
+    <footer className="bg-brand-deep text-slate-400 text-xs border-t border-rose-900/40">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
@@ -23,12 +23,12 @@ export default function Footer() {
                 onError={(e) => { e.target.src = "/assets/logo.png"; }}
               />
               <div>
-                <span className="font-agbalumo text-xl text-teal-300 block">ULIS Connect</span>
+                <span className="font-agbalumo text-xl text-rose-300 block">ULIS Connect</span>
                 <span className="text-slate-400 text-[11px] font-mono">U-PODCAST STUDIO & SAFE SPACE</span>
               </div>
             </div>
 
-            <blockquote className="text-xs font-semibold text-teal-200/90 italic border-l-2 border-teal-400 pl-3">
+            <blockquote className="text-xs font-semibold text-rose-200/90 italic border-l-2 border-brand-pink pl-3">
               “Lắng nghe để thấu hiểu, kết nối để sẻ chia.”
             </blockquote>
 
@@ -57,7 +57,7 @@ export default function Footer() {
 
             <div className="space-y-3 pt-1">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
                 <span className="leading-relaxed">
                   <strong className="text-white block">Phòng thu trực tiếp:</strong>
                   Tầng 3 - Tòa A6, Trường Đại học Ngoại ngữ - ĐHQGHN (Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội).
@@ -65,20 +65,20 @@ export default function Footer() {
               </div>
 
               <div className="flex items-start gap-2.5">
-                <Mail className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white block">Email liên lạc:</strong>
-                  <a href={`mailto:${projectInfo.leader.email}`} className="text-teal-300 hover:underline font-mono">
+                  <a href={`mailto:${projectInfo.leader.email}`} className="text-rose-300 hover:underline font-mono">
                     {projectInfo.leader.email}
                   </a>
                 </span>
               </div>
 
               <div className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                <Phone className="w-4 h-4 text-brand-pink shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white block">Hotline nhóm trưởng:</strong>
-                  <a href={`tel:${projectInfo.leader.phone}`} className="text-teal-300 hover:underline font-mono">
+                  <a href={`tel:${projectInfo.leader.phone}`} className="text-rose-300 hover:underline font-mono">
                     {projectInfo.leader.phone} (Phùng Lê Hiền Anh)
                   </a>
                 </span>
@@ -94,37 +94,37 @@ export default function Footer() {
 
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#studio" className="hover:text-teal-300 transition-colors">
+                <a href="#studio" className="hover:text-rose-300 transition-colors">
                   • Mô phỏng phòng thu ảo
                 </a>
               </li>
               <li>
-                <a href="#podcast" className="hover:text-teal-300 transition-colors">
+                <a href="#podcast" className="hover:text-rose-300 transition-colors">
                   • Kho 4 tập Podcast chính thức
                 </a>
               </li>
               <li>
-                <a href="#confession" className="hover:text-teal-300 transition-colors">
+                <a href="#confession" className="hover:text-rose-300 transition-colors">
                   • Hòm thư chia sẻ ẩn danh
                 </a>
               </li>
               <li>
-                <a href="#booking" className="hover:text-teal-300 transition-colors">
+                <a href="#booking" className="hover:text-rose-300 transition-colors">
                   • Đăng ký phòng thu Tòa A6
                 </a>
               </li>
               <li>
-                <a href="#survey" className="hover:text-teal-300 transition-colors">
+                <a href="#survey" className="hover:text-rose-300 transition-colors">
                   • Báo cáo khảo sát thực nghiệm
                 </a>
               </li>
               <li>
-                <a href="#about" className="hover:text-teal-300 transition-colors">
-                  • Danh sách thành viên Nhóm 14
+                <a href="#about" className="hover:text-rose-300 transition-colors">
+                  • Danh sách thành viên & Tài liệu
                 </a>
               </li>
               <li>
-                <a href="#budget" className="hover:text-teal-300 transition-colors">
+                <a href="#budget" className="hover:text-rose-300 transition-colors">
                   • Bảng dự toán kinh phí 10.000.000đ
                 </a>
               </li>
@@ -141,10 +141,10 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-4">
-            <span>Thiết kế Minimalism & Modern Gradient</span>
+            <span className="text-rose-300/80">Thiết kế Minimalism & Modern Pink Gradient</span>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white/10 hover:bg-teal-400 hover:text-slate-950 text-slate-300 transition-all"
+              className="p-2 rounded-full bg-white/10 hover:bg-gradient-to-tr hover:from-brand-rose hover:to-brand-pink hover:text-white text-slate-300 transition-all shadow-minimal"
               title="Lên đầu trang"
             >
               <ArrowUp className="w-3.5 h-3.5" />

@@ -8,15 +8,18 @@ export default {
     extend: {
       colors: {
         brand: {
-          deep: '#06131C',      // Deepest Obsidian Blue
-          dark: '#0B2332',      // Elegant Dark Navy Teal
-          navy: '#114B67',      // Primary Brand Teal (from PPTX)
-          teal: '#1497A0',      // Vibrant Brand Teal (from PPTX)
-          cyan: '#06B6D4',      // Accent Electric Cyan
-          light: '#E6F4F6',     // Soft Tint
-          pale: '#F4FAFB',      // Neutral Surface
-          card: '#FFFFFF',      // Pure Clean Card
-          surface: '#F8FAFC',   // Base Background
+          deep: '#14090F',      // Deepest Midnight Velvet Plum
+          dark: '#240E1B',      // Deep Berry Navy
+          plum: '#4A1535',      // Elegant Plum
+          berry: '#9F1239',     // Rich Berry Crimson
+          rose: '#E11D48',      // Vibrant Primary Rose
+          pink: '#F43F5E',      // Modern Coral Pink
+          blush: '#FB7185',     // Soft Accent Pink
+          pastel: '#FCE7F3',    // Light Pink Tint
+          soft: '#FFF0F5',      // Airy Blush Tint
+          light: '#FFF5F8',     // Creamy Soft Tint
+          card: '#FFFFFF',      // Pure Clean White Card
+          surface: '#FFFBFD',   // Base Minimalist Surface
         }
       },
       fontFamily: {
@@ -25,16 +28,17 @@ export default {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'aurora-mesh': 'linear-gradient(135deg, #071722 0%, #0B2332 40%, #114B67 75%, #1497A0 100%)',
-        'subtle-mesh': 'radial-gradient(circle at 100% 0%, rgba(20, 151, 160, 0.08) 0%, rgba(255, 255, 255, 0) 50%), radial-gradient(circle at 0% 100%, rgba(17, 75, 103, 0.05) 0%, rgba(255, 255, 255, 0) 50%)',
-        'hero-gradient': 'linear-gradient(180deg, #F0F9FA 0%, #FFFFFF 60%, #F8FBFC 100%)',
-        'glow-teal': 'linear-gradient(90deg, #114B67 0%, #1497A0 50%, #06B6D4 100%)',
+        'aurora-mesh': 'linear-gradient(135deg, #160812 0%, #290E20 40%, #4D1236 75%, #8B1E4F 100%)',
+        'subtle-mesh': 'radial-gradient(circle at 100% 0%, rgba(244, 63, 94, 0.08) 0%, rgba(255, 255, 255, 0) 50%), radial-gradient(circle at 0% 100%, rgba(225, 29, 72, 0.04) 0%, rgba(255, 255, 255, 0) 50%)',
+        'hero-gradient': 'linear-gradient(180deg, #FFF0F5 0%, #FFFFFF 55%, #FFF8FA 100%)',
+        'glow-rose': 'linear-gradient(90deg, #E11D48 0%, #F43F5E 50%, #FB7185 100%)',
+        'pink-accent': 'linear-gradient(135deg, #FF6584 0%, #F43F5E 50%, #E11D48 100%)',
       },
       boxShadow: {
-        'minimal': '0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02)',
-        'clean': '0 4px 20px -2px rgba(11, 35, 50, 0.06)',
-        'elevated': '0 12px 36px -4px rgba(11, 35, 50, 0.09)',
-        'neon-teal': '0 0 25px rgba(20, 151, 160, 0.35)',
+        'minimal': '0 1px 3px rgba(180, 20, 60, 0.04), 0 1px 2px rgba(180, 20, 60, 0.02)',
+        'clean': '0 4px 20px -2px rgba(180, 30, 80, 0.06)',
+        'elevated': '0 12px 36px -4px rgba(180, 30, 80, 0.10)',
+        'neon-rose': '0 0 25px rgba(244, 63, 94, 0.35)',
         'neon-red': '0 0 20px rgba(239, 68, 68, 0.45)',
       },
       animation: {
