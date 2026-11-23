@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { budgetPlan, budgetSummary } from '../data/projectData';
-import { DollarSign, FileSpreadsheet, ShieldCheck, CheckCircle2, Download, Printer, Calculator } from 'lucide-react';
+import { DollarSign, FileSpreadsheet, CheckCircle2 } from 'lucide-react';
 
 export default function BudgetTable() {
   const [filterStage, setFilterStage] = useState('all');
@@ -19,16 +19,16 @@ export default function BudgetTable() {
       });
 
   return (
-    <section id="budget" className="py-20 bg-slate-50 relative">
+    <section id="budget" className="py-24 bg-slate-50/70 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-3">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold uppercase tracking-wider mb-3 border border-emerald-200/80">
             <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
             <span>Kinh phí minh bạch (Budget Feasibility Plan)</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
             Dự Toán Kinh Phí 4 Tập Podcast
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
@@ -38,39 +38,39 @@ export default function BudgetTable() {
 
         {/* 4 Summary Stat Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-              Dự toán 1 Tập
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-minimal">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
+              DỰ TOÁN / 1 TẬP
             </span>
-            <strong className="text-xl sm:text-2xl font-black text-brand-dark font-mono mt-1 block">
+            <strong className="text-xl sm:text-2xl font-black text-slate-900 font-mono mt-1 block">
               {formatVND(budgetSummary.perEpisode)}
             </strong>
-            <span className="text-[11px] text-teal-600 font-medium">Bao gồm 10 hạng mục</span>
+            <span className="text-[11px] text-teal-700 font-medium">10 hạng mục tiêu chuẩn</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-              Tổng 4 Tập Podcast
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-minimal">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
+              TỔNG 4 TẬP PODCAST
             </span>
-            <strong className="text-xl sm:text-2xl font-black text-blue-700 font-mono mt-1 block">
+            <strong className="text-xl sm:text-2xl font-black text-brand-navy font-mono mt-1 block">
               {formatVND(budgetSummary.fourEpisodesSubtotal)}
             </strong>
-            <span className="text-[11px] text-slate-500 font-medium">Quy mô 4 người/tập</span>
+            <span className="text-[11px] text-slate-500 font-medium">Quy mô 4 người/ca</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">
-              Dự phòng phát sinh (20%)
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-minimal">
+            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block font-mono">
+              DỰ PHÒNG PHÁT SINH (20%)
             </span>
             <strong className="text-xl sm:text-2xl font-black text-amber-600 font-mono mt-1 block">
               {formatVND(budgetSummary.contingencyAmount)}
             </strong>
-            <span className="text-[11px] text-slate-500 font-medium">Đảm bảo an toàn dự án</span>
+            <span className="text-[11px] text-slate-500 font-medium">Đảm bảo an toàn tài chính</span>
           </div>
 
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-brand-dark to-brand-teal text-white border border-teal-500/30 shadow-md">
-            <span className="text-[11px] font-semibold text-teal-200 uppercase tracking-wider block">
-              Mức Đề Xuất Xin Duyệt
+          <div className="p-5 rounded-2xl bg-gradient-to-br from-brand-dark via-brand-navy to-brand-teal text-white shadow-clean">
+            <span className="text-[10px] font-bold text-teal-200 uppercase tracking-wider block font-mono">
+              MỨC ĐỀ XUẤT XIN DUYỆT
             </span>
             <strong className="text-xl sm:text-2xl font-black text-white font-mono mt-1 block">
               {formatVND(budgetSummary.requestedGrant)}
@@ -79,107 +79,105 @@ export default function BudgetTable() {
           </div>
         </div>
 
-        {/* Main Budget Table */}
-        <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-12">
+        {/* Minimalist Data Table */}
+        <div className="bg-white rounded-3xl border border-slate-200/80 shadow-clean overflow-hidden mb-12">
           
-          {/* Table Header controls */}
-          <div className="p-5 sm:p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+          <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <FileSpreadsheet className="w-5 h-5 text-brand-teal" />
-              <h3 className="font-bold text-slate-900 text-base">
+              <FileSpreadsheet className="w-4 h-4 text-brand-teal" />
+              <h3 className="font-bold text-slate-900 text-sm">
                 Chi tiết 10 hạng mục kinh phí thực tế
               </h3>
             </div>
 
-            {/* Stage filter */}
-            <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-medium">
+            {/* Filter Pills */}
+            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-full text-xs font-semibold">
               <button
                 onClick={() => setFilterStage('all')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  filterStage === 'all' ? 'bg-brand-dark text-white font-bold' : 'text-slate-600 hover:text-slate-900'
+                className={`px-3 py-1 rounded-full transition-all ${
+                  filterStage === 'all' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Tất cả
               </button>
               <button
                 onClick={() => setFilterStage('before')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  filterStage === 'before' ? 'bg-brand-dark text-white font-bold' : 'text-slate-600 hover:text-slate-900'
+                className={`px-3 py-1 rounded-full transition-all ${
+                  filterStage === 'before' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Trước thu âm
               </button>
               <button
                 onClick={() => setFilterStage('during')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  filterStage === 'during' ? 'bg-brand-dark text-white font-bold' : 'text-slate-600 hover:text-slate-900'
+                className={`px-3 py-1 rounded-full transition-all ${
+                  filterStage === 'during' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 Trong buổi ghi
               </button>
               <button
                 onClick={() => setFilterStage('after')}
-                className={`px-3 py-1.5 rounded-lg transition-colors ${
-                  filterStage === 'after' ? 'bg-brand-dark text-white font-bold' : 'text-slate-600 hover:text-slate-900'
+                className={`px-3 py-1 rounded-full transition-all ${
+                  filterStage === 'after' ? 'bg-brand-navy text-white shadow-minimal' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Hậu kỳ & Phát sinh
+                Hậu kỳ & Khác
               </button>
             </div>
           </div>
 
-          {/* Table Element */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200 font-semibold">
+              <thead className="bg-slate-50/70 text-slate-500 text-[11px] uppercase tracking-wider border-b border-slate-100 font-mono">
                 <tr>
-                  <th className="py-3.5 px-4 w-12 text-center">STT</th>
-                  <th className="py-3.5 px-4">Giai đoạn</th>
-                  <th className="py-3.5 px-4">Nội dung chi phí</th>
-                  <th className="py-3.5 px-4">Hạn mức / SL</th>
-                  <th className="py-3.5 px-4 text-right">Đơn giá / 1 tập</th>
-                  <th className="py-3.5 px-4 text-right font-bold text-brand-dark">Tổng (4 tập)</th>
-                  <th className="py-3.5 px-4 hidden md:table-cell">Ghi chú</th>
+                  <th className="py-3 px-4 w-12 text-center">STT</th>
+                  <th className="py-3 px-4">Giai đoạn</th>
+                  <th className="py-3 px-4">Nội dung chi phí</th>
+                  <th className="py-3 px-4">Hạn mức</th>
+                  <th className="py-3 px-4 text-right">Đơn giá / tập</th>
+                  <th className="py-3 px-4 text-right font-bold text-slate-900">Tổng (4 tập)</th>
+                  <th className="py-3 px-4 hidden md:table-cell">Ghi chú</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredPlan.map((row) => (
-                  <tr key={row.id} className="hover:bg-teal-50/40 transition-colors">
-                    <td className="py-3.5 px-4 text-center font-bold text-slate-400">
+                  <tr key={row.id} className="hover:bg-slate-50/60 transition-colors">
+                    <td className="py-3 px-4 text-center font-bold text-slate-400 font-mono">
                       {row.id}
                     </td>
-                    <td className="py-3.5 px-4">
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">
+                    <td className="py-3 px-4">
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
                         {row.stage}
                       </span>
                     </td>
-                    <td className="py-3.5 px-4 font-semibold text-slate-800">
+                    <td className="py-3 px-4 font-semibold text-slate-800">
                       {row.item}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-600 font-mono text-xs">
+                    <td className="py-3 px-4 text-slate-500 font-mono text-xs">
                       {row.limit}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono text-slate-700">
+                    <td className="py-3 px-4 text-right font-mono text-slate-600">
                       {formatVND(row.unitPrice)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-mono font-bold text-brand-teal">
+                    <td className="py-3 px-4 text-right font-mono font-bold text-brand-navy">
                       {formatVND(row.total4Eps)}
                     </td>
-                    <td className="py-3.5 px-4 text-slate-500 text-xs hidden md:table-cell">
+                    <td className="py-3 px-4 text-slate-500 text-xs hidden md:table-cell">
                       {row.note}
                     </td>
                   </tr>
                 ))}
               </tbody>
-              <tfoot className="bg-slate-50 font-bold border-t-2 border-slate-300">
+              <tfoot className="bg-slate-50/80 font-bold border-t border-slate-200">
                 <tr>
-                  <td colSpan={4} className="py-3.5 px-4 text-slate-800 text-right uppercase tracking-wider text-xs">
-                    Tổng cộng 4 tập:
+                  <td colSpan={4} className="py-3.5 px-4 text-slate-700 text-right uppercase tracking-wider text-xs font-mono">
+                    Tổng 4 tập dự kiến:
                   </td>
                   <td className="py-3.5 px-4 text-right font-mono text-slate-800">
                     {formatVND(budgetSummary.perEpisode)}
                   </td>
-                  <td className="py-3.5 px-4 text-right font-mono text-base text-brand-dark">
+                  <td className="py-3.5 px-4 text-right font-mono text-base text-brand-navy">
                     {formatVND(budgetSummary.fourEpisodesSubtotal)}
                   </td>
                   <td className="hidden md:table-cell"></td>
@@ -190,16 +188,15 @@ export default function BudgetTable() {
 
         </div>
 
-        {/* Official Approval & Submission Signature Card */}
-        <div className="rounded-3xl bg-white border border-slate-200 p-7 sm:p-9 shadow-md">
+        {/* Approval & Signature Block */}
+        <div className="rounded-3xl bg-white border border-slate-200/80 p-7 sm:p-9 shadow-clean">
           <div className="grid md:grid-cols-2 gap-8 items-end">
             
-            {/* Left: Recipient Departments */}
             <div className="space-y-3">
-              <strong className="text-xs font-bold text-brand-dark uppercase tracking-wider block">
-                Nơi nhận tờ trình phê duyệt đề xuất:
+              <strong className="text-xs font-bold text-slate-900 uppercase tracking-wider block font-mono">
+                NƠI NHẬN TỜ TRÌNH PHÊ DUYỆT ĐỀ XUẤT:
               </strong>
-              <ul className="space-y-1.5 text-xs text-slate-700">
+              <ul className="space-y-1.5 text-xs text-slate-600">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-3.5 h-3.5 text-brand-teal" />
                   <span>Ban Giám hiệu Trường Đại học Ngoại ngữ - ĐHQGHN</span>
@@ -219,12 +216,11 @@ export default function BudgetTable() {
               </ul>
             </div>
 
-            {/* Right: Signature of Project Proposer Phùng Lê Hiền Anh */}
             <div className="text-center md:text-right space-y-2 pt-4 md:pt-0">
-              <p className="text-xs text-slate-500 italic">
+              <p className="text-xs text-slate-500 italic font-mono">
                 Hà Nội, ngày 20 tháng 11 năm 2026
               </p>
-              <p className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+              <p className="text-xs font-bold text-slate-800 uppercase tracking-widest font-mono">
                 NGƯỜI LẬP ĐỀ XUẤT
               </p>
               
@@ -232,11 +228,11 @@ export default function BudgetTable() {
                 <img
                   src="/assets/signature.png"
                   alt="Chữ ký Phùng Lê Hiền Anh"
-                  className="h-14 w-auto object-contain opacity-90"
+                  className="h-12 w-auto object-contain opacity-90"
                 />
               </div>
 
-              <p className="text-sm font-bold text-brand-dark">
+              <p className="text-sm font-bold text-slate-900">
                 Phùng Lê Hiền Anh
               </p>
               <p className="text-xs text-slate-500">

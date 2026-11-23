@@ -1,6 +1,6 @@
 import React from 'react';
 import { projectInfo } from '../data/projectData';
-import { MapPin, Mail, Phone, Heart, Sparkles, Radio, ArrowUp } from 'lucide-react';
+import { MapPin, Mail, Phone, ArrowUp } from 'lucide-react';
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -8,9 +8,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-slate-900 via-slate-950 to-black text-slate-400 text-xs border-t border-slate-800">
+    <footer className="bg-brand-deep text-slate-400 text-xs border-t border-white/10">
       
-      {/* Upper Footer: Brand & Quick links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
           
@@ -20,16 +19,16 @@ export default function Footer() {
               <img
                 src="/assets/logo.svg"
                 alt="ULIS Connect"
-                className="w-12 h-12 rounded-xl p-1 bg-white/10 object-contain"
+                className="w-10 h-10 rounded-xl p-1 bg-white/10 object-contain"
                 onError={(e) => { e.target.src = "/assets/logo.png"; }}
               />
               <div>
-                <span className="font-agbalumo text-2xl text-teal-300 block">ULIS Connect</span>
-                <span className="text-slate-400 text-xs">U-Podcast Studio & Safe Space</span>
+                <span className="font-agbalumo text-xl text-teal-300 block">ULIS Connect</span>
+                <span className="text-slate-400 text-[11px] font-mono">U-PODCAST STUDIO & SAFE SPACE</span>
               </div>
             </div>
 
-            <blockquote className="text-sm font-semibold text-teal-200/90 italic border-l-2 border-teal-400 pl-3">
+            <blockquote className="text-xs font-semibold text-teal-200/90 italic border-l-2 border-teal-400 pl-3">
               “Lắng nghe để thấu hiểu, kết nối để sẻ chia.”
             </blockquote>
 
@@ -41,7 +40,7 @@ export default function Footer() {
               <img
                 src="/assets/ulis_logo.png"
                 alt="ULIS Logo"
-                className="w-10 h-10 object-contain rounded-lg bg-white/5 p-1"
+                className="w-9 h-9 object-contain rounded-lg bg-white/5 p-1"
               />
               <div className="text-[11px] text-slate-400">
                 <strong className="text-white block font-semibold">Trường Đại học Ngoại ngữ - ĐHQGHN</strong>
@@ -50,16 +49,16 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Location & Contact (Col 4) */}
+          {/* Contact (Col 4) */}
           <div className="lg:col-span-4 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider">
-              Thông Tin Liên Hệ & Địa Điểm
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              THÔNG TIN LIÊN HỆ & ĐỊA ĐIỂM
             </h4>
 
             <div className="space-y-3 pt-1">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
-                <span>
+                <span className="leading-relaxed">
                   <strong className="text-white block">Phòng thu trực tiếp:</strong>
                   Tầng 3 - Tòa A6, Trường Đại học Ngoại ngữ - ĐHQGHN (Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội).
                 </span>
@@ -69,7 +68,7 @@ export default function Footer() {
                 <Mail className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white block">Email liên lạc:</strong>
-                  <a href={`mailto:${projectInfo.leader.email}`} className="text-teal-300 hover:underline">
+                  <a href={`mailto:${projectInfo.leader.email}`} className="text-teal-300 hover:underline font-mono">
                     {projectInfo.leader.email}
                   </a>
                 </span>
@@ -79,7 +78,7 @@ export default function Footer() {
                 <Phone className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white block">Hotline nhóm trưởng:</strong>
-                  <a href={`tel:${projectInfo.leader.phone}`} className="text-teal-300 hover:underline">
+                  <a href={`tel:${projectInfo.leader.phone}`} className="text-teal-300 hover:underline font-mono">
                     {projectInfo.leader.phone} (Phùng Lê Hiền Anh)
                   </a>
                 </span>
@@ -87,10 +86,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Nav & Partner Units (Col 3) */}
+          {/* Quick Nav (Col 3) */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-sm font-bold text-white uppercase tracking-wider">
-              Liên Kết Nhanh
+            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+              ĐIỀU HƯỚNG NHANH
             </h4>
 
             <ul className="space-y-2 text-xs">
@@ -135,21 +134,20 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-slate-800/80 bg-black/60 py-6 px-4">
+      <div className="border-t border-white/10 bg-black/40 py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>
             © 2026 <strong>ULIS Connect</strong>. Đề án môn học Công nghệ thông tin và truyền thông - Nhóm 14.
           </div>
 
           <div className="flex items-center gap-4">
-            <span>Thiết kế nhận diện theo chuẩn Bộ nhận diện ULIS Connect</span>
+            <span>Thiết kế Minimalism & Modern Gradient</span>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-teal-500 hover:text-slate-950 text-slate-300 transition-all"
+              className="p-2 rounded-full bg-white/10 hover:bg-teal-400 hover:text-slate-950 text-slate-300 transition-all"
               title="Lên đầu trang"
             >
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
