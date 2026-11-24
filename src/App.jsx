@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import StudioSimulator from './components/StudioSimulator';
 import PodcastPlayer from './components/PodcastPlayer';
 import ConfessionBox from './components/ConfessionBox';
 import BookingStudio from './components/BookingStudio';
@@ -37,25 +36,22 @@ export default function App() {
           onOpenConfession={scrollToConfession}
         />
 
-        {/* 1. Online Studio Simulator */}
-        <StudioSimulator />
-
-        {/* 2. Official Podcast Player (4 Episodes) */}
+        {/* 1. Official Podcast Player (4 Episodes) */}
         <PodcastPlayer />
 
-        {/* 3. Online Anonymous Confession Box & Wall of Voices */}
+        {/* 2. Online Anonymous Confession Box & Wall of Voices */}
         <ConfessionBox />
 
-        {/* 4. Physical Studio Booking (A6 3rd Floor) */}
+        {/* 3. Physical Studio Booking (A6 3rd Floor) */}
         <BookingStudio />
 
-        {/* 5. Empirical Survey & Data Insights */}
+        {/* 4. Empirical Survey & Data Insights */}
         <SurveySection />
 
-        {/* 6. About Project, Team 14 & Dedicated Document Archive */}
+        {/* 5. About Project, Team 14 & Dedicated Document Archive */}
         <ProjectAbout />
 
-        {/* 7. Detailed Feasibility Budget Table */}
+        {/* 6. Detailed Feasibility Budget Table */}
         <BudgetTable />
       </main>
 

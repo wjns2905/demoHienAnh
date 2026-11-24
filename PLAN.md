@@ -16,13 +16,13 @@ Chuyển đổi toàn diện giao diện web ULIS Connect từ tông Teal/Navy s
    - Viết lại `tailwind.config.js` với các token màu brand: `rose`, `blush`, `berry`, `velvet`, `surface`, và các utility gradient hồng trắng.
    - Cập nhật `src/index.css` với các lớp `.glass-pink`, `.gradient-text-pink`, `.gradient-border-pink`, `.scrollbar-pink`.
 2. **Cập nhật Component UI**:
-   - `Navbar.jsx`: Header kính mờ trắng hồng, logo badge hồng ngọc, nút CTA gradient hồng rực rỡ.
-   - `Hero.jsx`: Nền gradient hồng phấn mềm mại, ambient mesh glow, nút bấm pill tối giản.
-   - `StudioSimulator.jsx`: Giao diện bàn mixer tối giản, đèn On-Air neon hồng, oscilloscope canvas gradient rose-coral.
+   - `Navbar.jsx`: Header kính mờ trắng hồng 1 dòng (single-line flex-nowrap), logo badge hồng ngọc, nút CTA gradient hồng rực rỡ.
+   - `Hero.jsx`: Nền gradient hồng phấn mềm mại, ambient mesh glow, nút bấm pill tối giản, metrics chỉ số chính.
    - `PodcastPlayer.jsx`: Thẻ nghe podcast hiện đại, seekbar hồng tươi, transcript rõ ràng, phân loại chủ đề thời thượng.
    - `ConfessionBox.jsx`: Thiết kế hòm thư ấm áp, nút thả tim tương tác hồng phấn, tag chủ đề phân cấp sắc sảo.
    - `BookingStudio.jsx`: Thẻ Boarding Pass điện tử mã QR, ngày giờ, phòng A6 Tầng 3 thiết kế hồng trắng hiện đại.
    - `SurveySection.jsx`, `ProjectAbout.jsx`, `BudgetTable.jsx`, `Footer.jsx`: Đồng bộ toàn diện font chữ, viền, icon màu rose-coral.
+   - *Ghi chú*: Đã lược bỏ toàn bộ thành phần `StudioSimulator.jsx` (mô phỏng phòng thu) theo yêu cầu người dùng để cấu trúc website thanh thoát, tập trung vào nội dung podcast & đăng ký thực tế.
 3. **Thư mục Tài Liệu**:
    - Xác nhận thư mục `Tài liệu` chứa đầy đủ `Logo và bộ nhận diện.pptx` và `[Nhóm 14] Đề xuất Ý tưởng .pdf`.
    - Bổ sung Card tra cứu / tải tài liệu trực quan trong phần "Về dự án & Tài liệu".

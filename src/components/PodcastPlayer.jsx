@@ -585,7 +585,7 @@ export default function PodcastPlayer() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-center justify-center">
                   <a
-                    href="#studio"
+                    href="#booking"
                     className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/90 backdrop-blur-md border border-white/50 text-rose-600 flex items-center justify-center hover:scale-110 hover:bg-white transition-all shadow-2xl"
                   >
                     <Play className="w-7 h-7 fill-current ml-1" />

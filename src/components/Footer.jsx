@@ -78,11 +78,10 @@ export default function Footer({ onOpenBooking, onOpenConfession }) {
               ĐIỀU HƯỚNG
             </h4>
             <ul className="space-y-2 text-xs">
-              <li><a href="#studio" className="hover:text-rose-600 transition-colors">Phòng thu A6</a></li>
               <li><a href="#episodes" className="hover:text-rose-600 transition-colors">4 Số Podcast</a></li>
               <li><a href="#genres" className="hover:text-rose-600 transition-colors">Chuyên mục</a></li>
               <li><a href="#confession" className="hover:text-rose-600 transition-colors">Hòm thư tâm sự</a></li>
-              <li><a href="#booking" className="hover:text-rose-600 transition-colors">Đăng ký phòng thu</a></li>
+              <li><a href="#booking" className="hover:text-rose-600 transition-colors">Đăng ký phòng thu A6</a></li>
             </ul>
           </div>
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mic, Radio, HeartHandshake, Calendar, BarChart3, Users, DollarSign, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Radio, HeartHandshake, Calendar, BarChart3, Users, DollarSign, Menu, X, ArrowUpRight } from 'lucide-react';
 
 export default function Navbar({ onOpenBooking, onOpenConfession }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -14,7 +14,6 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
   }, []);
 
   const navLinks = [
-    { label: "Phòng thu", href: "#studio", icon: Mic },
     { label: "Episodes", href: "#episodes", icon: Radio },
     { label: "Chuyên mục", href: "#genres", icon: Radio },
     { label: "Hòm thư", href: "#confession", icon: HeartHandshake },
