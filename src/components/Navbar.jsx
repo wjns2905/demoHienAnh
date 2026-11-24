@@ -18,7 +18,6 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
     { label: "Episodes", href: "#episodes", icon: Radio },
     { label: "Chuyên mục", href: "#genres", icon: Radio },
     { label: "Hòm thư", href: "#confession", icon: HeartHandshake },
-    { label: "Đặt phòng A6", href: "#booking", icon: Calendar },
     { label: "Khảo sát", href: "#survey", icon: BarChart3 },
     { label: "Về đề án", href: "#about", icon: Users },
     { label: "Dự toán", href: "#budget", icon: DollarSign },
@@ -27,15 +26,15 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/92 backdrop-blur-xl border-b border-rose-100 shadow-clean py-3' 
-        : 'bg-white/80 backdrop-blur-md border-b border-rose-100/60 py-4'
+        ? 'bg-white/92 backdrop-blur-xl border-b border-rose-100 shadow-clean py-2.5' 
+        : 'bg-white/80 backdrop-blur-md border-b border-rose-100/60 py-3'
     }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-6 xl:px-8">
+        <div className="flex items-center justify-between flex-nowrap gap-2 sm:gap-4">
           
           {/* Logo & Brand Identity (VOXEN Minimalist Style) */}
-          <a href="#" className="flex items-center gap-3 group focus:outline-none">
-            <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-rose-50 via-white to-pink-50 p-1.5 border border-rose-200/80 shadow-xs transition-all duration-300 group-hover:border-rose-400 group-hover:scale-105">
+          <a href="#" className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0 whitespace-nowrap">
+            <div className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-br from-rose-50 via-white to-pink-50 p-1.5 border border-rose-200/80 shadow-xs transition-all duration-300 group-hover:border-rose-400 group-hover:scale-105 shrink-0">
               <img 
                 src="/assets/logo.svg" 
                 alt="ULIS Connect Logo" 
@@ -48,23 +47,23 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
               </span>
             </div>
             
-            <div className="flex items-center gap-2.5">
-              <span className="font-heading font-bold text-xl tracking-tight text-slate-900 group-hover:text-rose-600 transition-colors uppercase">
+            <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+              <span className="font-heading font-bold text-base sm:text-lg xl:text-xl tracking-tight text-slate-900 group-hover:text-rose-600 transition-colors uppercase whitespace-nowrap">
                 ULIS CONNECT
               </span>
-              <span className="hidden md:inline-block text-[10px] font-mono tracking-widest uppercase px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70">
+              <span className="hidden xl:inline-block text-xs font-mono tracking-widest uppercase px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70 whitespace-nowrap">
                 U-PODCAST
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2 bg-rose-50/60 p-1 rounded-full border border-rose-100/80 backdrop-blur-sm">
+          {/* Desktop Navigation Links - Strictly 1 single row with flex-nowrap and whitespace-nowrap */}
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-rose-50/60 p-1 rounded-full border border-rose-100/80 backdrop-blur-sm flex-nowrap shrink-0">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-3.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-white rounded-full transition-all duration-200"
+                className="px-2.5 xl:px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-white rounded-full transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 {link.label}
               </a>
@@ -72,28 +71,28 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
           </nav>
 
           {/* VOXEN Action Buttons */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-1.5 xl:gap-2.5 shrink-0 flex-nowrap whitespace-nowrap">
             <button
               onClick={onOpenConfession}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-rose-900 bg-white hover:bg-rose-50 hover:text-rose-950 border border-rose-200/80 rounded-full transition-all shadow-minimal active:scale-98"
+              className="inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 xl:py-2 text-xs font-semibold text-rose-900 bg-white hover:bg-rose-50 hover:text-rose-950 border border-rose-200/80 rounded-full transition-all shadow-minimal active:scale-98 whitespace-nowrap shrink-0"
             >
-              <HeartHandshake className="w-3.5 h-3.5 text-rose-500" />
+              <HeartHandshake className="w-3.5 h-3.5 text-rose-500 shrink-0" />
               <span>Gửi tâm sự</span>
             </button>
             <button
               onClick={onOpenBooking}
-              className="inline-flex items-center gap-1.5 px-4.5 py-2 text-xs font-bold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:opacity-95 rounded-full transition-all shadow-pink-glow active:scale-98"
+              className="inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-1.5 xl:py-2 text-xs font-bold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:opacity-95 rounded-full transition-all shadow-pink-glow active:scale-98 whitespace-nowrap shrink-0"
             >
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-3.5 h-3.5 shrink-0" />
               <span>Đặt phòng A6</span>
             </button>
           </div>
 
           {/* Mobile menu button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2 shrink-0">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-rose-900 hover:text-rose-700 hover:bg-rose-50 focus:outline-none transition-colors"
+              className="p-2 rounded-xl text-rose-900 hover:text-rose-700 hover:bg-rose-50 focus:outline-none transition-colors shrink-0"
               aria-label="Toggle Menu"
               aria-expanded={mobileMenuOpen}
             >
