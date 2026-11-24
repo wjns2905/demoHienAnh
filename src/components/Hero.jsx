@@ -3,10 +3,11 @@ import { Mic, HeartHandshake, ArrowRight, Play } from 'lucide-react';
 
 export default function Hero({ onOpenBooking, onOpenConfession }) {
   return (
-    <section className="relative overflow-hidden pt-12 pb-24 lg:pt-16 lg:pb-32 bg-gradient-to-b from-[#FFF5F8] via-[#FFFFFF] to-[#FFF8FA]">
-      {/* Ambient Pink Glow Orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-rose-400/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-pink-300/12 rounded-full blur-[120px] pointer-events-none" />
+    <section className="relative overflow-hidden pt-12 pb-24 lg:pt-16 lg:pb-32 bg-gradient-to-b from-[#FCD9E7] via-[#FDF0F5] to-[#FFFFFF]">
+      {/* Ambient Pink Glow Orbs - Deeper & Richer Gradient Glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-rose-400/25 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-10 right-10 w-[550px] h-[550px] bg-pink-400/22 rounded-full blur-[130px] pointer-events-none" />
+      <div className="absolute top-20 left-10 w-[450px] h-[450px] bg-rose-300/20 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

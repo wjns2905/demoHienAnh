@@ -18,7 +18,7 @@ export default function Footer({ onOpenBooking, onOpenConfession }) {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-[#FFF5F8] via-[#FFF0F5] to-[#FFEBF2] text-slate-600 border-t border-rose-200/60 pt-16 pb-12 relative overflow-hidden font-sans">
+    <footer className="bg-gradient-to-b from-[#FDF0F6] via-[#FDE4EE] to-[#FCD9E6] text-slate-600 border-t border-rose-200/80 pt-16 pb-12 relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Newsletter Row (VOXEN Style) */}

@@ -25,8 +25,8 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
-        ? 'bg-white/92 backdrop-blur-xl border-b border-rose-100 shadow-clean py-2.5' 
-        : 'bg-white/80 backdrop-blur-md border-b border-rose-100/60 py-3'
+        ? 'bg-white/95 backdrop-blur-xl border-b border-rose-200/80 shadow-clean py-2.5' 
+        : 'bg-[#FCD9E7]/75 backdrop-blur-md border-b border-rose-200/60 py-3'
     }`}>
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-6 xl:px-8">
         <div className="flex items-center justify-between flex-nowrap gap-2 sm:gap-4">
