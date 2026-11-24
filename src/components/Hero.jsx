@@ -11,24 +11,24 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Big Editorial Headline & Narrative Description (Matching Demo Mẫu) */}
-        <div className="text-center max-w-5xl mx-auto mb-12 space-y-6">
+        <div className="text-center max-w-4xl mx-auto mb-10 space-y-4 sm:space-y-5">
           
-          {/* Centered Brand Logo (Dòng trên cùng) */}
-          <div className="flex justify-center mb-2 sm:mb-4">
+          {/* Centered Brand Logo (To lên 30%) */}
+          <div className="flex justify-center mb-1 sm:mb-2">
             <img 
               src="/assets/logo.svg" 
               alt="ULIS Connect Logo" 
-              className="h-16 sm:h-20 md:h-24 w-auto object-contain transition-transform duration-300 hover:scale-105 select-none"
+              className="h-[84px] sm:h-[105px] md:h-[125px] lg:h-[130px] w-auto object-contain transition-transform duration-300 hover:scale-105 select-none"
               onError={(e) => { e.target.src = "/assets/logo.png"; }}
             />
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[58px] font-medium tracking-tight text-slate-900 leading-[1.25] sm:leading-[1.2] transition-all">
+          <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-medium tracking-tight text-slate-900 leading-[1.28] sm:leading-[1.22] transition-all">
             <span className="block">Nơi tiếng nói được lắng nghe</span>
-            <span className="block mt-1.5 sm:mt-2 text-[#1E0E18]">Nơi câu chuyện tìm thấy điểm tựa</span>
+            <span className="block mt-1 sm:mt-1.5 text-[#1E0E18]">Nơi câu chuyện tìm thấy điểm tựa</span>
           </h1>
           
-          <p className="text-sm sm:text-lg md:text-xl text-slate-700/90 max-w-2xl lg:max-w-3xl mx-auto leading-relaxed font-sans sm:font-normal [text-wrap:balance]">
+          <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-xl lg:max-w-2xl mx-auto leading-relaxed font-sans sm:font-normal [text-wrap:balance]">
             ULIS Connect – trạm dừng chân của những thanh âm tuổi trẻ tại ULIS, nơi gom góp tâm sự, gỡ rối băn khoăn và tiếp thêm động lực trên hành trình chinh phục những ước mơ ở đại học.
           </p>
 
