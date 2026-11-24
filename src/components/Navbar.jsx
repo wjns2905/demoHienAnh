@@ -31,20 +31,14 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-6 xl:px-8">
         <div className="flex items-center justify-between flex-nowrap gap-2 sm:gap-4">
           
-          {/* Logo & Brand Identity (VOXEN Minimalist Style) */}
-          <a href="#" className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none shrink-0 whitespace-nowrap">
-            <div className="relative flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-br from-rose-50 via-white to-pink-50 p-1.5 border border-rose-200/80 shadow-xs transition-all duration-300 group-hover:border-rose-400 group-hover:scale-105 shrink-0">
-              <img 
-                src="/assets/logo.svg" 
-                alt="ULIS Connect Logo" 
-                className="w-full h-full object-contain"
-                onError={(e) => { e.target.src = "/assets/logo.png"; }}
-              />
-              <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500 ring-2 ring-white"></span>
-              </span>
-            </div>
+          {/* Logo & Brand Identity (Original Transparent Logo, No Frame) */}
+          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0 whitespace-nowrap">
+            <img 
+              src="/assets/logo.svg" 
+              alt="ULIS Connect Logo" 
+              className="h-9 sm:h-10 xl:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
+              onError={(e) => { e.target.src = "/assets/logo.png"; }}
+            />
             
             <div className="flex flex-col shrink-0 whitespace-nowrap">
               <div className="flex items-center gap-1.5">

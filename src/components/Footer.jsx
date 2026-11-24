@@ -55,9 +55,12 @@ export default function Footer({ onOpenBooking, onOpenConfession }) {
           
           <div className="col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-white p-1.5 border border-rose-200 flex items-center justify-center shadow-sm">
-                <img src="/assets/logo.svg" alt="ULIS Connect" className="w-full h-full object-contain" />
-              </div>
+              <img 
+                src="/assets/logo.svg" 
+                alt="ULIS Connect" 
+                className="h-10 w-auto object-contain shrink-0" 
+                onError={(e) => { e.target.src = "/assets/logo.png"; }}
+              />
               <div>
                 <span className="font-heading font-bold text-lg text-slate-900 uppercase tracking-tight">ULIS CONNECT</span>
                 <p className="text-[10px] text-rose-600 font-mono font-semibold">U-PODCAST • ĐỀ ÁN NHÓM 14</p>
