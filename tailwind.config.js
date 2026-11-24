@@ -27,6 +27,7 @@ export default {
         }
       },
       fontFamily: {
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
         heading: ['"Space Grotesk"', '"Be Vietnam Pro"', 'sans-serif'],
         sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
         agbalumo: ['Agbalumo', 'cursive'],

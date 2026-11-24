@@ -14,12 +14,12 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
   }, []);
 
   const navLinks = [
-    { label: "Episodes", href: "#episodes", icon: Radio },
+    { label: "Trang chủ", href: "#", icon: Radio },
+    { label: "Về chúng tôi", href: "#about", icon: Users },
+    { label: "Các tập Podcast", href: "#episodes", icon: Radio },
     { label: "Chuyên mục", href: "#genres", icon: Radio },
-    { label: "Hòm thư", href: "#confession", icon: HeartHandshake },
-    { label: "Khảo sát", href: "#survey", icon: BarChart3 },
-    { label: "Về đề án", href: "#about", icon: Users },
-    { label: "Dự toán", href: "#budget", icon: DollarSign },
+    { label: "Hòm thư tâm sự", href: "#confession", icon: HeartHandshake },
+    { label: "Liên hệ", href: "#footer", icon: HeartHandshake },
   ];
 
   return (
@@ -46,12 +46,17 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
               </span>
             </div>
             
-            <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
-              <span className="font-heading font-bold text-base sm:text-lg xl:text-xl tracking-tight text-slate-900 group-hover:text-rose-600 transition-colors uppercase whitespace-nowrap">
-                ULIS CONNECT
-              </span>
-              <span className="hidden xl:inline-block text-xs font-mono tracking-widest uppercase px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70 whitespace-nowrap">
-                U-PODCAST
+            <div className="flex flex-col shrink-0 whitespace-nowrap">
+              <div className="flex items-center gap-1.5">
+                <span className="font-heading font-bold text-sm sm:text-base xl:text-lg tracking-tight text-slate-900 group-hover:text-rose-600 transition-colors uppercase whitespace-nowrap leading-none">
+                  ULIS CONNECT
+                </span>
+                <span className="hidden md:inline-block text-[9px] xl:text-[10px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/70 whitespace-nowrap leading-none">
+                  PODCAST
+                </span>
+              </div>
+              <span className="hidden xl:inline-block text-[10px] text-rose-500/90 font-medium whitespace-nowrap pt-0.5 leading-none">
+                Lắng nghe để thấu hiểu, kết nối để sẻ chia
               </span>
             </div>
           </a>

@@ -32,14 +32,15 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
           </blockquote>
         </div>
 
-        {/* Big Editorial Headline (VOXEN Space Grotesk Style) */}
-        <div className="text-center max-w-4xl mx-auto mb-12 space-y-5">
-          <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 uppercase leading-[1.08]">
-            THE PODCAST WHERE <br />
-            <span className="gradient-pink-white">ULIS VOICES</span> GET REAL
+        {/* Big Editorial Headline & Narrative Description (Matching Demo Mẫu) */}
+        <div className="text-center max-w-5xl mx-auto mb-12 space-y-6">
+          <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[58px] font-medium tracking-tight text-slate-900 leading-[1.25] sm:leading-[1.2] transition-all">
+            <span className="block">Nơi tiếng nói được lắng nghe</span>
+            <span className="block mt-1.5 sm:mt-2 text-[#1E0E18]">Nơi câu chuyện tìm thấy điểm tựa</span>
           </h1>
-          <p className="text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-            Không gian kết nối tâm lý và mô hình phòng thu podcast chuyên nghiệp dành riêng cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.
+          
+          <p className="text-sm sm:text-lg md:text-xl text-slate-700/90 max-w-2xl lg:max-w-3xl mx-auto leading-relaxed font-sans sm:font-normal [text-wrap:balance]">
+            ULIS Connect – trạm dừng chân của những thanh âm tuổi trẻ tại ULIS, nơi gom góp tâm sự, gỡ rối băn khoăn và tiếp thêm động lực trên hành trình chinh phục những ước mơ ở đại học.
           </p>
 
           {/* Action Button Row */}
@@ -53,20 +54,20 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
             </a>
 
             <button
+              onClick={onOpenConfession}
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-rose-950 bg-white hover:bg-rose-50 hover:text-rose-900 transition-all border border-rose-200/80 shadow-minimal active:scale-98"
+            >
+              <HeartHandshake className="w-4 h-4 text-rose-500" />
+              <span>Gửi hòm thư tâm sự</span>
+            </button>
+
+            <button
               onClick={onOpenBooking}
               className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:opacity-95 transition-all shadow-pink-glow active:scale-98"
             >
               <Mic className="w-4 h-4 text-white" />
               <span>Trải nghiệm phòng thu A6</span>
               <ArrowRight className="w-4 h-4 ml-0.5" />
-            </button>
-
-            <button
-              onClick={onOpenConfession}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-rose-950 bg-white hover:bg-rose-50 hover:text-rose-900 transition-all border border-rose-200/80 shadow-minimal active:scale-98"
-            >
-              <HeartHandshake className="w-4 h-4 text-rose-500" />
-              <span>Gửi tâm sự ẩn danh</span>
             </button>
           </div>
         </div>
