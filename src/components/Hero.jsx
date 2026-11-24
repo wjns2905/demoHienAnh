@@ -3,7 +3,7 @@ import { Mic, HeartHandshake, ArrowRight, Play } from 'lucide-react';
 
 export default function Hero({ onOpenBooking, onOpenConfession }) {
   return (
-    <section className="relative overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32 bg-gradient-to-b from-[#FFF5F8] via-[#FFFFFF] to-[#FFF8FA]">
+    <section className="relative overflow-hidden pt-12 pb-24 lg:pt-16 lg:pb-32 bg-gradient-to-b from-[#FFF5F8] via-[#FFFFFF] to-[#FFF8FA]">
       {/* Ambient Pink Glow Orbs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-rose-400/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-pink-300/12 rounded-full blur-[120px] pointer-events-none" />
@@ -12,6 +12,17 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
         
         {/* Big Editorial Headline & Narrative Description (Matching Demo Mẫu) */}
         <div className="text-center max-w-5xl mx-auto mb-12 space-y-6">
+          
+          {/* Centered Brand Logo (Dòng trên cùng) */}
+          <div className="flex justify-center mb-2 sm:mb-4">
+            <img 
+              src="/assets/logo.svg" 
+              alt="ULIS Connect Logo" 
+              className="h-16 sm:h-20 md:h-24 w-auto object-contain transition-transform duration-300 hover:scale-105 select-none"
+              onError={(e) => { e.target.src = "/assets/logo.png"; }}
+            />
+          </div>
+
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[58px] font-medium tracking-tight text-slate-900 leading-[1.25] sm:leading-[1.2] transition-all">
             <span className="block">Nơi tiếng nói được lắng nghe</span>
             <span className="block mt-1.5 sm:mt-2 text-[#1E0E18]">Nơi câu chuyện tìm thấy điểm tựa</span>
