@@ -104,15 +104,15 @@ export default function ConfessionBox() {
     : confessions.filter(c => c.topic.toLowerCase().includes(activeCategory.toLowerCase()));
 
   return (
-    <section id="confession" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F8] to-[#FFFFFF] relative overflow-hidden border-t border-rose-100">
+    <section id="confession" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#FFFFFF] relative overflow-hidden border-t border-sky-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* ========================================================================= */}
         {/* VOXEN SIGNATURE: "HEAR FROM OUR AUDIENCE" (Testimonial Architecture)      */}
         {/* ========================================================================= */}
-        <div className="mb-24 pb-16 border-b border-rose-200/60">
+        <div className="mb-24 pb-16 border-b border-sky-200/60">
           <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-xs font-mono font-bold text-rose-600 uppercase tracking-widest block mb-2">
+            <span className="text-xs font-mono font-bold text-sky-600 uppercase tracking-widest block mb-2">
               ✦ TESTIMONIALS
             </span>
             <h2 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 uppercase">
@@ -124,10 +124,10 @@ export default function ConfessionBox() {
           </div>
 
           {/* VOXEN Split Testimonial Layout (Photo Left + Big Quote Right) in White-Pink */}
-          <div className="rounded-3xl p-6 sm:p-10 border border-rose-200/80 bg-white shadow-elevated grid md:grid-cols-12 gap-8 items-center">
+          <div className="rounded-3xl p-6 sm:p-10 border border-sky-200/80 bg-white shadow-elevated grid md:grid-cols-12 gap-8 items-center">
             
             {/* Listener Photo (Col 5) */}
-            <div className="md:col-span-5 relative rounded-2xl overflow-hidden aspect-square max-h-[380px] bg-rose-50 border border-rose-100">
+            <div className="md:col-span-5 relative rounded-2xl overflow-hidden aspect-square max-h-[380px] bg-sky-50 border border-sky-100">
               <img 
                 src={testimonials[activeTestimonial].avatar} 
                 alt={testimonials[activeTestimonial].name} 
@@ -137,7 +137,7 @@ export default function ConfessionBox() {
                 <h4 className="font-heading font-bold text-lg text-white uppercase tracking-tight">
                   {testimonials[activeTestimonial].name}
                 </h4>
-                <p className="text-xs font-mono text-rose-200 font-semibold">
+                <p className="text-xs font-mono text-sky-200 font-semibold">
                   {testimonials[activeTestimonial].role}
                 </p>
               </div>
@@ -145,15 +145,15 @@ export default function ConfessionBox() {
 
             {/* Quote Details (Col 7) */}
             <div className="md:col-span-7 space-y-6">
-              <Quote className="w-12 h-12 text-rose-400/40" />
+              <Quote className="w-12 h-12 text-sky-400/40" />
 
               <blockquote className="font-heading text-lg sm:text-2xl font-medium text-slate-900 leading-relaxed tracking-tight">
                 “{testimonials[activeTestimonial].quote}”
               </blockquote>
 
-              <div className="pt-4 border-t border-rose-100 flex flex-wrap items-center justify-between gap-4">
+              <div className="pt-4 border-t border-sky-100 flex flex-wrap items-center justify-between gap-4">
                 <div className="text-xs font-mono text-slate-500">
-                  <span className="text-rose-600 font-bold">{activeTestimonial + 1}</span> / {testimonials.length}
+                  <span className="text-sky-600 font-bold">{activeTestimonial + 1}</span> / {testimonials.length}
                 </div>
 
                 {/* Avatar Switcher */}
@@ -164,7 +164,7 @@ export default function ConfessionBox() {
                       onClick={() => setActiveTestimonial(idx)}
                       className={`w-9 h-9 rounded-full overflow-hidden border-2 transition-all ${
                         activeTestimonial === idx 
-                          ? 'border-rose-500 scale-110 shadow-pink-glow' 
+                          ? 'border-sky-500 scale-110 shadow-sky-glow' 
                           : 'border-slate-200 opacity-60 hover:opacity-100'
                       }`}
                       title={t.name}
@@ -185,11 +185,11 @@ export default function ConfessionBox() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Form (Col 5) */}
-          <div className="lg:col-span-5 rounded-3xl p-6 sm:p-8 border border-rose-200/80 bg-white shadow-clean">
+          <div className="lg:col-span-5 rounded-3xl p-6 sm:p-8 border border-sky-200/80 bg-white shadow-clean">
             
-            <div className="flex items-center justify-between pb-4 border-b border-rose-100 mb-6">
+            <div className="flex items-center justify-between pb-4 border-b border-sky-100 mb-6">
               <div className="flex items-center gap-2.5">
-                <HeartHandshake className="w-5 h-5 text-rose-500" />
+                <HeartHandshake className="w-5 h-5 text-sky-500" />
                 <h3 className="font-heading font-bold text-base text-slate-900 uppercase tracking-tight">
                   Gửi Tâm Sự Ẩn Danh
                 </h3>
@@ -201,8 +201,8 @@ export default function ConfessionBox() {
             </div>
 
             {isSubmitted ? (
-              <div className="p-6 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-3 animate-fadeIn">
-                <Sparkles className="w-8 h-8 text-rose-500 mx-auto" />
+              <div className="p-6 rounded-2xl bg-sky-50 border border-sky-200 text-center space-y-3 animate-fadeIn">
+                <Sparkles className="w-8 h-8 text-sky-500 mx-auto" />
                 <h4 className="font-heading font-bold text-base text-slate-900 uppercase">Tâm sự đã được gửi an toàn!</h4>
                 <p className="text-xs text-slate-600 font-sans leading-relaxed">
                   Cảm ơn bạn đã tin tưởng chia sẻ cùng ULIS Connect. Câu chuyện của bạn sẽ được bảo mật tuyệt đối và xuất hiện trên Bức tường sẻ chia.
@@ -218,7 +218,7 @@ export default function ConfessionBox() {
                   <select
                     value={formData.faculty}
                     onChange={(e) => setFormData({ ...formData, faculty: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none"
                   >
                     <option value="Khoa NN&VH Anh">Khoa NN&VH Anh</option>
                     <option value="Khoa NN&VH Trung Quốc">Khoa NN&VH Trung Quốc</option>
@@ -238,7 +238,7 @@ export default function ConfessionBox() {
                   <select
                     value={formData.topic}
                     onChange={(e) => setFormData({ ...formData, topic: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none"
                   >
                     <option value="Áp lực học tập & Thi cử">Áp lực học tập & Thi cử</option>
                     <option value="Định hướng tương lai & Việc làm">Định hướng tương lai & Việc làm</option>
@@ -257,7 +257,7 @@ export default function ConfessionBox() {
                     placeholder="Hãy viết ra tất cả những điều đang khiến bạn bận lòng..."
                     value={formData.content}
                     onChange={(e) => setFormData({ ...formData, content: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none resize-none font-sans"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none resize-none font-sans"
                   />
                 </div>
 
@@ -267,7 +267,7 @@ export default function ConfessionBox() {
                     id="anon-check"
                     checked={formData.isAnonymous}
                     onChange={(e) => setFormData({ ...formData, isAnonymous: e.target.checked })}
-                    className="rounded accent-rose-500 cursor-pointer"
+                    className="rounded accent-sky-500 cursor-pointer"
                   />
                   <label htmlFor="anon-check" className="text-xs text-slate-600 cursor-pointer font-sans">
                     Giữ danh tính ẩn danh hoàn toàn
@@ -276,7 +276,7 @@ export default function ConfessionBox() {
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:opacity-95 transition-all shadow-pink-glow uppercase tracking-wider flex items-center justify-center gap-2"
+                  className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-sky-500 via-blue-500 to-sky-400 hover:opacity-95 transition-all shadow-sky-glow uppercase tracking-wider flex items-center justify-center gap-2"
                 >
                   <Send className="w-4 h-4" />
                   <span>Gửi tâm sự an toàn</span>
@@ -289,9 +289,9 @@ export default function ConfessionBox() {
           {/* Right: Wall of Voices (Col 7) */}
           <div className="lg:col-span-7 space-y-4">
             
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-rose-100">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sky-100">
               <div className="flex items-center gap-2">
-                <MessageCircle className="w-4 h-4 text-rose-500" />
+                <MessageCircle className="w-4 h-4 text-sky-500" />
                 <h3 className="font-heading font-bold text-base text-slate-900 uppercase tracking-tight">
                   Bức Tường Sẻ Chia ({confessions.length})
                 </h3>
@@ -305,8 +305,8 @@ export default function ConfessionBox() {
                     onClick={() => setActiveCategory(cat)}
                     className={`px-3 py-1 rounded-full uppercase transition-all font-semibold ${
                       activeCategory === cat
-                        ? 'bg-rose-500 text-white shadow-xs'
-                        : 'bg-rose-50 text-rose-800 hover:bg-rose-100 hover:text-rose-950 border border-rose-100'
+                        ? 'bg-sky-500 text-white shadow-xs'
+                        : 'bg-sky-50 text-sky-800 hover:bg-sky-100 hover:text-sky-950 border border-sky-100'
                     }`}
                   >
                     {cat === 'all' ? 'Tất cả' : cat}
@@ -318,9 +318,9 @@ export default function ConfessionBox() {
             {/* Confession Cards */}
             <div className="space-y-4 max-h-[560px] overflow-y-auto pr-1">
               {filteredConfessions.map((cf) => (
-                <div key={cf.id} className="p-5 rounded-2xl border border-rose-100 bg-white shadow-minimal hover:shadow-clean hover:border-rose-300 transition-all space-y-3">
+                <div key={cf.id} className="p-5 rounded-2xl border border-sky-100 bg-white shadow-minimal hover:shadow-clean hover:border-sky-300 transition-all space-y-3">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-rose-700 font-bold text-[10px] uppercase tracking-wider bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200">
+                    <span className="font-mono text-sky-700 font-bold text-[10px] uppercase tracking-wider bg-sky-50 px-2.5 py-0.5 rounded-full border border-sky-200">
                       {cf.topic}
                     </span>
                     <span className="text-slate-400 font-mono text-[11px]">{cf.date}</span>
@@ -330,8 +330,8 @@ export default function ConfessionBox() {
                     "{cf.content}"
                   </p>
 
-                  <div className="p-3.5 rounded-xl bg-rose-50/60 border border-rose-100 text-xs space-y-1">
-                    <span className="font-mono text-[10px] text-rose-700 font-bold block uppercase">
+                  <div className="p-3.5 rounded-xl bg-sky-50/60 border border-sky-100 text-xs space-y-1">
+                    <span className="font-mono text-[10px] text-sky-700 font-bold block uppercase">
                       ✦ Phản hồi từ U-Podcast & Cố vấn UPC:
                     </span>
                     <p className="text-slate-600 font-sans leading-relaxed text-[11px]">
@@ -339,15 +339,15 @@ export default function ConfessionBox() {
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between pt-1 border-t border-rose-100/70 text-xs">
+                  <div className="flex items-center justify-between pt-1 border-t border-sky-100/70 text-xs">
                     <span className="text-slate-500 font-mono text-[11px] font-medium">{cf.author}</span>
                     <button
                       onClick={() => handleLike(cf.id)}
                       className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors ${
-                        likedConfessions[cf.id] ? 'text-rose-600 font-bold' : 'text-slate-500 hover:text-rose-600'
+                        likedConfessions[cf.id] ? 'text-sky-600 font-bold' : 'text-slate-500 hover:text-sky-600'
                       }`}
                     >
-                      <Heart className={`w-3.5 h-3.5 ${likedConfessions[cf.id] ? 'fill-rose-500 text-rose-500' : ''}`} />
+                      <Heart className={`w-3.5 h-3.5 ${likedConfessions[cf.id] ? 'fill-sky-500 text-sky-500' : ''}`} />
                       <span>{cf.likes}</span>
                     </button>
                   </div>

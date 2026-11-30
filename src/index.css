@@ -19,20 +19,20 @@
     overflow-x: hidden;
   }
 
-  /* Browser surfaces: selection styling themed from palette */
+  /* Browser surfaces: selection styling themed from palette (Baby Blue Pastel) */
   ::selection {
-    background-color: #FCE7F3;
-    color: #BE123C;
+    background-color: #BAE6FD;
+    color: #0369A1;
   }
 
   /* Browser surfaces: input caret themed from palette */
   input, textarea {
-    caret-color: #F43F5E;
+    caret-color: #0284C7;
   }
 
   /* Browser surfaces: Accessible focus ring */
   *:focus-visible {
-    outline: 2px solid #F43F5E;
+    outline: 2px solid #0EA5E9;
     outline-offset: 2px;
   }
 
@@ -47,23 +47,23 @@
   }
 }
 
-/* Minimalist light-rose scrollbar */
+/* Minimalist light-sky pastel scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFF5F8;
+  background: #F0F9FF;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FBCFE8;
+  background: #BAE6FD;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #F43F5E;
+  background: #0EA5E9;
 }
 
-/* VOXEN Typography & Gradient utilities */
+/* VOXEN Typography & Gradient utilities in Sky Pastel */
 .voxen-title {
   font-family: 'Space Grotesk', sans-serif;
   text-transform: uppercase;
@@ -71,43 +71,48 @@
   font-weight: 700;
 }
 
-.gradient-pink-white {
-  background: linear-gradient(135deg, #BE123C 0%, #E11D48 45%, #F43F5E 100%);
+.gradient-pink-white,
+.gradient-blue-white,
+.gradient-sky-white {
+  background: linear-gradient(135deg, #0369A1 0%, #0284C7 45%, #0EA5E9 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.gradient-rose-gold {
-  background: linear-gradient(135deg, #9F1239 0%, #E11D48 50%, #FB7185 100%);
+.gradient-rose-gold,
+.gradient-sky-ocean {
+  background: linear-gradient(135deg, #1E40AF 0%, #0284C7 50%, #38BDF8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* VOXEN Card & Container Styles in White-Pink Theme */
+/* VOXEN Card & Container Styles in White-Sky Theme */
 .voxen-card {
   background: #FFFFFF;
-  border: 1px solid rgba(225, 29, 72, 0.12);
+  border: 1px solid rgba(2, 132, 199, 0.14);
   border-radius: 1.25rem;
-  box-shadow: 0 4px 20px -2px rgba(225, 29, 72, 0.04);
+  box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.05);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .voxen-card:hover {
-  border-color: rgba(244, 63, 94, 0.4);
-  box-shadow: 0 12px 30px -4px rgba(225, 29, 72, 0.10);
+  border-color: rgba(14, 165, 233, 0.45);
+  box-shadow: 0 12px 30px -4px rgba(2, 132, 199, 0.12);
 }
 
 .voxen-pill {
-  border: 1px solid rgba(225, 29, 72, 0.18);
+  border: 1px solid rgba(2, 132, 199, 0.20);
   background: #FFFFFF;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 /* Ambient radial glow effect */
-.ambient-glow-pink {
+.ambient-glow-pink,
+.ambient-glow-blue,
+.ambient-glow-sky {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, rgba(244, 63, 94, 0.08) 0%, rgba(244, 63, 94, 0) 70%);
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 70%);
   pointer-events: none;
 }

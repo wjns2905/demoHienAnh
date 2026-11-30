@@ -14,12 +14,12 @@ export default function SurveySection() {
   }, []);
 
   return (
-    <section id="survey" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F8] to-[#FFFFFF] relative overflow-hidden border-t border-rose-100">
+    <section id="survey" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#FFFFFF] relative overflow-hidden border-t border-sky-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header (VOXEN Style) */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200/80 text-rose-600 text-xs font-mono font-bold uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-600 text-xs font-mono font-bold uppercase tracking-widest mb-3">
             <BarChart3 className="w-3.5 h-3.5" />
             <span>EMPIRICAL RESEARCH & INSIGHTS</span>
           </div>
@@ -37,20 +37,20 @@ export default function SurveySection() {
             <div 
               key={idx}
               onClick={() => setSelectedChart(item)}
-              className="bg-white border border-rose-100/90 rounded-2xl p-6 shadow-clean hover:border-rose-300 hover:shadow-elevated group cursor-pointer flex flex-col justify-between transition-all duration-300"
+              className="bg-white border border-sky-100/90 rounded-2xl p-6 shadow-clean hover:border-sky-300 hover:shadow-elevated group cursor-pointer flex flex-col justify-between transition-all duration-300"
             >
               <div>
                 <div className="flex items-center justify-between text-xs font-mono text-slate-500 mb-2">
-                  <span className="text-[10px] text-rose-600 font-bold uppercase">CHỈ SỐ THỰC TẾ 0{idx + 1}</span>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-rose-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <span className="text-[10px] text-sky-600 font-bold uppercase">CHỈ SỐ THỰC TẾ 0{idx + 1}</span>
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-sky-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
-                <h3 className="font-heading text-sm sm:text-base font-bold text-slate-900 uppercase tracking-tight group-hover:text-rose-600 transition-colors">
+                <h3 className="font-heading text-sm sm:text-base font-bold text-slate-900 uppercase tracking-tight group-hover:text-sky-600 transition-colors">
                   {item.label}
                 </h3>
               </div>
 
               <div className="pt-6">
-                <p className="text-3xl sm:text-4xl font-heading font-bold gradient-pink-white tracking-tight">
+                <p className="text-3xl sm:text-4xl font-heading font-bold gradient-sky-white tracking-tight">
                   {item.value}
                 </p>
                 <p className="text-xs text-slate-500 mt-2 line-clamp-2 font-sans">
@@ -69,9 +69,9 @@ export default function SurveySection() {
           >
             <div 
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl w-full bg-white border border-rose-200 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4"
+              className="relative max-w-2xl w-full bg-white border border-sky-200 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4"
             >
-              <div className="flex items-center justify-between pb-3 border-b border-rose-100">
+              <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                 <h4 className="font-heading font-bold text-base text-slate-900 uppercase tracking-tight">
                   {selectedChart.label} ({selectedChart.value})
                 </h4>
@@ -98,7 +98,7 @@ export default function SurveySection() {
                 {selectedChart.detail}
               </p>
 
-              <div className="text-right pt-2 border-t border-rose-100 text-xs font-mono text-slate-400">
+              <div className="text-right pt-2 border-t border-sky-100 text-xs font-mono text-slate-400">
                 Nhấn ESC hoặc click ngoài để đóng
               </div>
             </div>

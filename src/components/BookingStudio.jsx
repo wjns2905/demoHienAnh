@@ -56,12 +56,12 @@ export default function BookingStudio() {
   };
 
   return (
-    <section id="booking" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#FFF5F8] to-[#FFFFFF] relative overflow-hidden border-t border-rose-100">
+    <section id="booking" className="py-24 bg-gradient-to-b from-[#FFFFFF] via-[#F0F9FF] to-[#FFFFFF] relative overflow-hidden border-t border-sky-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 border border-rose-200/80 text-rose-600 text-xs font-mono font-bold uppercase tracking-widest mb-3">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-sky-50 border border-sky-200/80 text-sky-600 text-xs font-mono font-bold uppercase tracking-widest mb-3">
             <Building className="w-3.5 h-3.5" />
             <span>PHYSICAL STUDIO BOOKING</span>
           </div>
@@ -69,14 +69,14 @@ export default function BookingStudio() {
             ĐĂNG KÝ TRẢI NGHIỆM PHÒNG THU TÒA A6
           </h2>
           <p className="mt-3 text-slate-600 text-xs sm:text-sm font-sans leading-relaxed">
-            Phòng thu đặt tại <strong className="text-rose-600">Tầng 3 - Tòa A6 - Trường ĐH Ngoại ngữ - ĐHQGHN</strong>. Dành cho sinh viên muốn trải nghiệm không gian thu âm chuyên nghiệp, trò chuyện cùng chuyên gia hoặc giãi bày câu chuyện cá nhân.
+            Phòng thu đặt tại <strong className="text-sky-600">Tầng 3 - Tòa A6 - Trường ĐH Ngoại ngữ - ĐHQGHN</strong>. Dành cho sinh viên muốn trải nghiệm không gian thu âm chuyên nghiệp, trò chuyện cùng chuyên gia hoặc giãi bày câu chuyện cá nhân.
           </p>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Left Info: Studio guidelines & perks (Col 5) */}
-          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-rose-600 via-rose-500 to-pink-500 text-white p-7 sm:p-9 shadow-elevated border border-rose-400/40 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-sky-600 via-sky-500 to-blue-500 text-white p-7 sm:p-9 shadow-elevated border border-sky-400/40 flex flex-col justify-between">
             <div className="space-y-6">
               
               <div className="flex items-center gap-3">
@@ -85,14 +85,14 @@ export default function BookingStudio() {
                 </div>
                 <div>
                   <h3 className="font-heading font-bold text-base text-white uppercase tracking-tight">Phòng Thu U-Podcast A6</h3>
-                  <p className="text-xs text-rose-100">Không gian an toàn • Thấu hiểu • Đồng cảm</p>
+                  <p className="text-xs text-sky-100">Không gian an toàn • Thấu hiểu • Đồng cảm</p>
                 </div>
               </div>
 
               <div className="space-y-4 pt-1">
                 <div className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                  <div className="text-xs text-rose-100 leading-relaxed font-sans">
+                  <div className="text-xs text-sky-100 leading-relaxed font-sans">
                     <strong className="block text-white font-semibold">Địa chỉ phòng thu:</strong>
                     Tầng 3 - Tòa nhà A6, Trường Đại học Ngoại ngữ - ĐHQGHN (Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội).
                   </div>
@@ -100,7 +100,7 @@ export default function BookingStudio() {
 
                 <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                  <div className="text-xs text-rose-100 leading-relaxed font-sans">
+                  <div className="text-xs text-sky-100 leading-relaxed font-sans">
                     <strong className="block text-white font-semibold">Khung giờ hoạt động:</strong>
                     Ca sáng: 09:00 - 11:00 | Ca chiều: 14:00 - 16:00 (Thứ 3, Thứ 5 & Thứ 7 hàng tuần).
                   </div>
@@ -108,7 +108,7 @@ export default function BookingStudio() {
 
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="w-4 h-4 text-white shrink-0 mt-0.5" />
-                  <div className="text-xs text-rose-100 leading-relaxed font-sans">
+                  <div className="text-xs text-sky-100 leading-relaxed font-sans">
                     <strong className="block text-white font-semibold">Bảo mật & Quyền riêng tư:</strong>
                     Tất cả nội dung chia sẻ đều tuân thủ nguyên tắc bảo mật thông tin theo tiêu chuẩn của Trung tâm UPC.
                   </div>
@@ -117,7 +117,7 @@ export default function BookingStudio() {
 
               <div className="p-4 rounded-2xl bg-white/10 border border-white/20 space-y-2">
                 <p className="text-xs font-mono font-bold text-white uppercase">Quy trình đón tiếp tại Tòa A6:</p>
-                <p className="text-xs text-rose-100 font-sans leading-relaxed">
+                <p className="text-xs text-sky-100 font-sans leading-relaxed">
                   1. Xuất trình thẻ sinh viên hoặc mã vé điện tử tại phòng trực Tòa A6.<br />
                   2. Ekip Nhóm 14 đón tiếp, hướng dẫn sử dụng tai nghe và micro.<br />
                   3. Thưởng thức trà nhẹ và bắt đầu buổi ghi âm / trò chuyện.
@@ -125,22 +125,22 @@ export default function BookingStudio() {
               </div>
             </div>
 
-            <div className="pt-6 border-t border-white/20 flex items-center justify-between text-xs text-rose-100 font-mono">
+            <div className="pt-6 border-t border-white/20 flex items-center justify-between text-xs text-sky-100 font-mono">
               <span>Đề án CNTT&TT • Nhóm 14</span>
               <span className="text-white font-bold bg-white/20 px-2.5 py-0.5 rounded-full">100% Miễn phí</span>
             </div>
           </div>
 
           {/* Right Form / Pass Generator (Col 7) */}
-          <div className="lg:col-span-7 rounded-3xl bg-white border border-rose-200/80 p-7 sm:p-9 shadow-elevated">
+          <div className="lg:col-span-7 rounded-3xl bg-white border border-sky-200/80 p-7 sm:p-9 shadow-elevated">
             
             {!bookingPass ? (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-rose-100">
+                <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                   <h3 className="font-heading font-bold text-lg text-slate-900 uppercase tracking-tight">
                     Điền Thông Tin Đăng Ký
                   </h3>
-                  <span className="text-[11px] font-mono text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full font-semibold">
+                  <span className="text-[11px] font-mono text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-full font-semibold">
                     MẪU TRỰC TUYẾN
                   </span>
                 </div>
@@ -156,7 +156,7 @@ export default function BookingStudio() {
                       placeholder="Nguyễn Văn A"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none"
                     />
                   </div>
 
@@ -170,7 +170,7 @@ export default function BookingStudio() {
                       placeholder="2404xxxx"
                       value={formData.studentId}
                       onChange={(e) => setFormData({ ...formData, studentId: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none font-mono"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export default function BookingStudio() {
                     <select
                       value={formData.major}
                       onChange={(e) => setFormData({ ...formData, major: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none"
                     >
                       <option value="Khoa NN&VH Anh">Khoa NN&VH Anh</option>
                       <option value="Khoa NN&VH Trung Quốc">Khoa NN&VH Trung Quốc</option>
@@ -207,7 +207,7 @@ export default function BookingStudio() {
                       placeholder="09xxxxxxxx"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none font-mono"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none font-mono"
                     />
                   </div>
                 </div>
@@ -223,7 +223,7 @@ export default function BookingStudio() {
                       min={new Date().toISOString().split('T')[0]}
                       value={formData.bookingDate}
                       onChange={(e) => setFormData({ ...formData, bookingDate: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none font-mono"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none font-mono"
                     />
                   </div>
 
@@ -234,7 +234,7 @@ export default function BookingStudio() {
                     <select
                       value={formData.timeSlot}
                       onChange={(e) => setFormData({ ...formData, timeSlot: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none"
                     >
                       <option value="Ca sáng: 09:00 - 11:00">Ca sáng: 09:00 - 11:00</option>
                       <option value="Ca chiều: 14:00 - 16:00">Ca chiều: 14:00 - 16:00</option>
@@ -251,13 +251,13 @@ export default function BookingStudio() {
                     placeholder="Ví dụ: Em muốn chia sẻ về áp lực học tập năm nhất và trải nghiệm phòng thu cách âm..."
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-rose-500 focus:bg-white focus:outline-none resize-none font-sans"
+                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs focus:border-sky-500 focus:bg-white focus:outline-none resize-none font-sans"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 hover:opacity-95 transition-all shadow-pink-glow uppercase tracking-wider"
+                  className="w-full py-3.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-sky-500 via-blue-500 to-sky-400 hover:opacity-95 transition-all shadow-sky-glow uppercase tracking-wider"
                 >
                   Xác nhận đăng ký & Xuất vé điện tử
                 </button>
@@ -265,7 +265,7 @@ export default function BookingStudio() {
             ) : (
               /* Electronic Boarding Pass Ticket */
               <div className="space-y-6 animate-fadeIn">
-                <div className="flex items-center justify-between pb-3 border-b border-rose-100">
+                <div className="flex items-center justify-between pb-3 border-b border-sky-100">
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-5 h-5 text-emerald-500" />
                     <h3 className="font-heading font-bold text-base text-slate-900 uppercase tracking-tight">
@@ -274,26 +274,26 @@ export default function BookingStudio() {
                   </div>
                   <button
                     onClick={handleReset}
-                    className="text-xs font-mono text-rose-600 hover:text-rose-700 underline font-semibold"
+                    className="text-xs font-mono text-sky-600 hover:text-sky-700 underline font-semibold"
                   >
                     + Đăng ký lượt khác
                   </button>
                 </div>
 
                 {/* Aesthetic Boarding Pass Ticket Card in White-Pink Mode */}
-                <div className="relative rounded-2xl bg-gradient-to-br from-rose-50/80 via-white to-pink-50/60 border border-rose-300 p-6 sm:p-7 shadow-elevated overflow-hidden">
+                <div className="relative rounded-2xl bg-gradient-to-br from-sky-50/80 via-white to-sky-50/60 border border-sky-300 p-6 sm:p-7 shadow-elevated overflow-hidden">
                   
-                  <div className="flex items-center justify-between border-b border-rose-200/80 pb-4">
+                  <div className="flex items-center justify-between border-b border-sky-200/80 pb-4">
                     <div className="flex items-center gap-3">
                       <img src="/assets/logo.svg" alt="ULIS" className="w-8 h-8 object-contain" />
                       <div>
                         <p className="font-heading font-bold text-sm text-slate-900 uppercase tracking-wider">ULIS STUDIO PASS</p>
-                        <p className="text-[10px] text-rose-600 font-mono font-bold">TÒA A6 • ĐẠI HỌC NGOẠI NGỮ</p>
+                        <p className="text-[10px] text-sky-600 font-mono font-bold">TÒA A6 • ĐẠI HỌC NGOẠI NGỮ</p>
                       </div>
                     </div>
                     <div className="text-right">
                       <span className="text-[10px] font-mono text-slate-500 block">MÃ VÉ</span>
-                      <span className="text-sm font-mono font-bold text-rose-600">{bookingPass.ticketCode}</span>
+                      <span className="text-sm font-mono font-bold text-sky-600">{bookingPass.ticketCode}</span>
                     </div>
                   </div>
 
@@ -312,7 +312,7 @@ export default function BookingStudio() {
                     </div>
                     <div>
                       <span className="text-[10px] font-mono text-slate-500 block uppercase">Ngày ghi âm</span>
-                      <span className="font-mono text-rose-600 font-bold">{bookingPass.bookingDate}</span>
+                      <span className="font-mono text-sky-600 font-bold">{bookingPass.bookingDate}</span>
                     </div>
                     <div>
                       <span className="text-[10px] font-mono text-slate-500 block uppercase">Khung giờ</span>
@@ -325,7 +325,7 @@ export default function BookingStudio() {
                   </div>
 
                   {/* Simulated Barcode */}
-                  <div className="pt-4 border-t border-rose-200/80 flex items-center justify-between">
+                  <div className="pt-4 border-t border-sky-200/80 flex items-center justify-between">
                     <div className="flex gap-1 h-7 items-center">
                       {[2, 4, 1, 3, 2, 5, 1, 2, 4, 2, 3, 1, 4, 2, 3, 1, 5, 2].map((w, idx) => (
                         <span key={idx} className="bg-slate-800 h-full rounded-xs" style={{ width: `${w * 1.5}px` }} />
@@ -339,9 +339,9 @@ export default function BookingStudio() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => window.print()}
-                    className="flex-1 py-3 rounded-full text-xs font-bold text-rose-900 bg-rose-50 hover:bg-rose-100 hover:text-rose-950 border border-rose-200 transition-all flex items-center justify-center gap-2 shadow-minimal"
+                    className="flex-1 py-3 rounded-full text-xs font-bold text-sky-900 bg-sky-50 hover:bg-sky-100 hover:text-sky-950 border border-sky-200 transition-all flex items-center justify-center gap-2 shadow-minimal"
                   >
-                    <Printer className="w-4 h-4 text-rose-600" />
+                    <Printer className="w-4 h-4 text-sky-600" />
                     <span>In vé / Lưu PDF</span>
                   </button>
                 </div>
