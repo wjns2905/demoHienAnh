@@ -168,7 +168,7 @@ export default function BudgetTable() {
             <p className="text-xs font-mono text-slate-400">Hà Nội, ngày 20 tháng 11 năm 2026</p>
             <p className="text-xs font-mono font-bold text-slate-900 uppercase tracking-wider">NGƯỜI LẬP ĐỀ XUẤT</p>
             <div className="py-2 flex justify-end">
-              <img src="/assets/signature.png" alt="Chữ ký" className="h-10 object-contain opacity-90" />
+              <img src="./assets/signature.png" alt="Chữ ký" className="h-10 object-contain opacity-90" />
             </div>
             <p className="font-heading font-bold text-slate-900 text-sm">Phùng Lê Hiền Anh</p>
             <p className="text-xs text-slate-500 font-mono">Nhóm trưởng Nhóm 14 - U-Podcast</p>

@@ -53,7 +53,7 @@ export const podcastEpisodes = [
     duration: "28:45",
     theme: "Khởi đầu & Hòa nhập",
     color: "from-teal-600 to-cyan-700",
-    coverImg: "/assets/logo.png",
+    coverImg: "./assets/logo.png",
     description: "Chia sẻ những trải nghiệm, bỡ ngỡ và khó khăn thường gặp của sinh viên năm nhất khi bước vào môi trường đại học. Làm sao để vượt qua nỗi cô đơn giữa giảng đường đông người và tìm kiếm người bạn đồng hành tin cậy?",
     guest: "ThS. Nguyễn Hoàng Nam (Cố vấn học tập) & Bạn Minh Thư (K57 ULIS)",
     highlights: [
@@ -79,7 +79,7 @@ export const podcastEpisodes = [
     duration: "34:20",
     theme: "Áp lực đồng trang lứa & Điểm số",
     color: "from-blue-600 to-indigo-800",
-    coverImg: "/assets/logo.png",
+    coverImg: "./assets/logo.png",
     description: "Mổ xẻ áp lực học tập, sự so sánh bản thân và tâm lý sợ bị bỏ lại phía sau (FOMO/Peer Pressure). Kết hợp những câu chuyện thực tế từ sinh viên và góc nhìn khoa học từ chuyên gia tâm lý UPC.",
     guest: "TS. Lê Quỳnh Anh (Khoa Tâm lý - GD Khai phóng) & Bạn Đức Trọng (K56)",
     highlights: [
@@ -103,7 +103,7 @@ export const podcastEpisodes = [
     duration: "31:15",
     theme: "Tình bạn & Các mối quan hệ",
     color: "from-emerald-600 to-teal-800",
-    coverImg: "/assets/logo.png",
+    coverImg: "./assets/logo.png",
     description: "Xoay quanh tình bạn, tình cảm và những khoảng cách vô hình trong các mối quan hệ ở môi trường đại học; chia sẻ cách thấu hiểu, nghệ thuật giao tiếp bất bạo động và xây dựng những kết nối lành mạnh bền lâu.",
     guest: "ThS. Tâm lý học Trần Thu Hà (Trung tâm UPC) & Nhóm bạn K57",
     highlights: [
@@ -127,7 +127,7 @@ export const podcastEpisodes = [
     duration: "36:50",
     theme: "Việc làm & Cân bằng cuộc sống",
     color: "from-amber-600 to-orange-700",
-    coverImg: "/assets/logo.png",
+    coverImg: "./assets/logo.png",
     description: "Phát hành Podcast về cơ hội và thách thức khi sinh viên đi làm sớm. Bí quyết cân bằng giữa giảng đường và công sở, cách giữ gìn sức khỏe tinh thần và định hướng phát triển nghề nghiệp lâu dài trong kỷ nguyên mới.",
     guest: "Anh Vũ Tuấn Kiệt (Alumni ULIS - Trưởng phòng Nhân sự) & Bạn Hải Yến (K55)",
     highlights: [
@@ -153,37 +153,37 @@ export const surveyData = {
       label: "Thường xuyên gặp áp lực / căng thẳng",
       value: "65.7%",
       detail: "Chỉ 5.7% sinh viên không gặp vấn đề về áp lực, cho thấy tình trạng căng thẳng diễn ra rất phổ biến.",
-      chartImg: "/assets/survey_pressure.png"
+      chartImg: "./assets/survey_pressure.png"
     },
     {
       label: "Áp lực xuất phát từ việc học tập",
       value: "91.4%",
       detail: "Khối lượng bài tập lớn, thi cử, yêu cầu đạt thành tích học tập cao và tính cạnh tranh cao.",
-      chartImg: "/assets/survey_causes.png"
+      chartImg: "./assets/survey_causes.png"
     },
     {
       label: "Lo âu về việc làm & định hướng tương lai",
       value: "85.7%",
       detail: "Băn khoăn lựa chọn nghề nghiệp, cơ hội phát triển tương lai và sức ép thị trường lao động.",
-      chartImg: "/assets/survey_causes.png"
+      chartImg: "./assets/survey_causes.png"
     },
     {
       label: "Áp lực từ bản thân & kỳ vọng cá nhân",
       value: "58.6%",
       detail: "Tự đặt tiêu chuẩn quá cao, hội chứng kẻ mạo danh và trăn trở về giá trị bản thân.",
-      chartImg: "/assets/survey_causes.png"
+      chartImg: "./assets/survey_causes.png"
     },
     {
       label: "Nhu cầu thường xuyên được lắng nghe & chia sẻ",
       value: "67.2%",
       detail: "Thể hiện nhu cầu giải tỏa cảm xúc rất lớn nhưng thiếu không gian an toàn, bảo mật để giãi bày.",
-      chartImg: "/assets/survey_listening_need.png"
+      chartImg: "./assets/survey_listening_need.png"
     },
     {
       label: "Sẵn sàng đón nhận mô hình Podcast tâm lý",
       value: "97.1%",
       detail: "47.1% rất sẵn sàng tham gia ngay, 50% hào hứng tham gia tùy theo chủ đề thảo luận.",
-      chartImg: "/assets/survey_podcast_readiness.png"
+      chartImg: "./assets/survey_podcast_readiness.png"
     }
   ]
 };

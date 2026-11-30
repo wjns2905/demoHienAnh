@@ -34,10 +34,10 @@ export default function Navbar({ onOpenBooking, onOpenConfession }) {
           {/* Logo & Brand Identity (Original Transparent Logo, No Frame) */}
           <a href="#" className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0 whitespace-nowrap">
             <img 
-              src="/assets/logo.svg" 
+              src="./assets/logo.svg" 
               alt="ULIS Connect Logo" 
               className="h-9 sm:h-10 xl:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
-              onError={(e) => { e.target.src = "/assets/logo.png"; }}
+              onError={(e) => { e.target.src = "./assets/logo.png"; }}
             />
             
             <div className="flex flex-col shrink-0 whitespace-nowrap">

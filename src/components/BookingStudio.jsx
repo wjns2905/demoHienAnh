@@ -285,7 +285,7 @@ export default function BookingStudio() {
                   
                   <div className="flex items-center justify-between border-b border-sky-200/80 pb-4">
                     <div className="flex items-center gap-3">
-                      <img src="/assets/logo.svg" alt="ULIS" className="w-8 h-8 object-contain" />
+                      <img src="./assets/logo.svg" alt="ULIS" className="w-8 h-8 object-contain" />
                       <div>
                         <p className="font-heading font-bold text-sm text-slate-900 uppercase tracking-wider">ULIS STUDIO PASS</p>
                         <p className="text-[10px] text-sky-600 font-mono font-bold">TÒA A6 • ĐẠI HỌC NGOẠI NGỮ</p>

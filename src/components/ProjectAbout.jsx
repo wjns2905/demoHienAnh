@@ -74,7 +74,7 @@ export default function ProjectAbout() {
 
               <div className="pt-3 border-t border-sky-100/60 flex gap-2">
                 <a
-                  href="/documents/[Nhóm 14] Đề xuất Ý tưởng .pdf"
+                  href="./documents/[Nhóm 14] Đề xuất Ý tưởng .pdf"
                   download
                   className="flex-1 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-600 hover:to-blue-600 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
@@ -82,7 +82,7 @@ export default function ProjectAbout() {
                   <span>Tải bản PDF</span>
                 </a>
                 <a
-                  href="/documents/[Nhóm 14] Đề xuất Ý tưởng .pdf"
+                  href="./documents/[Nhóm 14] Đề xuất Ý tưởng .pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200/80 transition-colors flex items-center justify-center"
@@ -113,7 +113,7 @@ export default function ProjectAbout() {
 
               <div className="pt-3 border-t border-sky-100/60 flex gap-2">
                 <a
-                  href="/documents/Logo và bộ nhận diện.pptx"
+                  href="./documents/Logo và bộ nhận diện.pptx"
                   download
                   className="flex-1 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-600 hover:to-blue-600 transition-colors flex items-center justify-center gap-1.5 shadow-sm"
                 >
@@ -121,7 +121,7 @@ export default function ProjectAbout() {
                   <span>Tải bản PPTX</span>
                 </a>
                 <a
-                  href="/documents/Logo và bộ nhận diện.pptx"
+                  href="./documents/Logo và bộ nhận diện.pptx"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2 rounded-xl text-xs font-semibold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200/80 transition-colors flex items-center justify-center"

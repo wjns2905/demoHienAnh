@@ -17,10 +17,10 @@ export default function Hero({ onOpenBooking, onOpenConfession }) {
           {/* Centered Brand Logo (To lên 30%) */}
           <div className="flex justify-center mb-1 sm:mb-2">
             <img 
-              src="/assets/logo.svg" 
+              src="./assets/logo.svg" 
               alt="ULIS Connect Logo" 
               className="h-[84px] sm:h-[105px] md:h-[125px] lg:h-[130px] w-auto object-contain transition-transform duration-300 hover:scale-105 select-none"
-              onError={(e) => { e.target.src = "/assets/logo.png"; }}
+              onError={(e) => { e.target.src = "./assets/logo.png"; }}
             />
           </div>
 

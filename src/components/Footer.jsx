@@ -56,10 +56,10 @@ export default function Footer({ onOpenBooking, onOpenConfession }) {
           <div className="col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <img 
-                src="/assets/logo.svg" 
+                src="./assets/logo.svg" 
                 alt="ULIS Connect" 
                 className="h-10 w-auto object-contain shrink-0" 
-                onError={(e) => { e.target.src = "/assets/logo.png"; }}
+                onError={(e) => { e.target.src = "./assets/logo.png"; }}
               />
               <div>
                 <span className="font-heading font-bold text-lg text-slate-900 uppercase tracking-tight">ULIS CONNECT</span>
@@ -96,8 +96,8 @@ export default function Footer({ onOpenBooking, onOpenConfession }) {
               <li><a href="#about" className="hover:text-sky-600 transition-colors">Đội ngũ Nhóm 14</a></li>
               <li><a href="#survey" className="hover:text-sky-600 transition-colors">Khảo sát 140+ SV</a></li>
               <li><a href="#budget" className="hover:text-sky-600 transition-colors">Dự toán 10.000.000đ</a></li>
-              <li><a href="/documents/[Nhóm 14] Đề xuất Ý tưởng .pdf" download className="hover:text-sky-600 transition-colors font-medium">Tải bản Đề án PDF</a></li>
-              <li><a href="/documents/Logo và bộ nhận diện.pptx" download className="hover:text-sky-600 transition-colors font-medium">Tải Bộ nhận diện PPTX</a></li>
+              <li><a href="./documents/[Nhóm 14] Đề xuất Ý tưởng .pdf" download className="hover:text-sky-600 transition-colors font-medium">Tải bản Đề án PDF</a></li>
+              <li><a href="./documents/Logo và bộ nhận diện.pptx" download className="hover:text-sky-600 transition-colors font-medium">Tải Bộ nhận diện PPTX</a></li>
             </ul>
           </div>
 
