@@ -1,146 +1,184 @@
-import React, { useState } from 'react';
-import { Mic, Radio, HeartHandshake, Calendar, Mail, Phone, MapPin, Send, Disc3, Headphones, ArrowUp } from 'lucide-react';
+import React from 'react';
+import { MapPin, Phone, Mail, User, ArrowUp, FileText, Download, Disc3 } from 'lucide-react';
+import { projectInfo } from '../data/projectData';
 
-export default function Footer({ onOpenBooking, onOpenConfession }) {
-  const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
-
-  const handleSubscribe = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setSubscribed(true);
-    setEmail('');
-    setTimeout(() => setSubscribed(false), 4000);
-  };
-
+export default function Footer() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
-    <footer className="bg-gradient-to-b from-[#F0F9FF] via-[#E0F2FE] to-[#BAE6FD] text-slate-600 border-t border-sky-200/80 pt-16 pb-12 relative overflow-hidden font-sans">
+    <footer
+      id="footer"
+      className="bg-[#111A15] text-[#C5BEAF] pt-16 pb-10 relative overflow-hidden border-t border-[#2E4337]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Top Newsletter Row (VOXEN Style) */}
-        <div className="pb-12 border-b border-sky-200/60 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div>
-            <h3 className="font-heading font-bold text-xl sm:text-2xl text-slate-900 uppercase tracking-tight">
-              Never Miss an Episode
-            </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              Đăng ký nhận thông báo khi có số podcast mới và lịch hoạt động phòng thu Tòa A6.
-            </p>
-          </div>
-
-          <form onSubmit={handleSubscribe} className="flex items-center gap-2 max-w-md w-full">
-            <input
-              type="email"
-              required
-              placeholder="nhap.email.sinhvien@vnu.edu.vn"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 px-4 py-2.5 rounded-full bg-white border border-sky-200 text-slate-900 placeholder:text-slate-400 text-xs focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-400 shadow-sm"
-            />
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-600 hover:to-blue-600 transition-all shrink-0 shadow-sm"
-            >
-              {subscribed ? 'Đã đăng ký!' : 'Subscribe'}
-            </button>
-          </form>
-        </div>
-
-        {/* Middle Multi-column Links */}
-        <div className="py-12 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 border-b border-sky-200/60">
-          
-          <div className="col-span-2 space-y-4">
+        {/* 3 Clear Columns per Ý kiến.docx Section 7 + Template Footer */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+          {/* Column 1: Brand Identity & Supporting Units (Col 5) */}
+          <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <img 
-                src="./assets/logo.svg" 
-                alt="ULIS Connect" 
-                className="h-10 w-auto object-contain shrink-0" 
-                onError={(e) => { e.target.src = "./assets/logo.png"; }}
+              <img
+                src="./assets/logo.svg"
+                alt="ULIS Connect Logo"
+                className="h-11 w-auto object-contain brightness-0 invert"
+                onError={(e) => {
+                  e.target.src = './assets/logo.png';
+                }}
               />
               <div>
-                <span className="font-heading font-bold text-lg text-slate-900 uppercase tracking-tight">ULIS CONNECT</span>
-                <p className="text-[10px] text-sky-600 font-mono font-semibold">U-PODCAST • ĐỀ ÁN NHÓM 14</p>
+                <div className="flex items-center gap-2">
+                  <span className="font-heading font-bold text-lg text-[#FBF7EE] uppercase tracking-wider">
+                    ULIS CONNECT
+                  </span>
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#C46036]/25 text-[#E58A5E] border border-[#C46036]/40">
+                    U-Podcast
+                  </span>
+                </div>
+                <p className="font-serif italic text-xs text-[#E8C59E]">
+                  Your Voice, Our Connection.
+                </p>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed max-w-sm">
-              Ứng dụng mô hình phòng thu Podcast trong xây dựng không gian kết nối tâm lý, lắng nghe ý kiến và chia sẻ tâm sự cho sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN.
-            </p>
-
-            <blockquote className="text-xs italic text-sky-600 font-medium">
-              “Lắng nghe để thấu hiểu, kết nối để sẻ chia.”
-            </blockquote>
+            <div className="space-y-2 text-xs leading-relaxed">
+              <p>
+                <strong className="text-[#FAF7F1]">Đơn vị thực hiện:</strong> {projectInfo.group}.
+              </p>
+              <div>
+                <strong className="text-[#FAF7F1] block mb-1">
+                  Đơn vị phối hợp & bảo trợ chuyên môn:
+                </strong>
+                <ul className="space-y-1 text-[#B7B0A1] pl-3 border-l border-[#C46036]/50">
+                  {projectInfo.supportUnits.partners.map((unit, idx) => (
+                    <li key={idx}>{unit}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-slate-900 mb-3">
-              ĐIỀU HƯỚNG
+          {/* Column 2: Direct Contact Details (Col 4) */}
+          <div className="md:col-span-4 space-y-4">
+            <h4 className="font-heading font-bold text-xs uppercase tracking-[0.18em] text-[#FAF7F1]">
+              THÔNG TIN LIÊN LẠC TRỰC TIẾP
             </h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#episodes" className="hover:text-sky-600 transition-colors">4 Số Podcast</a></li>
-              <li><a href="#genres" className="hover:text-sky-600 transition-colors">Chuyên mục</a></li>
-              <li><a href="#confession" className="hover:text-sky-600 transition-colors">Hòm thư tâm sự</a></li>
-              <li><a href="#booking" className="hover:text-sky-600 transition-colors">Đăng ký phòng thu A6</a></li>
+            <ul className="space-y-3 text-xs leading-relaxed">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#E58A5E] shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-[#FAF7F1] block">Phòng thu trực tiếp:</strong>
+                  {projectInfo.location.offline}
+                </span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <User className="w-4 h-4 text-[#E58A5E] shrink-0" />
+                <span>
+                  <strong className="text-[#FAF7F1]">Người phụ trách (Nhóm trưởng):</strong>{' '}
+                  {projectInfo.leader.name}
+                </span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-[#E58A5E] shrink-0" />
+                <a
+                  href="tel:0826464068"
+                  className="hover:text-white transition-colors font-mono"
+                >
+                  Hotline / Zalo: <strong className="text-[#FAF7F1]">0826 464 068</strong>
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="w-4 h-4 text-[#E58A5E] shrink-0" />
+                <a
+                  href="mailto:hienanhphungle@gmail.com"
+                  className="hover:text-white transition-colors"
+                >
+                  Email: <strong className="text-[#FAF7F1]">hienanhphungle@gmail.com</strong>
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-slate-900 mb-3">
-              HỒ SƠ ĐỀ ÁN
+          {/* Column 3: Social Channels & Official Docs (Col 3) */}
+          <div className="md:col-span-3 space-y-4">
+            <h4 className="font-heading font-bold text-xs uppercase tracking-[0.18em] text-[#FAF7F1]">
+              KẾT NỐI CÙNG CHÚNG MÌNH
             </h4>
-            <ul className="space-y-2 text-xs">
-              <li><a href="#about" className="hover:text-sky-600 transition-colors">Đội ngũ Nhóm 14</a></li>
-              <li><a href="#survey" className="hover:text-sky-600 transition-colors">Khảo sát 140+ SV</a></li>
-              <li><a href="#budget" className="hover:text-sky-600 transition-colors">Dự toán 10.000.000đ</a></li>
-              <li><a href="./documents/[Nhóm 14] Đề xuất Ý tưởng .pdf" download className="hover:text-sky-600 transition-colors font-medium">Tải bản Đề án PDF</a></li>
-              <li><a href="./documents/Logo và bộ nhận diện.pptx" download className="hover:text-sky-600 transition-colors font-medium">Tải Bộ nhận diện PPTX</a></li>
-            </ul>
-          </div>
 
-          <div>
-            <h4 className="font-heading font-bold text-xs uppercase tracking-wider text-slate-900 mb-3">
-              ĐỊA CHỈ PHÒNG THU
-            </h4>
-            <ul className="space-y-2 text-xs text-slate-600">
-              <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-sky-500 shrink-0 mt-0.5" />
-                <span>Tầng 3 - Tòa A6, ĐH Ngoại ngữ - ĐHQGHN</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                <span>hienanhphungle@gmail.com</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                <span>0826464068</span>
-              </li>
-            </ul>
-          </div>
+            {/* Social Links: Facebook, TikTok, Spotify */}
+            <div className="flex flex-wrap items-center gap-2.5">
+              <a
+                href="#podcast"
+                aria-label="Fanpage Facebook ULIS Connect"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#C46036] text-[#F4EFE6] text-xs font-medium transition-colors border border-white/10"
+              >
+                <span className="font-bold">f</span>
+                <span>Fanpage FB</span>
+              </a>
+              <a
+                href="#podcast"
+                aria-label="Kênh TikTok U-Podcast"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#C46036] text-[#F4EFE6] text-xs font-medium transition-colors border border-white/10"
+              >
+                <span className="font-bold">♪</span>
+                <span>TikTok U-Podcast</span>
+              </a>
+              <a
+                href="#podcast"
+                aria-label="Kênh Spotify U-Podcast"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-[#1DB954] hover:text-black text-[#F4EFE6] text-xs font-medium transition-colors border border-white/10"
+              >
+                <Disc3 className="w-3.5 h-3.5" />
+                <span>Spotify</span>
+              </a>
+            </div>
 
+            {/* Original Project Documents quick download */}
+            <div className="pt-3 border-t border-white/10 space-y-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#E58A5E] block">
+                HỒ SƠ ĐỀ ÁN NHÓM 14
+              </span>
+              <div className="flex flex-col gap-1.5 text-xs">
+                <a
+                  href="./documents/[Nhóm 14] Đề xuất Ý tưởng .pdf"
+                  download
+                  className="inline-flex items-center gap-2 text-[#D2C8B8] hover:text-white transition-colors"
+                >
+                  <FileText className="w-3.5 h-3.5 text-[#E58A5E]" />
+                  <span>Tải Đề xuất Ý tưởng (PDF)</span>
+                </a>
+                <a
+                  href="./documents/Logo và bộ nhận diện.pptx"
+                  download
+                  className="inline-flex items-center gap-2 text-[#D2C8B8] hover:text-white transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#E58A5E]" />
+                  <span>Tải Bộ nhận diện (PPTX)</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Row */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-500">
-          <div>
-            © 2026 ULIS Connect. Nhóm 14 – Lớp Công nghệ thông tin và truyền thông.
-          </div>
+        {/* Bottom Giant Watermark + Scroll To Top matching Template */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="font-serif italic text-2xl sm:text-4xl lg:text-5xl tracking-[0.06em] text-white/15 select-none uppercase text-center sm:text-left">
+            EVERY VOICE MATTERS.
+          </p>
 
-          <div className="flex items-center gap-4">
-            <span>Bảo trợ: UPC & Khoa Tâm lý ULIS</span>
+          <div className="flex items-center gap-4 shrink-0">
+            <span className="text-[11px] font-mono text-[#8A8377]">
+              © 2026 ULIS Connect • Nhóm 14 CNTT&TT
+            </span>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white hover:bg-sky-50 border border-sky-200 text-sky-800 hover:text-sky-950 shadow-sm transition-colors"
-              title="Lên đầu trang"
+              className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#C46036] text-[#F4EFE6] border border-white/15 flex items-center justify-center transition-colors"
+              aria-label="Lên đầu trang"
             >
               <ArrowUp className="w-4 h-4" />
             </button>
           </div>
         </div>
-
       </div>
     </footer>
   );

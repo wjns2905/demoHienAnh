@@ -1,140 +1,134 @@
 import React, { useState, useEffect } from 'react';
-import { Radio, HeartHandshake, Calendar, BarChart3, Users, DollarSign, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Mail, ArrowUpRight } from 'lucide-react';
 
-export default function Navbar({ onOpenBooking, onOpenConfession }) {
+export default function Navbar({ onOpenVoiceModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 24);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const navLinks = [
-    { label: "Trang chủ", href: "#", icon: Radio },
-    { label: "Về chúng tôi", href: "#about", icon: Users },
-    { label: "Các tập Podcast", href: "#episodes", icon: Radio },
-    { label: "Chuyên mục", href: "#genres", icon: Radio },
-    { label: "Hòm thư tâm sự", href: "#confession", icon: HeartHandshake },
-    { label: "Liên hệ", href: "#footer", icon: HeartHandshake },
+    { label: 'Trang chủ', href: '#hero' },
+    { label: 'Về dự án', href: '#about' },
+    { label: 'Lợi ích', href: '#benefits' },
+    { label: 'Các số Podcast', href: '#podcast' },
+    { label: 'Cảm nhận ULISers', href: '#connection-wall' },
+    { label: 'Liên hệ', href: '#footer' },
   ];
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${
-      isScrolled 
-        ? 'bg-white/95 backdrop-blur-xl border-b border-sky-200/80 shadow-clean py-2.5' 
-        : 'bg-[#E0F2FE]/80 backdrop-blur-md border-b border-sky-200/60 py-3'
-    }`}>
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-6 xl:px-8">
-        <div className="flex items-center justify-between flex-nowrap gap-2 sm:gap-4">
-          
-          {/* Logo & Brand Identity (Original Transparent Logo, No Frame) */}
-          <a href="#" className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0 whitespace-nowrap">
-            <img 
-              src="./assets/logo.svg" 
-              alt="ULIS Connect Logo" 
-              className="h-9 sm:h-10 xl:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105 shrink-0"
-              onError={(e) => { e.target.src = "./assets/logo.png"; }}
+    <header
+      className={`sticky top-0 z-50 transition-all duration-300 ${
+        isScrolled
+          ? 'bg-[#121B16]/95 backdrop-blur-xl border-b border-[#2E4337] shadow-studio-glow py-2.5'
+          : 'bg-[#121B16]/90 backdrop-blur-md border-b border-white/10 py-3'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-3">
+          {/* Left: Original Logo + ULIS CONNECT | U-Podcast */}
+          <a
+            href="#hero"
+            className="flex items-center gap-2.5 sm:gap-3 group focus:outline-none shrink-0 whitespace-nowrap"
+          >
+            <img
+              src="./assets/logo.svg"
+              alt="ULIS Connect Logo"
+              className="h-9 sm:h-10 w-auto object-contain brightness-0 invert opacity-95 group-hover:scale-105 transition-transform duration-300"
+              onError={(e) => {
+                e.target.src = './assets/logo.png';
+              }}
             />
-            
-            <div className="flex flex-col shrink-0 whitespace-nowrap">
+            <div className="flex flex-col leading-tight">
               <div className="flex items-center gap-1.5">
-                <span className="font-heading font-bold text-sm sm:text-base xl:text-lg tracking-tight text-slate-900 group-hover:text-sky-600 transition-colors uppercase whitespace-nowrap leading-none">
+                <span className="font-heading font-bold text-sm sm:text-base tracking-wider text-[#F4EFE6] uppercase">
                   ULIS CONNECT
                 </span>
-                <span className="hidden md:inline-block text-[9px] xl:text-[10px] font-mono tracking-wider uppercase px-1.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70 whitespace-nowrap leading-none">
-                  PODCAST
+                <span className="hidden sm:inline-block text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#C46036]/20 text-[#F0A482] border border-[#C46036]/40">
+                  U-Podcast
                 </span>
               </div>
-              <span className="hidden xl:inline-block text-[10px] text-sky-600/90 font-medium whitespace-nowrap pt-0.5 leading-none">
-                Lắng nghe để thấu hiểu, kết nối để sẻ chia
+              <span className="hidden md:block text-[10px] text-[#C5BEAF] font-light tracking-wide">
+                Mỗi tiếng nói, một kết nối
               </span>
             </div>
           </a>
 
-          {/* Desktop Navigation Links - Strictly 1 single row with flex-nowrap and whitespace-nowrap */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 bg-sky-50/70 p-1 rounded-full border border-sky-100/80 backdrop-blur-sm flex-nowrap shrink-0">
+          {/* Center Nav Links */}
+          <nav className="hidden lg:flex items-center gap-1 bg-white/5 px-2 py-1 rounded-full border border-white/10">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="px-2.5 xl:px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-sky-600 hover:bg-white rounded-full transition-all duration-200 whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 text-xs font-medium text-[#E5DEC9] hover:text-white hover:bg-white/10 rounded-full transition-all whitespace-nowrap"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* VOXEN Action Buttons in Sky Pastel */}
-          <div className="hidden sm:flex items-center gap-1.5 xl:gap-2.5 shrink-0 flex-nowrap whitespace-nowrap">
+          {/* Right Highlight CTA: Gửi tâm sự */}
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
             <button
-              onClick={onOpenConfession}
-              className="inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 xl:py-2 text-xs font-semibold text-sky-900 bg-white hover:bg-sky-50 hover:text-sky-950 border border-sky-200/80 rounded-full transition-all shadow-minimal active:scale-98 whitespace-nowrap shrink-0"
+              onClick={onOpenVoiceModal}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#FAF7F1] bg-[#C46036] hover:bg-[#A84D28] transition-all shadow-terracotta active:scale-95 whitespace-nowrap"
             >
-              <HeartHandshake className="w-3.5 h-3.5 text-sky-500 shrink-0" />
               <span>Gửi tâm sự</span>
-            </button>
-            <button
-              onClick={onOpenBooking}
-              className="inline-flex items-center gap-1.5 px-3.5 xl:px-4 py-1.5 xl:py-2 text-xs font-bold text-white bg-gradient-to-r from-sky-500 via-blue-500 to-sky-400 hover:opacity-95 rounded-full transition-all shadow-sky-glow active:scale-98 whitespace-nowrap shrink-0"
-            >
-              <Calendar className="w-3.5 h-3.5 shrink-0" />
-              <span>Đặt phòng A6</span>
+              <Mail className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="flex lg:hidden items-center gap-2 shrink-0">
+          {/* Mobile Menu Toggle */}
+          <div className="flex lg:hidden items-center gap-2">
+            <button
+              onClick={onOpenVoiceModal}
+              className="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-[#FAF7F1] bg-[#C46036]"
+            >
+              <span>Gửi tâm sự</span>
+              <Mail className="w-3 h-3" />
+            </button>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl text-sky-900 hover:text-sky-700 hover:bg-sky-50 focus:outline-none transition-colors shrink-0"
-              aria-label="Toggle Menu"
+              className="p-2 rounded-xl text-[#F4EFE6] hover:bg-white/10 transition-colors"
+              aria-label="Mở menu điều hướng"
               aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-sky-100 bg-white/98 backdrop-blur-2xl px-5 pt-4 pb-6 space-y-2 shadow-clean animate-fadeIn">
-          {navLinks.map((link) => {
-            const Icon = link.icon;
-            return (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-between px-3.5 py-2.5 text-sm font-semibold text-sky-900 hover:text-sky-950 hover:bg-sky-50 rounded-xl transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <Icon className="w-4 h-4 text-sky-500" />
-                  <span>{link.label}</span>
-                </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-sky-400" />
-              </a>
-            );
-          })}
-          <div className="pt-3 flex flex-col gap-2 border-t border-sky-100">
-            <button
-              onClick={() => { setMobileMenuOpen(false); onOpenConfession(); }}
-              className="w-full py-2.5 px-4 text-xs font-bold text-sky-900 bg-sky-50 hover:bg-sky-100 hover:text-sky-950 rounded-full transition-colors flex items-center justify-center gap-2 border border-sky-200/60"
+        <div className="lg:hidden border-t border-[#2E4337] bg-[#121B16] px-5 pt-4 pb-6 space-y-1.5 animate-fadeIn">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-between px-3.5 py-2.5 text-sm font-medium text-[#E5DEC9] hover:text-white hover:bg-white/5 rounded-xl transition-colors"
             >
-              <HeartHandshake className="w-4 h-4 text-sky-500" />
-              <span>Gửi tâm sự ẩn danh</span>
-            </button>
+              <span>{link.label}</span>
+              <ArrowUpRight className="w-4 h-4 text-[#C46036]" />
+            </a>
+          ))}
+          <div className="pt-3 border-t border-[#2E4337]">
             <button
-              onClick={() => { setMobileMenuOpen(false); onOpenBooking(); }}
-              className="w-full py-2.5 px-4 text-xs font-bold text-white bg-gradient-to-r from-sky-500 via-blue-500 to-sky-400 rounded-full shadow-sky-glow flex items-center justify-center gap-2"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenVoiceModal();
+              }}
+              className="w-full py-3 rounded-full text-xs font-semibold text-[#FAF7F1] bg-[#C46036] hover:bg-[#A84D28] transition-colors flex items-center justify-center gap-2 shadow-terracotta"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Đăng ký phòng thu Tòa A6</span>
+              <Mail className="w-4 h-4" />
+              <span>Gửi tâm sự ẩn danh ngay</span>
             </button>
           </div>
         </div>

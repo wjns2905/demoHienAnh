@@ -1,87 +1,213 @@
 import React from 'react';
-import { Mic, HeartHandshake, ArrowRight, Play } from 'lucide-react';
+import { Play, Pause, Mail, Volume2, VolumeX, ArrowDown } from 'lucide-react';
 
-export default function Hero({ onOpenBooking, onOpenConfession }) {
+export default function Hero({
+  onOpenVoiceModal,
+  selectedEp,
+  isPlaying,
+  currentTime,
+  duration,
+  isMuted,
+  onTogglePlay,
+  onSeek,
+  onToggleMute,
+  formatTime,
+}) {
+  const waveHeights = [26, 48, 72, 38, 86, 56, 42, 92, 65, 34, 78, 52, 88, 44, 62, 30, 74, 50, 82, 40];
+
   return (
-    <section className="relative overflow-hidden pt-12 pb-24 lg:pt-16 lg:pb-32 bg-gradient-to-b from-[#E0F2FE] via-[#F0F9FF] to-[#FFFFFF]">
-      {/* Ambient Sky Pastel Glow Orbs - Deeper & Calming Baby Blue Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-sky-400/25 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute top-10 right-10 w-[550px] h-[550px] bg-blue-400/20 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-20 left-10 w-[450px] h-[450px] bg-sky-300/20 rounded-full blur-[120px] pointer-events-none" />
+    <section
+      id="hero"
+      className="relative overflow-hidden bg-[#121B16] text-[#F4EFE6] min-h-[calc(100dvh-4.25rem)] flex flex-col justify-between"
+    >
+      {/* Full-bleed Studio Photography Backdrop with Warm Editorial Overlay */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src="./assets/hero_studio.jpg"
+          alt="Phòng thu ULIS Connect ấm cúng"
+          className="w-full h-full object-cover object-center opacity-95"
+        />
+        {/* Left-to-right dark forest vignette so left text pops cleanly while studio mic + ON AIR glow warmly on the right */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(95deg, rgba(16, 25, 20, 0.94) 0%, rgba(16, 25, 20, 0.78) 38%, rgba(16, 25, 20, 0.12) 68%, rgba(16, 25, 20, 0.25) 100%)',
+          }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(16, 25, 20, 0.35) 0%, rgba(16, 25, 20, 0) 35%, rgba(16, 25, 20, 0.86) 100%)',
+          }}
+        />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Big Editorial Headline & Narrative Description (Matching Demo Mẫu) */}
-        <div className="text-center max-w-4xl mx-auto mb-10 space-y-4 sm:space-y-5">
-          
-          {/* Centered Brand Logo (To lên 30%) */}
-          <div className="flex justify-center mb-1 sm:mb-2">
-            <img 
-              src="./assets/logo.svg" 
-              alt="ULIS Connect Logo" 
-              className="h-[84px] sm:h-[105px] md:h-[125px] lg:h-[130px] w-auto object-contain transition-transform duration-300 hover:scale-105 select-none"
-              onError={(e) => { e.target.src = "./assets/logo.png"; }}
+      {/* Main Content Grid */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-10 pb-8 sm:pt-14 lg:pt-16 flex-1 flex items-center">
+        <div className="grid lg:grid-cols-12 gap-8 items-center w-full">
+          {/* Left Content Column */}
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+            {/* Creative Flashing ON AIR Badge + Live Soundwave */}
+            <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-black/45 border border-white/15 backdrop-blur-md">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold tracking-widest uppercase text-[#FF7A59]">
+                <span className="w-2 h-2 rounded-full bg-[#E14B32] animate-onair" />
+                ON AIR
+              </span>
+              <span className="text-white/25">|</span>
+              <span className="text-[11px] font-mono tracking-wider uppercase text-[#D9D0BE]">
+                A PODCAST SPACE FOR ULIS STUDENTS
+              </span>
+              {/* Animated Mini Soundwave */}
+              <div className="hidden sm:flex items-end gap-0.5 h-3.5 ml-1">
+                {[0.1, 0.3, 0.5, 0.2, 0.6].map((delay, idx) => (
+                  <span
+                    key={idx}
+                    style={{ animationDelay: `${delay}s` }}
+                    className={`w-0.5 bg-[#E58A5E] rounded-full h-full ${
+                      isPlaying ? 'sound-bar' : 'sound-bar-paused'
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Display Typography */}
+            <div className="space-y-1.5">
+              <p className="font-heading font-bold text-lg sm:text-xl md:text-2xl tracking-wider uppercase text-[#F4EFE6]">
+                ULIS CONNECT.
+              </p>
+              <h1 className="font-serif italic font-semibold text-4xl sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.06] text-[#FBF7EE] tracking-tight">
+                Your Voice,
+                <br />
+                Our Connection.
+              </h1>
+            </div>
+
+            {/* Slogan & Short Intro */}
+            <div className="space-y-2.5 max-w-xl">
+              <p className="font-heading text-base sm:text-lg font-semibold text-[#E8C59E]">
+                Mỗi tiếng nói, một kết nối.
+              </p>
+              <p className="text-xs sm:text-sm md:text-[15px] text-[#DED5C4] leading-relaxed font-light">
+                Có những điều bạn muốn nói nhưng chưa biết bắt đầu từ đâu. Có những câu chuyện bạn muốn kể nhưng chưa tìm được người lắng nghe. U-Podcast ở đây để cùng bạn chia sẻ.
+              </p>
+            </div>
+
+            {/* Dual CTA Cluster */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#podcast"
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#FAF7F1] bg-[#C46036] hover:bg-[#A84D28] transition-all shadow-terracotta active:scale-95"
+              >
+                <span>Khám phá Podcast</span>
+                <Play className="w-3.5 h-3.5 fill-current" />
+              </a>
+
+              <button
+                onClick={onOpenVoiceModal}
+                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold text-[#F4EFE6] bg-white/10 hover:bg-white/15 border border-white/25 backdrop-blur-md transition-all active:scale-95"
+              >
+                <span>Gửi tâm sự</span>
+                <Mail className="w-4 h-4 text-[#E58A5E]" />
+              </button>
+            </div>
+
+            {/* Scroll Cue + Waveform Silhouette */}
+            <div className="pt-4 flex items-center gap-6">
+              <a
+                href="#about"
+                className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#C5BEAF] hover:text-[#FAF7F1] transition-colors"
+              >
+                <span>SCROLL TO EXPLORE</span>
+                <ArrowDown className="w-3.5 h-3.5 animate-bounce text-[#C46036]" />
+              </a>
+
+              {/* Decorative Ambient Waveform matching bottom-left of template */}
+              <div className="hidden md:flex items-end gap-1 h-7 opacity-40">
+                {waveHeights.map((h, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      height: `${h}%`,
+                      animationDelay: `${(i % 6) * 0.15}s`,
+                    }}
+                    className={`w-[2px] rounded-full bg-[#E8C59E] ${
+                      isPlaying ? 'sound-bar' : ''
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column kept open so studio mic, ON AIR neon sign & headphones breathe naturally */}
+          <div className="hidden lg:block lg:col-span-5" />
+        </div>
+      </div>
+
+      {/* Bottom Docked Audio Preview Bar inside Hero (matching template layout) */}
+      <div className="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-6 sm:pb-8">
+        <div className="bg-[#18221D]/90 backdrop-blur-xl border border-white/15 rounded-2xl p-3 sm:px-5 sm:py-3.5 shadow-studio-glow flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          {/* Track Thumb & Title */}
+          <div className="flex items-center gap-3 min-w-0 sm:w-2/5">
+            <img
+              src={selectedEp.coverImg}
+              alt={selectedEp.title}
+              className="w-11 h-11 rounded-xl object-cover border border-white/15 shrink-0"
             />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#E58A5E] font-semibold">
+                  {isPlaying ? 'Now Playing' : 'Ready to Listen'}
+                </span>
+                <span className="w-1.5 h-1.5 rounded-full bg-[#E14B32] animate-pulse" />
+              </div>
+              <p className="text-xs sm:text-sm font-medium text-[#FAF7F1] truncate">
+                Số {selectedEp.episodeNumber}: {selectedEp.title}
+              </p>
+            </div>
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-medium tracking-tight text-slate-900 leading-[1.28] sm:leading-[1.22] transition-all">
-            <span className="block">Nơi tiếng nói được lắng nghe</span>
-            <span className="block mt-1 sm:mt-1.5 text-[#0F172A]">Nơi câu chuyện tìm thấy điểm tựa</span>
-          </h1>
-          
-          <p className="text-xs sm:text-sm md:text-base text-slate-600 max-w-xl lg:max-w-2xl mx-auto leading-relaxed font-sans sm:font-normal [text-wrap:balance]">
-            ULIS Connect – trạm dừng chân của những thanh âm tuổi trẻ tại ULIS, nơi gom góp tâm sự, gỡ rối băn khoăn và tiếp thêm động lực trên hành trình chinh phục những ước mơ ở đại học.
-          </p>
-
-          {/* Action Button Row */}
-          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-4">
-            <a
-              href="#episodes"
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-slate-900 hover:bg-black transition-all active:scale-98 shadow-clean"
-            >
-              <Play className="w-4 h-4 fill-white text-white" />
-              <span>Nghe các số Podcast</span>
-            </a>
-
+          {/* Play Button & Interactive Scrubber */}
+          <div className="flex items-center gap-3.5 flex-1">
             <button
-              onClick={onOpenConfession}
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-sky-950 bg-white hover:bg-sky-50 hover:text-sky-900 transition-all border border-sky-200/80 shadow-minimal active:scale-98"
+              onClick={onTogglePlay}
+              className="w-10 h-10 rounded-full bg-[#FAF7F1] text-[#121B16] hover:bg-[#E58A5E] hover:text-white flex items-center justify-center transition-all shrink-0 shadow-md active:scale-95"
+              aria-label={isPlaying ? 'Tạm dừng' : 'Phát podcast'}
             >
-              <HeartHandshake className="w-4 h-4 text-sky-500" />
-              <span>Gửi hòm thư tâm sự</span>
+              {isPlaying ? (
+                <Pause className="w-4 h-4 fill-current" />
+              ) : (
+                <Play className="w-4 h-4 fill-current ml-0.5" />
+              )}
             </button>
 
+            <div className="flex-1 flex items-center gap-3">
+              <input
+                type="range"
+                min="0"
+                max={duration}
+                value={currentTime}
+                onChange={onSeek}
+                className="w-full h-1.5 bg-white/20 rounded-full appearance-none cursor-pointer accent-[#E58A5E]"
+                aria-label="Thanh thời lượng podcast"
+              />
+              <span className="text-[11px] font-mono text-[#D2C8B8] whitespace-nowrap shrink-0">
+                {formatTime(currentTime)} / {selectedEp.duration}
+              </span>
+            </div>
+
             <button
-              onClick={onOpenBooking}
-              className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-sky-500 via-blue-500 to-sky-400 hover:opacity-95 transition-all shadow-sky-glow active:scale-98"
+              onClick={onToggleMute}
+              className="p-2 text-[#D2C8B8] hover:text-white transition-colors shrink-0"
+              aria-label={isMuted ? 'Bật âm thanh' : 'Tắt âm thanh'}
             >
-              <Mic className="w-4 h-4 text-white" />
-              <span>Trải nghiệm phòng thu A6</span>
-              <ArrowRight className="w-4 h-4 ml-0.5" />
+              {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
             </button>
           </div>
         </div>
-
-        {/* Minimalist Key Numerical Metrics Bar (VOXEN High-End Style) */}
-        <div className="mt-14 pt-10 border-t border-sky-200/60 max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-          <div className="space-y-1">
-            <p className="text-3xl sm:text-4xl font-heading font-bold text-slate-900 tracking-tight">04 SỐ</p>
-            <p className="text-xs text-slate-500 font-medium">Chuyên đề trọng tâm</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-3xl sm:text-4xl font-heading font-bold gradient-sky-white tracking-tight">140+</p>
-            <p className="text-xs text-slate-500 font-medium">Sinh viên khảo sát</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-3xl sm:text-4xl font-heading font-bold gradient-sky-white tracking-tight">97.1%</p>
-            <p className="text-xs text-slate-500 font-medium">Sẵn sàng tham gia</p>
-          </div>
-          <div className="space-y-1">
-            <p className="text-3xl sm:text-4xl font-heading font-bold text-slate-900 tracking-tight">TÒA A6</p>
-            <p className="text-xs text-slate-500 font-medium">Tầng 3 thực tế</p>
-          </div>
-        </div>
-
       </div>
     </section>
   );

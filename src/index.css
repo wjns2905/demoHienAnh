@@ -5,114 +5,82 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Space Grotesk', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #FFFFFF;
-    color: #0F172A;
+    background-color: #F4EFE6;
+    color: #1F2421;
   }
 
   body {
-    background-color: #FFFFFF;
-    color: #0F172A;
+    background-color: #F4EFE6;
+    color: #1F2421;
     overflow-x: hidden;
   }
 
-  /* Browser surfaces: selection styling themed from palette (Baby Blue Pastel) */
   ::selection {
-    background-color: #BAE6FD;
-    color: #0369A1;
+    background-color: rgba(196, 96, 54, 0.22);
+    color: #8E3C1B;
   }
 
-  /* Browser surfaces: input caret themed from palette */
-  input, textarea {
-    caret-color: #0284C7;
+  input, textarea, select {
+    caret-color: #C46036;
   }
 
-  /* Browser surfaces: Accessible focus ring */
   *:focus-visible {
-    outline: 2px solid #0EA5E9;
+    outline: 2px solid #C46036;
     outline-offset: 2px;
   }
 
-  /* Browser surfaces: Numerals in tabular and monospaced data */
   table, .font-mono, [data-tabular-nums] {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Scroll margin for sticky navbar offset */
   section[id] {
-    scroll-margin-top: 5.5rem;
+    scroll-margin-top: 4.75rem;
   }
 }
 
-/* Minimalist light-sky pastel scrollbar */
+/* Warm parchment & dark forest scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #F0F9FF;
+  background: #EAE2D4;
 }
 ::-webkit-scrollbar-thumb {
-  background: #BAE6FD;
+  background: #B9AD99;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0EA5E9;
+  background: #C46036;
 }
 
-/* VOXEN Typography & Gradient utilities in Sky Pastel */
-.voxen-title {
-  font-family: 'Space Grotesk', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: -0.03em;
-  font-weight: 700;
+/* Sound wave bar animation */
+@keyframes soundWaveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
 }
 
-.gradient-pink-white,
-.gradient-blue-white,
-.gradient-sky-white {
-  background: linear-gradient(135deg, #0369A1 0%, #0284C7 45%, #0EA5E9 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.sound-bar {
+  transform-origin: bottom;
+  animation: soundWaveBar 1.15s ease-in-out infinite;
 }
 
-.gradient-rose-gold,
-.gradient-sky-ocean {
-  background: linear-gradient(135deg, #1E40AF 0%, #0284C7 50%, #38BDF8 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.sound-bar-paused {
+  transform: scaleY(0.35);
+  transition: transform 0.3s ease;
 }
 
-/* VOXEN Card & Container Styles in White-Sky Theme */
-.voxen-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(2, 132, 199, 0.14);
-  border-radius: 1.25rem;
-  box-shadow: 0 4px 20px -2px rgba(2, 132, 199, 0.05);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.voxen-card:hover {
-  border-color: rgba(14, 165, 233, 0.45);
-  box-shadow: 0 12px 30px -4px rgba(2, 132, 199, 0.12);
-}
-
-.voxen-pill {
-  border: 1px solid rgba(2, 132, 199, 0.20);
-  background: #FFFFFF;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-}
-
-/* Ambient radial glow effect */
-.ambient-glow-pink,
-.ambient-glow-blue,
-.ambient-glow-sky {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 70%);
-  pointer-events: none;
+/* Sticky Note Tape Effect */
+.washi-tape {
+  background: rgba(235, 224, 200, 0.78);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(2px);
 }
