@@ -114,7 +114,7 @@ export default function PodcastRoom({
               <img
                 src={featuredEp.coverImg}
                 alt={featuredEp.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                className={`w-full h-full object-cover ${featuredEp.imgPos || 'object-center'} group-hover:scale-105 transition-transform duration-700`}
               />
               <div
                 className="absolute inset-0"
@@ -239,7 +239,7 @@ export default function PodcastRoom({
                     <img
                       src={ep.coverImg}
                       alt={ep.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className={`w-full h-full object-cover ${ep.imgPos || 'object-center'} group-hover:scale-105 transition-transform duration-700`}
                     />
                     <div
                       className="absolute inset-0"

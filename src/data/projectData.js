@@ -102,7 +102,8 @@ export const podcastEpisodes = [
     releaseDate: "09/10/2026",
     duration: "28:45",
     theme: "Hòa nhập môi trường đại học",
-    coverImg: "./assets/ep1_cover.jpg",
+    coverImg: "./assets/ulis_ep1.jpg",
+    imgPos: "object-[center_85%]",
     shortDesc: "Những bỡ ngỡ, những trải nghiệm khi bước vào giảng đường đại học.",
     description: "Chia sẻ những trải nghiệm, bỡ ngỡ và khó khăn thường gặp của sinh viên năm nhất khi bước vào môi trường đại học. Làm sao để vượt qua nỗi cô đơn giữa giảng đường đông người và tìm kiếm người bạn đồng hành tin cậy?",
     host: "Phùng Lê Hiền Anh & Phan Bảo Phương Anh",
@@ -131,7 +132,7 @@ export const podcastEpisodes = [
     releaseDate: "25/10/2026",
     duration: "34:20",
     theme: "Áp lực học tập & Peer Pressure",
-    coverImg: "./assets/ep2_cover.jpg",
+    coverImg: "./assets/ulis_ep2.jpg",
     shortDesc: "Áp lực học tập, peer pressure – cùng chuyên gia tâm lý UPC tháo gỡ.",
     description: "Mổ xẻ áp lực học tập, sự so sánh bản thân và tâm lý sợ bị bỏ lại phía sau (FOMO/Peer Pressure). Kết hợp những câu chuyện thực tế từ sinh viên và góc nhìn khoa học từ chuyên gia tâm lý UPC.",
     host: "Phùng Lê Hiền Anh & Phan Bảo Phương Anh",
@@ -158,7 +159,7 @@ export const podcastEpisodes = [
     releaseDate: "02/11/2026",
     duration: "31:15",
     theme: "Tình bạn, tình cảm & kết nối",
-    coverImg: "./assets/ep3_cover.jpg",
+    coverImg: "./assets/ulis_ep3.jpg",
     shortDesc: "Chuyện tình bạn, tình cảm và những khoảng cách vô hình giữa thời đại số.",
     description: "Xoay quanh tình bạn, tình cảm và những khoảng cách vô hình trong các mối quan hệ ở môi trường đại học; chia sẻ cách thấu hiểu, nghệ thuật giao tiếp bất bạo động và xây dựng những kết nối lành mạnh bền lâu.",
     host: "Phạm Trần Trung Anh & Phan Bảo Phương Anh",
@@ -185,7 +186,8 @@ export const podcastEpisodes = [
     releaseDate: "10/11/2026",
     duration: "36:50",
     theme: "Định hướng nghề nghiệp & Đi làm thêm",
-    coverImg: "./assets/ep4_cover.jpg",
+    coverImg: "./assets/ulis_ep4.jpg",
+    imgPos: "object-top",
     shortDesc: "Định hướng nghề nghiệp, cân bằng giữa đi làm thêm và giảng đường.",
     description: "Phân tích cơ hội và thách thức khi sinh viên đi làm sớm. Bí quyết cân bằng giữa giảng đường và công sở, giữ gìn sức khỏe tinh thần và định vị năng lực ngoại ngữ lâu dài.",
     host: "Phùng Lê Hiền Anh & Phạm Trần Trung Anh",
@@ -281,31 +283,31 @@ export const upcomingEvents = [
     date: "Thứ 7, 24/05/2026",
     time: "14:00 – 16:00",
     venue: "Hội trường S & Phòng thu Tầng 3 – Tòa A6, ULIS",
-    bannerImg: "./assets/talkshow_banner.jpg",
+    bannerImg: "./assets/ulis_talkshow.jpg",
     description: "Buổi trò chuyện trực tiếp cùng cố vấn hướng nghiệp và đội ngũ ULIS Connect, kết hợp tham quan không gian phòng thu U-Podcast và ghi âm thông điệp chữa lành tại chỗ."
   }
 ];
 
 export const momentsGallery = [
   {
-    img: "./assets/ep2_cover.jpg",
-    caption: "Buổi thu âm Số 02 tại phòng thu ấm cúng Tòa A6",
-    tag: "Behind The Mic"
+    img: "./assets/ulis_moment_1.jpg",
+    caption: "Tọa đàm Ngoại ngữ & hành trình phát triển bản thân cùng sinh viên ULIS",
+    tag: "ULIS Talkshow"
   },
   {
-    img: "./assets/about_studio.jpg",
-    caption: "Góc bàn trà, sổ tay kịch bản & không gian ánh nắng chiều",
-    tag: "Studio Vibe"
+    img: "./assets/ulis_moment_2.jpg",
+    caption: "Sinh viên ULIS cùng hội tụ và gắn kết tại khuôn viên trường",
+    tag: "ULIS Community"
   },
   {
-    img: "./assets/ep3_cover.jpg",
-    caption: "Những buổi lắng nghe và gỡ rối tâm sự giữa các bạn sinh viên",
+    img: "./assets/ulis_moment_3.jpg",
+    caption: "Hoạt động giao lưu kết nối ngoài trời đầy năng lượng của các CLB ULIS",
     tag: "Safe Space"
   },
   {
-    img: "./assets/talkshow_banner.jpg",
-    caption: "Sân khấu chia sẻ & giao lưu trực tiếp cùng cộng đồng ULISers",
-    tag: "Live Talkshow"
+    img: "./assets/ulis_talkshow.jpg",
+    caption: "Khoa Tâm lý – Giáo dục Khai phóng đồng hành cùng sinh viên chia sẻ",
+    tag: "Live Event"
   }
 ];
 

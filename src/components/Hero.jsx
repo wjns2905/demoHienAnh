@@ -23,16 +23,16 @@ export default function Hero({
       {/* Full-bleed Studio Photography Backdrop with Warm Editorial Overlay */}
       <div className="absolute inset-0 z-0">
         <img
-          src="./assets/hero_studio.jpg"
-          alt="Phòng thu ULIS Connect ấm cúng"
-          className="w-full h-full object-cover object-center opacity-95"
+          src="./assets/ulis_hero.jpg"
+          alt="Sinh viên Trường Đại học Ngoại ngữ - ĐHQGHN chia sẻ tại ULIS"
+          className="w-full h-full object-cover object-[70%_25%] opacity-90"
         />
-        {/* Left-to-right dark forest vignette so left text pops cleanly while studio mic + ON AIR glow warmly on the right */}
+        {/* Left-to-right dark forest vignette so left text pops cleanly while the ULIS speaker stands on the right */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(16, 25, 20, 0.94) 0%, rgba(16, 25, 20, 0.78) 38%, rgba(16, 25, 20, 0.12) 68%, rgba(16, 25, 20, 0.25) 100%)',
+              'linear-gradient(95deg, rgba(16, 25, 20, 0.96) 0%, rgba(16, 25, 20, 0.84) 40%, rgba(16, 25, 20, 0.25) 72%, rgba(16, 25, 20, 0.4) 100%)',
           }}
         />
         <div

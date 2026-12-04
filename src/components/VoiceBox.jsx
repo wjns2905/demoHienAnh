@@ -9,16 +9,18 @@ export default function VoiceBox({ onOpenVoiceModal, submittedCount }) {
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left: Cozy Olive Mailbox Illustration matching Template Bottom-Left */}
+          {/* Left: Real Photo of ULIS Psychology & Student Community */}
           <div className="lg:col-span-5 flex justify-center">
-            <div className="relative max-w-sm w-full">
-              <img
-                src="./assets/voicebox_mailbox.jpg"
-                alt="Hòm thư lắng nghe ULIS Connect"
-                className="w-full h-auto object-contain mix-blend-multiply [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_88%)]"
-              />
+            <div className="relative max-w-md w-full bg-[#FAF7F1] p-3 rounded-3xl border border-[#DDD2C0] shadow-editorial">
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl">
+                <img
+                  src="./assets/ulis_voicebox.jpg"
+                  alt="Sinh viên Khoa Tâm lý - Giáo dục Khai phóng, ULIS VNU"
+                  className="w-full h-full object-cover"
+                />
+              </div>
               {submittedCount > 0 && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#18271F] text-[#F4EFE6] text-[11px] font-medium shadow-md flex items-center gap-1.5">
+                <div className="mt-3 mx-auto w-fit whitespace-nowrap px-3.5 py-1.5 rounded-full bg-[#18271F] text-[#F4EFE6] text-[11px] font-medium shadow-sm flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-[#E58A5E]" />
                   <span>Đã nhận {86 + submittedCount} lá thư từ ULISers</span>
                 </div>

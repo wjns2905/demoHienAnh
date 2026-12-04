@@ -144,8 +144,8 @@ export default function AboutSection() {
               <div className="bg-[#FAF7F1] p-3.5 sm:p-4 pb-6 rounded-sm shadow-polaroid border border-[#E5DEC9] -rotate-2 group-hover:rotate-0 transition-transform duration-500">
                 <div className="aspect-[4/3] overflow-hidden bg-[#EAE2D4]">
                   <img
-                    src="./assets/about_studio.jpg"
-                    alt="Không gian phòng thu ấm cúng ULIS Connect"
+                    src="./assets/ulis_about.jpg"
+                    alt="Sinh viên Trường Đại học Ngoại ngữ - ĐHQGHN tại khuôn viên trường"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>

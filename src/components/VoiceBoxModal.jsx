@@ -90,18 +90,18 @@ export default function VoiceBoxModal({ isOpen, onClose, onSubmittedSuccess }) {
           <X className="w-4 h-4" />
         </button>
 
-        {/* Left Mood Panel: Vintage Studio Microphone Image (matching top-right template modal!) */}
+        {/* Left Mood Panel: Real ULIS Active Listening Workshop Photo */}
         <div className="hidden md:flex md:col-span-5 relative bg-[#121B16] flex-col justify-between overflow-hidden min-h-[520px]">
           <img
-            src="./assets/modal_mic.jpg"
-            alt="Micro phòng thu ULIS Connect"
-            className="absolute inset-0 w-full h-full object-cover opacity-90"
+            src="./assets/ulis_modal.jpg"
+            alt="Sinh viên ULIS tham gia buổi Lắng nghe tích cực"
+            className="absolute inset-0 w-full h-full object-cover opacity-85"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(18,27,22,0.5) 0%, rgba(18,27,22,0.15) 45%, rgba(18,27,22,0.92) 100%)',
+                'linear-gradient(180deg, rgba(18,27,22,0.58) 0%, rgba(18,27,22,0.28) 42%, rgba(18,27,22,0.94) 100%)',
             }}
           />
 
