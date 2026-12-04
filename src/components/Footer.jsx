@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Phone, Mail, User, ArrowUp, FileText, Download, Disc3 } from 'lucide-react';
+import { MapPin, Phone, Mail, User, ArrowUp, Disc3 } from 'lucide-react';
 import { projectInfo } from '../data/projectData';
 
 export default function Footer() {
@@ -131,31 +131,6 @@ export default function Footer() {
                 <Disc3 className="w-3.5 h-3.5" />
                 <span>Spotify</span>
               </a>
-            </div>
-
-            {/* Original Project Documents quick download */}
-            <div className="pt-3 border-t border-white/10 space-y-2">
-              <span className="text-[10px] font-mono uppercase tracking-wider text-[#E58A5E] block">
-                HỒ SƠ ĐỀ ÁN NHÓM 14
-              </span>
-              <div className="flex flex-col gap-1.5 text-xs">
-                <a
-                  href="./documents/[Nhóm 14] Đề xuất Ý tưởng .pdf"
-                  download
-                  className="inline-flex items-center gap-2 text-[#D2C8B8] hover:text-white transition-colors"
-                >
-                  <FileText className="w-3.5 h-3.5 text-[#E58A5E]" />
-                  <span>Tải Đề xuất Ý tưởng (PDF)</span>
-                </a>
-                <a
-                  href="./documents/Logo và bộ nhận diện.pptx"
-                  download
-                  className="inline-flex items-center gap-2 text-[#D2C8B8] hover:text-white transition-colors"
-                >
-                  <Download className="w-3.5 h-3.5 text-[#E58A5E]" />
-                  <span>Tải Bộ nhận diện (PPTX)</span>
-                </a>
-              </div>
             </div>
           </div>
         </div>
