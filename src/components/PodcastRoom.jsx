@@ -86,7 +86,7 @@ export default function PodcastRoom({
               <span className="w-2 h-2 rounded-full bg-[#4ADE80] animate-pulse" />
               <span>THE PODCAST ROOM</span>
             </div>
-            <h2 className="font-serif italic font-semibold text-3xl sm:text-4xl lg:text-[42px] text-[#FBF7EE] leading-tight">
+            <h2 className="font-modern font-bold tracking-[-0.025em] text-3xl sm:text-4xl lg:text-[40px] text-[#FBF7EE] leading-tight">
               Real stories. Real feelings. Real connections.
             </h2>
             <p className="text-xs sm:text-sm text-[#C5BEAF]">
@@ -153,7 +153,7 @@ export default function PodcastRoom({
                   </span>
                 </div>
 
-                <h3 className="font-serif font-semibold text-2xl sm:text-[26px] text-[#FBF7EE] leading-snug group-hover:text-[#E8C59E] transition-colors">
+                <h3 className="font-modern font-semibold text-2xl sm:text-[26px] text-[#FBF7EE] leading-snug group-hover:text-[#E8C59E] transition-colors">
                   {featuredEp.title}
                 </h3>
 
@@ -277,7 +277,7 @@ export default function PodcastRoom({
                       <span className="text-[10px] font-mono text-[#E58A5E] uppercase tracking-wider block">
                         {ep.theme}
                       </span>
-                      <h3 className="font-serif font-semibold text-base text-[#FBF7EE] leading-snug group-hover:text-[#E8C59E] transition-colors line-clamp-3">
+                      <h3 className="font-modern font-semibold text-base text-[#FBF7EE] leading-snug group-hover:text-[#E8C59E] transition-colors line-clamp-3">
                         {ep.title}
                       </h3>
                       <p className="text-[11px] text-[#C5BEAF] line-clamp-3 leading-relaxed">
@@ -309,7 +309,7 @@ export default function PodcastRoom({
               <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#E58A5E] block">
                 SERIES SPECIAL • 04 SỐ PHÁT SÓNG CHÍNH THỨC
               </span>
-              <h4 className="font-serif font-semibold text-base sm:text-lg text-[#FBF7EE]">
+              <h4 className="font-modern font-semibold text-base sm:text-lg text-[#FBF7EE]">
                 ULIS Connect: Một hành trình được lắng nghe & kết nối cùng chuyên gia UPC
               </h4>
             </div>
@@ -374,7 +374,7 @@ export default function PodcastRoom({
                     {detailEpisode.theme}
                   </span>
                 </div>
-                <h3 className="font-serif font-semibold text-2xl sm:text-3xl leading-snug">
+                <h3 className="font-modern font-semibold text-2xl sm:text-3xl leading-snug">
                   {detailEpisode.title}
                 </h3>
               </div>
@@ -583,7 +583,7 @@ export default function PodcastRoom({
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#C46036] font-bold">
                   ULIS CONNECT ARCHIVE
                 </span>
-                <h3 className="font-serif font-semibold text-2xl text-[#1F2421]">
+                <h3 className="font-modern font-semibold text-2xl text-[#1F2421]">
                   Danh sách 04 Số Podcast Chính Thức
                 </h3>
               </div>
@@ -614,7 +614,7 @@ export default function PodcastRoom({
                     <span className="text-[10px] font-mono text-[#C46036] font-bold uppercase">
                       {ep.badge} • {ep.duration}
                     </span>
-                    <h4 className="font-serif font-semibold text-sm sm:text-base text-[#1F2421] truncate">
+                    <h4 className="font-modern font-semibold text-sm sm:text-base text-[#1F2421] truncate">
                       {ep.title}
                     </h4>
                     <p className="text-xs text-[#5C5852] truncate">{ep.guest}</p>

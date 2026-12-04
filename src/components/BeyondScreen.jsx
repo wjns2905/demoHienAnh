@@ -55,7 +55,7 @@ export default function BeyondScreen({ registrationModalOpen, setRegistrationMod
         {/* Header matching Template Band 5 */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div className="space-y-1.5">
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[#1F2421]">
+            <h2 className="font-modern font-bold text-2xl sm:text-3xl uppercase tracking-tight text-[#1F2421]">
               BEYOND THE SCREEN
             </h2>
             <p className="text-sm text-[#5C5852]">
@@ -112,7 +112,7 @@ export default function BeyondScreen({ registrationModalOpen, setRegistrationMod
 
                 <div className="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-5">
                   <div className="space-y-3">
-                    <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#1F2421] leading-snug">
+                    <h3 className="font-modern font-semibold text-xl sm:text-2xl text-[#1F2421] leading-snug">
                       {ev.title}
                     </h3>
 
@@ -219,7 +219,7 @@ export default function BeyondScreen({ registrationModalOpen, setRegistrationMod
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#C46036] font-bold">
                   ULIS CONNECT • REGISTRATION
                 </span>
-                <h3 className="font-serif font-semibold text-2xl text-[#1F2421] mt-0.5">
+                <h3 className="font-modern font-semibold text-2xl text-[#1F2421] mt-0.5">
                   Đăng ký Tham gia & Phòng thu A6
                 </h3>
                 <p className="text-xs text-[#5C5852] mt-1">
@@ -244,7 +244,7 @@ export default function BeyondScreen({ registrationModalOpen, setRegistrationMod
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Đăng ký thành công</span>
                   </div>
-                  <h4 className="font-serif font-semibold text-2xl text-[#1F2421]">
+                  <h4 className="font-modern font-semibold text-2xl text-[#1F2421]">
                     Mã vé của bạn: {ticketCode}
                   </h4>
                   <p className="text-xs text-[#5C5852] max-w-sm mx-auto leading-relaxed">

@@ -110,7 +110,7 @@ export default function AboutSection() {
               <span>ABOUT ULIS CONNECT</span>
             </div>
 
-            <h2 className="font-serif font-semibold text-3xl sm:text-4xl lg:text-[42px] leading-[1.12] text-[#1F2421]">
+            <h2 className="font-modern font-bold tracking-[-0.025em] text-3xl sm:text-4xl lg:text-[40px] leading-[1.15] text-[#1F2421]">
               A Little Space,
               <br />
               A Big Connection.
@@ -121,7 +121,7 @@ export default function AboutSection() {
             </p>
 
             {/* Quote highlight */}
-            <blockquote className="border-l-2 border-[#C46036] pl-3.5 py-0.5 text-sm italic font-serif text-[#2B3730]">
+            <blockquote className="border-l-2 border-[#C46036] pl-3.5 py-0.5 text-sm italic font-modern text-[#2B3730]">
               “Lắng nghe để thấu hiểu, kết nối để sẻ chia.”
             </blockquote>
 
@@ -149,7 +149,7 @@ export default function AboutSection() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 </div>
-                <p className="font-hand text-center text-xl sm:text-2xl text-[#3E3A35] mt-3 tracking-wide">
+                <p className="font-minimal text-center text-sm sm:text-base font-medium text-[#3E3A35] mt-3.5 tracking-[0.04em]">
                   Listen. Share. Connect ♡
                 </p>
               </div>
@@ -159,7 +159,7 @@ export default function AboutSection() {
           {/* Right: WHY WE NEED TO LISTEN? Stats (Col 4) */}
           <div className="lg:col-span-4 bg-[#FAF7F1]/75 border border-[#DDD2C0] rounded-3xl p-6 sm:p-7 space-y-6 shadow-sm">
             <div className="flex items-center justify-between border-b border-[#E4DAC9] pb-3">
-              <h3 className="font-heading font-bold text-xs sm:text-sm uppercase tracking-[0.14em] text-[#3E3A35]">
+              <h3 className="font-modern font-bold text-xs sm:text-sm uppercase tracking-[0.14em] text-[#3E3A35]">
                 WHY WE NEED TO LISTEN?
               </h3>
               <Sparkles className="w-4 h-4 text-[#C46036]" />
@@ -167,7 +167,7 @@ export default function AboutSection() {
 
             <div className="space-y-5">
               <div>
-                <p className="font-serif font-bold text-4xl sm:text-5xl text-[#8E4B2D] tracking-tight">
+                <p className="font-modern font-bold text-4xl sm:text-5xl text-[#8E4B2D] tracking-tight">
                   91,4%
                 </p>
                 <p className="text-xs sm:text-sm text-[#4A4640] mt-1 leading-relaxed">
@@ -176,7 +176,7 @@ export default function AboutSection() {
               </div>
 
               <div className="pt-4 border-t border-[#E6DDD0]">
-                <p className="font-serif font-bold text-4xl sm:text-5xl text-[#8E4B2D] tracking-tight">
+                <p className="font-modern font-bold text-4xl sm:text-5xl text-[#8E4B2D] tracking-tight">
                   67,2%
                 </p>
                 <p className="text-xs sm:text-sm text-[#4A4640] mt-1 leading-relaxed">
@@ -210,7 +210,7 @@ export default function AboutSection() {
                 <div className="w-11 h-11 rounded-full bg-[#18271F] text-[#F4EFE6] group-hover:bg-[#C46036] transition-colors mx-auto flex items-center justify-center mb-3.5 shadow-sm">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="font-heading font-bold text-sm tracking-[0.16em] uppercase text-[#1F2421]">
+                <h4 className="font-modern font-bold text-sm tracking-[0.16em] uppercase text-[#1F2421]">
                   {val.title}
                 </h4>
                 <p className="text-xs sm:text-sm font-medium text-[#4A4640] mt-1">
@@ -231,7 +231,7 @@ export default function AboutSection() {
               <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#C46036] font-semibold block mb-1.5">
                 ĐỘI NGŨ PHÁT TRIỂN DỰ ÁN • NHÓM 14
               </span>
-              <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#1F2421]">
+              <h3 className="font-modern font-semibold text-2xl sm:text-3xl text-[#1F2421]">
                 7 Thành Viên Đồng Hành Cùng ULIS Connect
               </h3>
             </div>
@@ -248,7 +248,7 @@ export default function AboutSection() {
               >
                 <div>
                   <MemberAvatar member={member} />
-                  <h4 className="font-heading font-bold text-xs sm:text-[13px] text-[#1F2421] mt-3 leading-snug">
+                  <h4 className="font-modern font-bold text-xs sm:text-[13px] text-[#1F2421] mt-3 leading-snug">
                     {member.name}
                   </h4>
                   <p className="text-[11px] font-medium text-[#C46036] mt-1 leading-tight">
@@ -281,7 +281,7 @@ export default function AboutSection() {
                 <span className="text-[10px] font-mono uppercase tracking-widest text-[#C46036] font-bold">
                   DỮ LIỆU KHẢO SÁT THỰC TẾ TẠI ULIS
                 </span>
-                <h4 className="font-serif font-semibold text-xl sm:text-2xl text-[#1F2421]">
+                <h4 className="font-modern font-semibold text-xl sm:text-2xl text-[#1F2421]">
                   Tại sao sinh viên ULIS cần được lắng nghe?
                 </h4>
               </div>

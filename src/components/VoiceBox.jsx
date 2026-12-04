@@ -34,11 +34,11 @@ export default function VoiceBox({ onOpenVoiceModal, submittedCount }) {
                 <span>THE VOICE BOX</span>
               </span>
 
-              <h2 className="font-heading font-bold text-3xl sm:text-4xl uppercase tracking-tight text-[#1F2421]">
+              <h2 className="font-modern font-bold text-3xl sm:text-4xl uppercase tracking-tight text-[#1F2421]">
                 HÒM THƯ LẮNG NGHE
               </h2>
 
-              <p className="font-serif italic text-lg sm:text-xl text-[#3E3A35]">
+              <p className="font-modern italic text-lg sm:text-xl text-[#3E3A35]">
                 Điều bạn muốn nói, chúng mình sẵn sàng lắng nghe.
               </p>
 
@@ -54,7 +54,7 @@ export default function VoiceBox({ onOpenVoiceModal, submittedCount }) {
                   <Mail className="w-4 h-4 text-[#E58A5E]" />
                 </div>
                 <div>
-                  <h3 className="font-heading font-bold text-xs sm:text-sm uppercase tracking-wider text-[#FAF7F1]">
+                  <h3 className="font-modern font-bold text-xs sm:text-sm uppercase tracking-wider text-[#FAF7F1]">
                     YOUR VOICE MATTERS
                   </h3>
                   <p className="text-xs text-[#D2C8B8]">

@@ -18,7 +18,7 @@ export default function BenefitsSection({ onOpenBookingModal }) {
               <span className="w-2 h-2 rounded-full bg-[#C46036]" />
               GIÁ TRỊ THIẾT THỰC DÀNH CHO BẠN
             </span>
-            <h2 className="font-serif font-semibold text-3xl sm:text-4xl text-[#1F2421]">
+            <h2 className="font-modern font-semibold text-3xl sm:text-4xl text-[#1F2421]">
               Bạn nhận được gì tại đây?
             </h2>
           </div>
@@ -85,7 +85,7 @@ export default function BenefitsSection({ onOpenBookingModal }) {
                     </div>
                   </div>
 
-                  <h3 className="font-serif font-semibold text-xl sm:text-2xl leading-snug">
+                  <h3 className="font-modern font-semibold text-xl sm:text-2xl leading-snug">
                     {item.title}
                   </h3>
 

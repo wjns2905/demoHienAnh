@@ -40,8 +40,10 @@ export default {
         }
       },
       fontFamily: {
+        modern: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+        minimal: ['"Inter"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        // Preserved fonts for Hero section
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        hand: ['"Patrick Hand"', '"Playfair Display"', 'cursive'],
         heading: ['"Space Grotesk"', '"Be Vietnam Pro"', 'sans-serif'],
         sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],

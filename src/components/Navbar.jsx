@@ -47,7 +47,7 @@ export default function Navbar({ onOpenVoiceModal }) {
             />
             <div className="flex flex-col leading-tight">
               <div className="flex items-center gap-1.5">
-                <span className="font-heading font-bold text-sm sm:text-base tracking-wider text-[#F4EFE6] uppercase">
+                <span className="font-modern font-bold text-sm sm:text-base tracking-wider text-[#F4EFE6] uppercase">
                   ULIS CONNECT
                 </span>
                 <span className="hidden sm:inline-block text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#C46036]/20 text-[#F0A482] border border-[#C46036]/40">

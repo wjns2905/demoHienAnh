@@ -113,7 +113,7 @@ export default function VoiceBoxModal({ isOpen, onClose, onSubmittedSuccess }) {
           </div>
 
           <div className="relative z-10 p-6 space-y-2 text-[#F4EFE6]">
-            <p className="font-serif italic text-xl leading-snug">
+            <p className="font-modern italic text-xl leading-snug">
               “Không có cảm xúc nào là nhỏ bé khi bạn cần được sẻ chia.”
             </p>
             <p className="text-[11px] text-[#C5BEAF] flex items-center gap-1.5">
@@ -143,7 +143,7 @@ export default function VoiceBoxModal({ isOpen, onClose, onSubmittedSuccess }) {
                 <span className="text-[11px] font-mono uppercase tracking-widest text-[#C46036] font-bold block">
                   LÁ THƯ ĐÃ ĐƯỢC BỎ VÀO HÒM THƯ
                 </span>
-                <h3 className="font-serif font-semibold text-2xl sm:text-3xl text-[#1F2421]">
+                <h3 className="font-modern font-semibold text-2xl sm:text-3xl text-[#1F2421]">
                   Cảm ơn bạn đã tin tưởng ULIS CONNECT!
                 </h3>
                 <p className="text-sm text-[#4A4640] leading-relaxed">
@@ -163,7 +163,7 @@ export default function VoiceBoxModal({ isOpen, onClose, onSubmittedSuccess }) {
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Header + 3-Step Indicator */}
               <div className="text-center space-y-2 pb-2">
-                <h3 className="font-serif font-semibold text-2xl text-[#1F2421]">
+                <h3 className="font-modern font-semibold text-2xl text-[#1F2421]">
                   Gửi tâm sự cùng ULIS Connect
                 </h3>
                 <p className="text-xs text-[#5C5852]">

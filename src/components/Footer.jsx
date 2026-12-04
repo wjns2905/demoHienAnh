@@ -28,14 +28,14 @@ export default function Footer() {
               />
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-heading font-bold text-lg text-[#FBF7EE] uppercase tracking-wider">
+                  <span className="font-modern font-bold text-lg text-[#FBF7EE] uppercase tracking-wider">
                     ULIS CONNECT
                   </span>
                   <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-[#C46036]/25 text-[#E58A5E] border border-[#C46036]/40">
                     U-Podcast
                   </span>
                 </div>
-                <p className="font-serif italic text-xs text-[#E8C59E]">
+                <p className="font-modern italic text-xs text-[#E8C59E]">
                   Your Voice, Our Connection.
                 </p>
               </div>
@@ -60,7 +60,7 @@ export default function Footer() {
 
           {/* Column 2: Direct Contact Details (Col 4) */}
           <div className="md:col-span-4 space-y-4">
-            <h4 className="font-heading font-bold text-xs uppercase tracking-[0.18em] text-[#FAF7F1]">
+            <h4 className="font-modern font-bold text-xs uppercase tracking-[0.18em] text-[#FAF7F1]">
               THÔNG TIN LIÊN LẠC TRỰC TIẾP
             </h4>
             <ul className="space-y-3 text-xs leading-relaxed">
@@ -101,7 +101,7 @@ export default function Footer() {
 
           {/* Column 3: Social Channels & Official Docs (Col 3) */}
           <div className="md:col-span-3 space-y-4">
-            <h4 className="font-heading font-bold text-xs uppercase tracking-[0.18em] text-[#FAF7F1]">
+            <h4 className="font-modern font-bold text-xs uppercase tracking-[0.18em] text-[#FAF7F1]">
               KẾT NỐI CÙNG CHÚNG MÌNH
             </h4>
 
@@ -162,7 +162,7 @@ export default function Footer() {
 
         {/* Bottom Giant Watermark + Scroll To Top matching Template */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="font-serif italic text-2xl sm:text-4xl lg:text-5xl tracking-[0.06em] text-white/15 select-none uppercase text-center sm:text-left">
+          <p className="font-modern italic text-2xl sm:text-4xl lg:text-5xl tracking-[0.06em] text-white/15 select-none uppercase text-center sm:text-left">
             EVERY VOICE MATTERS.
           </p>
 

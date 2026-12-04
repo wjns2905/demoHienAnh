@@ -31,14 +31,14 @@ function FeedbackNoteCard({ card }) {
         </div>
 
         {/* Quote Text */}
-        <p className="font-hand text-lg sm:text-[19px] leading-snug text-[#2A2622]">
+        <p className="font-minimal text-sm sm:text-[15px] leading-relaxed text-[#2A2622]">
           {card.quote}
         </p>
       </div>
 
       {/* Author Signature */}
       <div className="pt-3 border-t border-black/10 flex items-center justify-between">
-        <span className="font-serif italic font-semibold text-xs sm:text-sm text-[#3E3A35]">
+        <span className="font-modern italic font-semibold text-xs sm:text-sm text-[#3E3A35]">
           — {card.author}
         </span>
       </div>
@@ -63,7 +63,7 @@ export default function ConnectionWall({ onOpenVoiceModal }) {
               <MessageSquareHeart className="w-3.5 h-3.5" />
               <span>SAU NHỮNG SỐ ON AIR, ULISERS VÀ CHUYÊN GIA NÓI GÌ?</span>
             </span>
-            <h2 className="font-heading font-bold text-2xl sm:text-3xl lg:text-[34px] uppercase tracking-tight text-[#1F2421]">
+            <h2 className="font-modern font-bold text-2xl sm:text-3xl lg:text-[34px] uppercase tracking-tight text-[#1F2421]">
               THE CONNECTION WALL: YOU ARE NOT ALONE.
             </h2>
             <p className="text-sm text-[#5C5852]">
@@ -102,7 +102,7 @@ export default function ConnectionWall({ onOpenVoiceModal }) {
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>TỔNG KẾT HIỆU QUẢ LAN TỎA</span>
               </div>
-              <h3 className="font-serif font-semibold text-xl sm:text-2xl text-[#FBF7EE]">
+              <h3 className="font-modern font-semibold text-xl sm:text-2xl text-[#FBF7EE]">
                 Những con số biết nói sau 24h & 4 số phát sóng
               </h3>
             </div>
@@ -110,7 +110,7 @@ export default function ConnectionWall({ onOpenVoiceModal }) {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 flex-1 lg:pl-8 lg:border-l border-white/15">
               {impactStatsAfter24h.map((stat, idx) => (
                 <div key={idx} className="space-y-1">
-                  <p className="font-serif font-bold text-3xl sm:text-4xl text-[#E8C59E]">
+                  <p className="font-modern font-bold text-3xl sm:text-4xl text-[#E8C59E]">
                     {stat.value}
                   </p>
                   <p className="text-xs font-semibold text-[#FAF7F1]">{stat.label}</p>
